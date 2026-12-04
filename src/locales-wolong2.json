@@ -122,7 +122,13 @@
     "Metal Venom",
     "Poison everything and let it tick, with the new flails."
    ]
-  }
+  },
+  "k1": "Style",
+  "k2": "Planner",
+  "k3": "Arsenal",
+  "k4": "Wizardry",
+  "pickStyle": "Pick a style",
+  "inDays": "in {n} days"
  },
  "fr": {
   "title": "Wo Long 2 Build Planner : vertus, armes, sorts et arts martiaux",
@@ -247,7 +253,13 @@
     "Venin de Métal",
     "Empoisonne tout et laisse agir, avec les nouveaux fléaux."
    ]
-  }
+  },
+  "k1": "Style",
+  "k2": "Planner",
+  "k3": "Arsenal",
+  "k4": "Sorcellerie",
+  "pickStyle": "Choisis un style",
+  "inDays": "dans {n} jours"
  },
  "de": {
   "title": "Wo Long 2 Build Planner: Tugenden, Waffen, Zauber und Kampfkünste",
@@ -372,7 +384,13 @@
     "Metall-Gift",
     "Alles vergiften und wirken lassen, mit den neuen Flegeln."
    ]
-  }
+  },
+  "k1": "Stil",
+  "k2": "Planner",
+  "k3": "Arsenal",
+  "k4": "Zauberei",
+  "pickStyle": "Wähle einen Stil",
+  "inDays": "in {n} Tagen"
  },
  "es": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, hechizos y artes marciales",
@@ -497,7 +515,13 @@
     "Veneno de Metal",
     "Envenena todo y deja que actúe, con los nuevos mayales."
    ]
-  }
+  },
+  "k1": "Estilo",
+  "k2": "Planner",
+  "k3": "Arsenal",
+  "k4": "Hechicería",
+  "pickStyle": "Elige un estilo",
+  "inDays": "en {n} días"
  },
  "pt": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, magias e artes marciais",
@@ -622,7 +646,13 @@
     "Veneno do Metal",
     "Envenene tudo e deixe agir, com os novos manguais."
    ]
-  }
+  },
+  "k1": "Estilo",
+  "k2": "Planner",
+  "k3": "Arsenal",
+  "k4": "Feitiçaria",
+  "pickStyle": "Escolha um estilo",
+  "inDays": "em {n} dias"
  },
  "ru": {
   "title": "Планировщик билдов Wo Long 2: добродетели, оружие, заклинания и боевые искусства",
@@ -747,7 +777,13 @@
     "Яд Металла",
     "Отрави всех и жди, с новыми цепами."
    ]
-  }
+  },
+  "k1": "Стиль",
+  "k2": "Планировщик",
+  "k3": "Арсенал",
+  "k4": "Магия",
+  "pickStyle": "Выбери стиль",
+  "inDays": "через {n} дн."
  },
  "ja": {
   "title": "ウォーロン2 ビルドプランナー：徳・武器・奇術・武技",
@@ -872,7 +908,13 @@
     "金の毒使い",
     "新武器の連節棍で毒を撒く。"
    ]
-  }
+  },
+  "k1": "スタイル",
+  "k2": "プランナー",
+  "k3": "武器",
+  "k4": "奇術",
+  "pickStyle": "スタイルを選ぶ",
+  "inDays": "あと{n}日"
  },
  "ko": {
   "title": "와룡 2 빌드 플래너: 덕, 무기, 주술, 무예",
@@ -997,7 +1039,13 @@
     "금의 독술사",
     "새 무기 연절곤으로 모든 적에게 독을."
    ]
-  }
+  },
+  "k1": "스타일",
+  "k2": "플래너",
+  "k3": "무기",
+  "k4": "주술",
+  "pickStyle": "스타일 선택",
+  "inDays": "{n}일 남음"
  },
  "zh": {
   "title": "卧龙2 配装模拟器：五德、武器、奇术与武技",
@@ -1122,6 +1170,12 @@
     "金之毒士",
     "用新武器连节棍让敌人中毒。"
    ]
-  }
+  },
+  "k1": "风格",
+  "k2": "配装",
+  "k3": "武器",
+  "k4": "奇术",
+  "pickStyle": "选择风格",
+  "inDays": "还有 {n} 天"
  }
 }
