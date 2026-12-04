@@ -149,7 +149,7 @@
  "meta": {
   "plannerTitle": "{game} 配装器：武器、属性与配装",
   "plannerDesc": "对比 {game} 所有武器和魅影兵器在 1 级与满级的属性，搭配并分享你的配装。",
-  "weaponTitle": "{game} {name}：获取方法、属性与配装",
+  "weaponTitle": "{game} {name}配装、获取地点与属性{tier}",
   "weaponDesc": "{game} {name} 获取方法：{how}{type}{kind}，伤害 {damage}，技能与推荐配装。"
  },
  "notFound": {
@@ -169,7 +169,7 @@
  },
  "pg": {
   "buildH1": "{stage}配装",
-  "buildTitle": "{game} {h1}：推荐武器与Phantom Edge",
+  "buildTitle": "{game} 最强{h1}：推荐装备与获取地点",
   "buildDesc": "{game}{h1}：只使用该阶段能获得的武器，附获取地点，一键在配装器中打开。",
   "buildIntro": "这些配装只使用剧情到该阶段可获得的武器（{zones}）。它们依据属性和获取地点挑选，并非玩家使用数据。如果你有更好的搭配，请告诉我们。",
   "available": "该阶段可获得的全部武器",
@@ -183,24 +183,33 @@
   "guides": "指南",
   "lower": "0",
   "tierH1": "武器强度榜",
-  "tierTitle": "{game} 强度榜：最强刀剑与幻刃",
+  "tierTitle": "{game} 武器强度榜（{date}）：全武器 S 到 C 排名",
   "tierDesc": "{game} 全部武器按满级伤害从 S 到 C 分级，并标注可获取的游戏阶段。",
   "tierIntro": "排名依据满级伤害，刀剑与幻刃分开排列。未考虑速度、距离和玩法风格，仅供参考。数值相同的武器同级。",
   "tierUnranked": "未分级：这些武器没有可比较的伤害数值。",
   "tempered": "淬炼武器",
   "temperOf": "淬炼 {name} 获得",
   "typeName": "{type}{kinds}",
-  "typeTitle": "{game} {name}：列表、数值与获取地点",
+  "typeTitle": "{game} {name}：全部 {n} 把排名、属性与获取地点",
   "typeDesc": "{game} 全部 {n} 把{name}：1 级与满级伤害、破防、异常状态及获取地点。",
   "typeIntro": "该类型全部 {n} 把武器，按满级伤害排序。",
-  "byType": "按武器类型"
+  "byType": "按武器类型",
+  "hubH1": "{game} 最强配装合集",
+  "hubTitle": "{game} 最强配装合集（{date}）：按进度与武器类型推荐",
+  "hubDesc": "{game} 推荐配装：前期、中期、后期的装备，以及每种武器类型各一套配装。只用当时能拿到的武器，可一键在配装器中打开。",
+  "hubIntro": "下面每套配装都只用游戏该阶段能拿到的武器。按伤害、破防和状态数值挑选，而不是玩家使用数据。可在配装器中打开并调整。",
+  "hubStages": "按游戏进度的配装",
+  "hubTypes": "每种武器类型的最佳配装",
+  "hubTypeH": "{type}：以{name}为核心的配装",
+  "hubSee": "完整攻略"
  },
  "nav": {
   "label": "导航",
   "builds": "配装",
   "tier": "强度榜",
   "locations": "获取地点",
-  "types": "武器类型"
+  "types": "武器类型",
+  "allBuilds": "全部配装"
  },
  "faq": {
   "title": "常见问题",

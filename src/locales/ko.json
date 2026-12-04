@@ -149,7 +149,7 @@
  "meta": {
   "plannerTitle": "{game} 빌드 플래너: 무기, 능력치, 장비",
   "plannerDesc": "{game}의 모든 무기와 팬텀 엣지를 레벨 1과 최대 레벨에서 비교하고 장비를 짜서 공유하세요.",
-  "weaponTitle": "{game} {name}: 획득 방법, 능력치, 빌드",
+  "weaponTitle": "{game} {name} 빌드, 획득처, 능력치{tier}",
   "weaponDesc": "{game} {name} 획득 방법: {how} {type} {kind}, 피해 {damage}, 스킬과 추천 장비."
  },
  "notFound": {
@@ -169,7 +169,7 @@
  },
  "pg": {
   "buildH1": "{stage} 빌드",
-  "buildTitle": "{game} {h1}: 추천 무기와 Phantom Edge",
+  "buildTitle": "{game} 최고의 {h1}: 추천 장비와 획득처",
   "buildDesc": "{game} {h1}. 그 시점에 얻을 수 있는 무기로만 구성한 로드아웃, 획득 장소, 클릭 한 번으로 플래너에서 열기.",
   "buildIntro": "이 로드아웃은 스토리의 이 단계까지 얻을 수 있는 무기만 사용합니다 ({zones}). 능력치와 획득 장소를 기준으로 고른 것이며, 플레이어 사용 데이터는 아닙니다. 더 좋은 조합이 있다면 알려 주세요.",
   "available": "이 단계에서 얻을 수 있는 모든 무기",
@@ -183,24 +183,33 @@
   "guides": "가이드",
   "lower": "0",
   "tierH1": "무기 티어 리스트",
-  "tierTitle": "{game} 티어 리스트: 최고의 검과 팬텀 엣지",
+  "tierTitle": "{game} 무기 티어 리스트 ({date}): 모든 무기 S~C 등급",
   "tierDesc": "{game}의 모든 무기를 최대 레벨 피해량 기준으로 S부터 C까지 분류하고, 획득 가능한 게임 단계도 함께 표시합니다.",
   "tierIntro": "순위는 최대 레벨 피해량을 따르며 검과 팬텀 엣지는 따로 매깁니다. 속도, 사거리, 플레이 스타일은 반영하지 않으니 절대적인 기준이 아닌 참고용으로 보세요. 수치가 같은 무기는 같은 등급입니다.",
   "tierUnranked": "등급 없음: 이 무기들은 비교할 수 있는 피해량 수치가 없습니다.",
   "tempered": "단련 무기",
   "temperOf": "{name} 단련으로 획득",
   "typeName": "{type} {kinds}",
-  "typeTitle": "{game} {name}: 목록, 능력치, 획득처",
+  "typeTitle": "{game} {name}: {n}종 순위, 능력치, 획득처",
   "typeDesc": "{game}의 {name} {n}종: 레벨 1과 최대 레벨 피해량, 가드 브레이크, 상태 이상, 획득 위치.",
   "typeIntro": "이 유형의 무기 {n}종을 최대 레벨 피해량 순으로 정리했습니다.",
-  "byType": "무기 유형별"
+  "byType": "무기 유형별",
+  "hubH1": "{game} 최고의 빌드",
+  "hubTitle": "{game} 최고의 빌드 ({date}): 진행 단계별·무기 유형별 추천",
+  "hubDesc": "{game} 추천 빌드: 초반·중반·후반 장비와 무기 유형별 빌드. 그 시점에 얻을 수 있는 무기만 사용하며 플래너에서 바로 열 수 있습니다.",
+  "hubIntro": "아래 빌드는 모두 그 시점에 얻을 수 있는 무기만 사용합니다. 플레이어 사용 데이터가 아니라 피해, 가드 브레이크, 상태 이상 수치로 골랐습니다. 플래너에서 열어 조정해 보세요.",
+  "hubStages": "진행 단계별 빌드",
+  "hubTypes": "무기 유형별 최고의 빌드",
+  "hubTypeH": "{type}: {name} 중심 빌드",
+  "hubSee": "전체 가이드"
  },
  "nav": {
   "label": "내비게이션",
   "builds": "빌드",
   "tier": "티어 리스트",
   "locations": "획득처",
-  "types": "무기 유형"
+  "types": "무기 유형",
+  "allBuilds": "전체 빌드"
  },
  "faq": {
   "title": "자주 묻는 질문",

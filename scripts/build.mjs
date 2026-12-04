@@ -79,7 +79,7 @@ function navHtml(g, T, base, rel) {
   const types = g.kinds.flatMap((k) => [...new Set(g.items.filter((i) => i.kind === k).map((i) => i.type))].map((t) => [k, t]));
   const drop = (label, on, items) => `<details class="nav-drop"><summary${cur(on)}>${esc(label)}</summary><div class="langs-menu">${items.map(([href, text, here]) => `<a href="${base}${P}${href}"${cur(here)}>${esc(text)}</a>`).join("")}</div></details>`;
   return `<nav class="main-nav" aria-label="${esc(T.nav.label)}"><a href="${base}${P}index.html"${cur(rel === "index.html")}>${esc(T.ui.home)}</a>` +
-    drop(T.nav.builds, rel.startsWith("builds/"), stages.map((st) => [`builds/${st}/index.html`, fill(T.pg.buildH1, { stage: T.pg.lower === "1" ? T.stages[st].toLowerCase() : T.stages[st] }), rel === `builds/${st}/index.html`])) +
+    drop(T.nav.builds, rel.startsWith("builds/"), [["builds/index.html", T.nav.allBuilds, rel === "builds/index.html"]].concat(stages.map((st) => [`builds/${st}/index.html`, fill(T.pg.buildH1, { stage: T.pg.lower === "1" ? T.stages[st].toLowerCase() : T.stages[st] }), rel === `builds/${st}/index.html`]))) +
     `<a href="${base}${P}tier-list/index.html"${cur(rel.startsWith("tier-list/"))}>${esc(T.nav.tier)}</a><a href="${base}${P}locations/index.html"${cur(rel.startsWith("locations/"))}>${esc(T.nav.locations)}</a>` +
     drop(T.nav.types, rel.startsWith("types/"), types.map(([k, t]) => [`types/${t.toLowerCase()}/index.html`, fill(T.pg.typeName, { type: T.types[t], kinds: T.kindsPlural[k] }), rel === `types/${t.toLowerCase()}/index.html`])) + `</nav>\n  <script>document.addEventListener("click",function(e){document.querySelectorAll(".top details[open]").forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>`;
 }
@@ -288,6 +288,7 @@ for (const f of games) {
     const L = globalThis.Logic(g, T);
     const P = PREFIX[lang];
     const meta = (s) => fill(s, { game: g.name });
+    const date = new Intl.DateTimeFormat(T.lang.locale, { month: "long", year: "numeric" }).format(new Date(g.updated + "T12:00:00Z"));
     const put = (path, html) => { files[path] = html; };
     const sub = (s) => s.replaceAll("{{VERSION}}", esc(g.version)).replaceAll("{{UPDATED}}", esc(g.updated));
 
@@ -316,7 +317,7 @@ for (const f of games) {
     for (const it of g.items) {
       const path = `${P}weapons/${it.id}/index.html`, base = depthBase(path);
       const s = it.stats.base;
-      const title = fill(T.meta.weaponTitle, { name: it.name, game: g.name, kind: T.kinds[it.kind].toLowerCase() });
+      const wt = tierMap(g)[it.id], title = fill(T.meta.weaponTitle, { name: it.name, game: g.name, kind: T.kinds[it.kind].toLowerCase(), tier: wt ? ` (${fill(T.ui.tier, { t: wt })})` : "" });
       const desc = fill(T.meta.weaponDesc, { how: obtainText(g, T, it), name: it.name, game: g.name, kind: T.kinds[it.kind].toLowerCase(), type: T.types[it.type].toLowerCase(), damage: s.damage != null && it.stats.max.damage != null ? `${L.fmt(s.damage)} → ${L.fmt(it.stats.max.damage)}` : FX30[it.id] && FX30[it.id].damage != null ? `${L.fmt(FX30[it.id].damage)} (Lv 30)` : s.damage != null ? L.fmt(s.damage) : "?" })
         .replace(/\s+/g, " ").replace(/([.。!] ?)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
       const hd = `<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n${headTags(`weapons/${it.id}/index.html`, lang)}\n` +
@@ -340,14 +341,14 @@ for (const f of games) {
         `<nav class="crumbs band"><div class="inner"><a href="${base}${P}index.html">${esc(T.ui.home)}</a> / ${esc(T.pg.guides)} / ${esc(crumb)}</div></nav>\n<main>${body(base)}</main>` + promo(T) + footer(T, base)));
     };
     const cardOf = (base) => (o) => `<a class="mini" href="${base}${P}weapons/${o.id}/index.html">${o.image ? `<img src="${base}assets/thumbs/${o.image}" alt="${esc(o.name)}" loading="lazy">` : ""}<span>${esc(o.name)}</span><small>${esc(T.types[o.type])}${o.zone ? ` · ${esc(o.zone)}` : ""}</small></a>`;
-    const guideLinks = (base, skip) => `<p class="guide-links">${STAGES.filter((s) => s !== skip).map((s) => `<a href="${base}${P}builds/${s}/index.html">${esc(buildH1(s))}</a>`).join(" · ")}${skip === "loc" ? "" : ` · <a href="${base}${P}locations/index.html">${esc(T.pg.locH1)}</a>`}${skip === "tier" ? "" : ` · <a href="${base}${P}tier-list/index.html">${esc(T.pg.tierH1)}</a>`}</p>`;
+    const guideLinks = (base, skip) => `<p class="guide-links">${skip === "hub" ? "" : `<a href="${base}${P}builds/index.html">${esc(fill(T.pg.hubH1, { game: g.name }))}</a> · `}${STAGES.filter((s) => s !== skip).map((s) => `<a href="${base}${P}builds/${s}/index.html">${esc(buildH1(s))}</a>`).join(" · ")}${skip === "loc" ? "" : ` · <a href="${base}${P}locations/index.html">${esc(T.pg.locH1)}</a>`}${skip === "tier" ? "" : ` · <a href="${base}${P}tier-list/index.html">${esc(T.pg.tierH1)}</a>`}</p>`;
     const TYPES = g.kinds.flatMap((k) => [...new Set(g.items.filter((i) => i.kind === k).map((i) => i.type))].map((t) => [k, t]));
     const typeName = (kind, type) => fill(T.pg.typeName, { type: T.types[type], kinds: T.kindsPlural[kind] });
     const typeLinks = (base, skip) => `<p class="guide-links">${TYPES.filter(([, t]) => t !== skip).map(([k, t]) => `<a href="${base}${P}types/${t.toLowerCase()}/index.html">${esc(typeName(k, t))}</a>`).join(" · ")}</p>`;
     for (const s of STAGES) {
       const h1 = buildH1(s), zones = g.zoneOrder.filter((z) => g.items.some((i) => i.zone === z && i.stage === s));
       const upTo = STAGES.slice(0, STAGES.indexOf(s) + 1);
-      guide(`builds/${s}/index.html`, fill(T.pg.buildTitle, { h1, stage: stageName(s), game: g.name }), fill(T.pg.buildDesc, { h1, stage: stageName(s), game: g.name }), h1, (base) => {
+      guide(`builds/${s}/index.html`, fill(T.pg.buildTitle, { h1, stage: stageName(s), stagel: T.stages[s].toLowerCase(), game: g.name }), fill(T.pg.buildDesc, { h1, stage: stageName(s), game: g.name }), h1, (base) => {
         const card = cardOf(base);
         const sum = (ids, k) => ids.reduce((a, id) => a + (byId[id].stats.base[k] || 0), 0);
         const sets = g.presets.filter((p) => p.stage === s).map((p) => `<section class="wsec band"><div class="inner"><h2>${esc(T.stages[s])} · ${esc(T.focus[p.focus])}</h2>
@@ -361,6 +362,26 @@ ${sets}
 <section class="wsec band"><div class="inner"><h2>${esc(T.pg.otherStages)}</h2>${guideLinks(base, s)}</div></section>`;
       });
     }
+    // Page « meilleurs builds » : tous les loadouts par étape, puis un build par type d'arme.
+    guide("builds/index.html", fill(T.pg.hubTitle, { game: g.name, date }), fill(T.pg.hubDesc, { game: g.name }), fill(T.pg.hubH1, { game: g.name }), (base) => {
+      const card = cardOf(base), img = (o) => (o.image ? `<img src="${base}assets/thumbs/${o.image}" alt="${esc(o.name)}" loading="lazy">` : "");
+      const stagesHtml = STAGES.map((s) => `<section class="wsec band"><div class="inner"><h2>${esc(buildH1(s))}</h2>
+${g.presets.filter((p) => p.stage === s).map((p) => `<h3>${esc(T.stages[s])} · ${esc(T.focus[p.focus])}</h3><div class="cards">${p.ids.map((id) => card(byId[id])).join("")}</div><div class="equip"><a class="btn" href="${base}${P}index.html${L.hashOf(p.ids, g.levels[0])}">${esc(T.ui.openInPlanner)}</a></div>`).join("\n")}
+<p class="guide-links"><a href="${base}${P}builds/${s}/index.html">${esc(T.pg.hubSee)} →</a></p></div></section>`).join("\n");
+      const val = (o) => o.stats.max.damage ?? o.stats.base.damage ?? (FX30[o.id] && FX30[o.id].damage) ?? -1;
+      const typeHtml = TYPES.map(([kind, type]) => {
+        const main = g.items.filter((o) => o.type === type && ["agree", "verified"].includes(L.stateOf(o)) && !o.extra && val(o) > 0).sort((a, b) => val(b) - val(a))[0];
+        const b = main && bestBuild(g, L, main);
+        if (!b) return "";
+        return `<h3>${esc(fill(T.pg.hubTypeH, { type: typeName(kind, type), name: main.name }))}</h3><div class="cards build-cards">${b.picks.map(([o, why]) => `<a class="mini${o.id === main.id ? " core" : ""}" href="${base}${P}weapons/${o.id}/index.html">${img(o)}<span>${esc(o.name)}</span><small>${esc(T.kinds[o.kind])} · ${esc(T.types[o.type])}</small>${T.bb ? `<small class="why">${esc(T.bb[why])}</small>` : ""}</a>`).join("")}</div><div class="equip"><a class="btn" href="${base}${P}index.html${b.hash}">${esc(T.ui.openInPlanner)}</a></div>`;
+      }).join("\n");
+      return `<section class="band ghead"><div class="inner"><span class="kicker">${esc(T.pg.guides)}</span><h1>${esc(fill(T.pg.hubH1, { game: g.name }))}</h1><p>${esc(T.pg.hubIntro)}</p></div></section>
+<section class="wsec band"><div class="inner"><h2>${esc(T.pg.hubStages)}</h2></div></section>
+${stagesHtml}
+<section class="wsec band"><div class="inner"><h2>${esc(T.pg.hubTypes)}</h2>
+${typeHtml}</div></section>
+<section class="wsec band"><div class="inner"><h2>${esc(T.pg.guides)}</h2>${guideLinks(base, "hub")}${typeLinks(base)}</div></section>`;
+    });
     if (g.zoneOrder) guide("locations/index.html", fill(T.pg.locTitle, { game: g.name }), fill(T.pg.locDesc, { game: g.name }), T.pg.locH1, (base) => {
       const card = cardOf(base), sec = (id, title, sub, items) => items.length ? `<section class="wsec band" id="${id}"><div class="inner"><h2>${esc(title)}${sub ? ` <small class="zstage">${esc(sub)}</small>` : ""}</h2><div class="cards">${items.map(card).join("")}</div></div></section>` : "";
       const slugOf = (z) => z.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -372,7 +393,7 @@ ${tempered.length ? `<section class="wsec band" id="tempered"><div class="inner"
 ${sec("unknown", T.pg.unknown, "", unknown)}`;
     });
     // Tier list : classement par dégâts au niveau max, par famille. Les égalités partagent le même rang.
-    guide("tier-list/index.html", fill(T.pg.tierTitle, { game: g.name }), fill(T.pg.tierDesc, { game: g.name }), T.pg.tierH1, (base) => {
+    guide("tier-list/index.html", fill(T.pg.tierTitle, { game: g.name, date }), fill(T.pg.tierDesc, { game: g.name }), T.pg.tierH1, (base) => {
       const top = g.levels[g.levels.length - 1], dmg = (i) => (i.stats[top] || {}).damage;
       const card = (o) => `<a class="mini" href="${base}${P}weapons/${o.id}/index.html">${o.image ? `<img src="${base}assets/thumbs/${o.image}" alt="${esc(o.name)}" loading="lazy">` : ""}<span>${esc(o.name)}</span><small>${esc(T.types[o.type])}${dmg(o) != null ? ` · ${esc(T.stats.damage)} ${L.fmt(dmg(o))}` : ""}${o.stage ? ` · ${esc(T.stages[o.stage])}` : ""}</small></a>`;
       const CUTS = TIER_CUTS, tiers = tierMap(g);
@@ -391,7 +412,7 @@ ${g.kinds.map(kindSec).join("\n")}
       const name = typeName(kind, type), rel = `types/${type.toLowerCase()}/index.html`;
       const top = g.levels[g.levels.length - 1], dmg = (i) => (i.stats[top] || {}).damage ?? -1;
       const xs = g.items.filter((i) => i.type === type).sort((a, b) => dmg(b) - dmg(a) || a.name.localeCompare(b.name));
-      guide(rel, fill(T.pg.typeTitle, { name, game: g.name }), fill(T.pg.typeDesc, { name, game: g.name, n: xs.length }), name, (base) => {
+      guide(rel, fill(T.pg.typeTitle, { name, game: g.name, n: xs.length, kinds: T.kindsPlural[kind], kindsl: T.kindsPlural[kind].toLowerCase(), type: T.types[type], typel: T.types[type].toLowerCase() }), fill(T.pg.typeDesc, { name, game: g.name, n: xs.length }), name, (base) => {
         const v = (x) => (x != null ? L.fmt(x) : "–");
         const where = (o) => o.zone ? `<a href="${base}${P}locations/index.html#${o.zone.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${esc(o.zone)}</a>` : o.temperOf ? esc(fill(T.pg.temperOf, { name: byId[o.temperOf].name })) : o.stage ? esc(T.pg.start) : "–";
         const row = (o) => `<tr><td><a href="${base}${P}weapons/${o.id}/index.html">${o.image ? `<img src="${base}assets/thumbs/${o.image}" alt="" loading="lazy">` : ""}${esc(o.name)}</a></td><td class="num">${v(o.stats.base.damage)}</td><td class="num">${v(o.stats[top].damage)}</td><td class="num">${v(o.stats[top].guardBreak)}</td><td class="num">${v(o.stats[top].status)}</td><td>${where(o)}</td></tr>`;

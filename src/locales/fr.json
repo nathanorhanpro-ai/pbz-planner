@@ -149,7 +149,7 @@
  "meta": {
   "plannerTitle": "{game} Build Planner : armes, stats et loadouts",
   "plannerDesc": "Compare toutes les armes et Phantom Edges de {game} au niveau 1 et au niveau max, compose ton loadout et partage-le.",
-  "weaponTitle": "{name} dans {game} : comment l'obtenir, stats et build",
+  "weaponTitle": "{name} : build, emplacement et stats{tier} | {game}",
   "weaponDesc": "Comment obtenir {name} dans {game} : {how} {kind} ({type}), dégâts {damage}, compétences et meilleurs loadouts."
  },
  "notFound": {
@@ -169,7 +169,7 @@
  },
  "pg": {
   "buildH1": "Build {stage} de jeu",
-  "buildTitle": "{h1} sur {game} : meilleures armes et Phantom Edges",
+  "buildTitle": "Meilleur build {stagel} de jeu sur {game} : loadouts et emplacements des armes",
   "buildDesc": "{h1} pour {game} : des loadouts composés uniquement d'armes obtenables à ce moment, où trouver chacune, et un clic pour les ouvrir dans le planner.",
   "buildIntro": "Ces loadouts n'utilisent que des armes que tu peux obtenir à cette étape de l'histoire ({zones}). Ils sont choisis d'après les stats et les lieux d'obtention, pas d'après des données d'utilisation des joueurs. Si tu joues mieux, dis-le-nous.",
   "available": "Toutes les armes obtenables à cette étape",
@@ -183,24 +183,33 @@
   "guides": "Guides",
   "lower": "1",
   "tierH1": "Tier list des armes",
-  "tierTitle": "Tier list {game} : meilleures lames et Phantom Edges",
+  "tierTitle": "Tier list {game} ({date}) : toutes les armes classées de S à C",
   "tierDesc": "Tier list de toutes les armes de {game}, classées de S à C d'après leurs dégâts au niveau max, avec l'étape du jeu où tu peux les obtenir.",
   "tierIntro": "Le classement suit les dégâts au niveau max, lames et Phantom Edges séparés. Il ne tient pas compte de la vitesse, de la portée ni du style de jeu : sers-t'en comme d'un repère, pas comme d'une vérité. Les armes à égalité partagent le même rang.",
   "tierUnranked": "Non classées : ces armes n'ont pas de stat de dégâts comparable.",
   "tempered": "Armes trempées",
   "temperOf": "Obtenue en trempant {name}",
   "typeName": "{kinds} : {type}",
-  "typeTitle": "{name} sur {game} : liste, stats et emplacements",
+  "typeTitle": "Les {n} {kindsl} « {type} » de {game} : classement, stats et emplacements",
   "typeDesc": "Les {n} armes « {name} » de {game} : dégâts au niveau 1 et au niveau max, brise-garde, effets de statut et où les trouver.",
   "typeIntro": "Les {n} armes de ce type, classées par dégâts au niveau max.",
-  "byType": "Par type d'arme"
+  "byType": "Par type d'arme",
+  "hubH1": "Meilleurs builds {game}",
+  "hubTitle": "Meilleurs builds {game} ({date}) : loadouts par étape et par type d'arme",
+  "hubDesc": "Les meilleurs builds de {game} : loadouts pour le début, le milieu et la fin du jeu, plus un build par type d'arme, uniquement avec des armes que tu peux vraiment avoir, avec lien vers le planner.",
+  "hubIntro": "Chaque build ci-dessous n'utilise que des armes que tu peux avoir à ce stade du jeu. Ils sont choisis d'après les dégâts, le brise-garde et les statuts, pas d'après des données de joueurs. Ouvre-les dans le planner pour les ajuster.",
+  "hubStages": "Builds par étape du jeu",
+  "hubTypes": "Meilleur build pour chaque type d'arme",
+  "hubTypeH": "Build autour de {name} ({type})",
+  "hubSee": "Guide complet"
  },
  "nav": {
   "label": "Navigation",
   "builds": "Builds",
   "tier": "Tier list",
   "locations": "Emplacements",
-  "types": "Types d'armes"
+  "types": "Types d'armes",
+  "allBuilds": "Tous les builds"
  },
  "faq": {
   "title": "Questions fréquentes",

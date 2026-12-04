@@ -149,7 +149,7 @@
  "meta": {
   "plannerTitle": "{game} Build Planner: Waffen, Werte und Loadouts",
   "plannerDesc": "Vergleiche alle Waffen und Phantom Edges aus {game} auf Stufe 1 und Maximalstufe, stell dein Loadout zusammen und teile es.",
-  "weaponTitle": "{name} in {game}: Fundort, Werte und Build",
+  "weaponTitle": "{name}: Build, Fundort und Werte{tier} | {game}",
   "weaponDesc": "So bekommst du {name} in {game}: {how} {kind} ({type}), Schaden {damage}, Fähigkeiten und die besten Loadouts."
  },
  "notFound": {
@@ -169,7 +169,7 @@
  },
  "pg": {
   "buildH1": "Build: {stage}",
-  "buildTitle": "{game} Build ({stage}): beste Waffen und Phantom Edges",
+  "buildTitle": "{game}: bester Build ({stage}), Loadouts und Fundorte der Waffen",
   "buildDesc": "Build für {game} ({stage}): Loadouts nur aus Waffen, die du zu diesem Zeitpunkt besitzen kannst, mit Fundorten und einem Klick zum Öffnen im Planner.",
   "buildIntro": "Diese Loadouts nutzen nur Waffen, die du in dieser Phase der Story bekommen kannst ({zones}). Sie beruhen auf Werten und Fundorten, nicht auf Nutzungsdaten von Spielern. Wenn du etwas Besseres spielst, sag es uns.",
   "available": "Alle Waffen, die du in dieser Phase besitzen kannst",
@@ -183,24 +183,33 @@
   "guides": "Guides",
   "lower": "0",
   "tierH1": "Waffen-Tier-List",
-  "tierTitle": "{game} Tier List: die besten Klingen und Phantom Edges",
+  "tierTitle": "{game} Tier List ({date}): alle Waffen von S bis C",
   "tierDesc": "Tier List aller Waffen in {game}, von S bis C nach Schaden auf Maximalstufe sortiert, mit dem Spielabschnitt, in dem du sie bekommst.",
   "tierIntro": "Die Rangfolge richtet sich nach dem Schaden auf Maximalstufe, Klingen und Phantom Edges getrennt. Tempo, Reichweite und Spielstil bleiben unberücksichtigt: nimm sie als Orientierung, nicht als Gesetz. Waffen mit gleichem Wert teilen sich den Rang.",
   "tierUnranked": "Nicht eingestuft: Diese Waffen haben keinen vergleichbaren Schadenswert.",
   "tempered": "Gehärtete Waffen",
   "temperOf": "Durch Härten von {name} erhältlich",
   "typeName": "{kinds}: {type}",
-  "typeTitle": "{name} in {game}: Liste, Werte und Fundorte",
+  "typeTitle": "Alle {n} {kinds} ({type}) in {game}: Ranking, Werte und Fundorte",
   "typeDesc": "Alle {n} Waffen der Kategorie „{name}“ in {game}: Schaden auf Stufe 1 und Maximalstufe, Blockbruch, Statuseffekte und Fundorte.",
   "typeIntro": "Alle {n} Waffen dieses Typs, nach Schaden auf Maximalstufe sortiert.",
-  "byType": "Nach Waffentyp"
+  "byType": "Nach Waffentyp",
+  "hubH1": "Die besten {game} Builds",
+  "hubTitle": "Die besten {game} Builds ({date}): Loadouts für jede Phase und jeden Waffentyp",
+  "hubDesc": "Die besten Builds für {game}: Loadouts für Anfang, Mitte und Ende des Spiels und ein Build pro Waffentyp, nur mit Waffen, die du wirklich haben kannst, mit Link zum Planner.",
+  "hubIntro": "Jeder Build unten nutzt nur Waffen, die du an diesem Punkt des Spiels besitzen kannst. Ausgewählt nach Schaden, Guard Break und Status, nicht nach Spielerdaten. Öffne jeden Build im Planner, um ihn anzupassen.",
+  "hubStages": "Builds nach Spielphase",
+  "hubTypes": "Bester Build für jeden Waffentyp",
+  "hubTypeH": "Build um {name} ({type})",
+  "hubSee": "Ganzer Guide"
  },
  "nav": {
   "label": "Navigation",
   "builds": "Builds",
   "tier": "Tier List",
   "locations": "Fundorte",
-  "types": "Waffentypen"
+  "types": "Waffentypen",
+  "allBuilds": "Alle Builds"
  },
  "faq": {
   "title": "Häufige Fragen",

@@ -149,7 +149,7 @@
  "meta": {
   "plannerTitle": "Build Planner de {game}: armas, atributos e loadouts",
   "plannerDesc": "Compare todas as armas e Phantom Edges de {game} no nível 1 e no máximo, monte seu loadout e compartilhe.",
-  "weaponTitle": "{name} em {game}: como obter, atributos e build",
+  "weaponTitle": "{name}: build, localização e atributos{tier} | {game}",
   "weaponDesc": "Como obter {name} em {game}: {how} {kind} ({type}), dano {damage}, habilidades e os melhores loadouts."
  },
  "notFound": {
@@ -169,7 +169,7 @@
  },
  "pg": {
   "buildH1": "Build de {stage} do jogo",
-  "buildTitle": "{h1} em {game}: melhores armas e Phantom Edges",
+  "buildTitle": "Melhor {h1} em {game}: loadouts e localização de cada arma",
   "buildDesc": "{h1} para {game}: loadouts feitos só com armas que você pode ter nesse momento, onde encontrar cada uma e um clique para abrir no planner.",
   "buildIntro": "Estes loadouts usam apenas armas que você consegue obter nesta fase da história ({zones}). São escolhidos por atributos e locais, não por dados de uso dos jogadores. Se você usa algo melhor, conte para nós.",
   "available": "Todas as armas que você pode ter nesta fase",
@@ -183,24 +183,33 @@
   "guides": "Guias",
   "lower": "1",
   "tierH1": "Tier list de armas",
-  "tierTitle": "Tier list de {game}: melhores lâminas e Phantom Edges",
+  "tierTitle": "Tier list de {game} ({date}): todas as armas de S a C",
   "tierDesc": "Tier list de todas as armas de {game}, classificadas de S a C pelo dano no nível máximo, com a etapa do jogo em que você pode obtê-las.",
   "tierIntro": "A classificação segue o dano no nível máximo, com lâminas e Phantom Edges separadas. Ela não considera velocidade, alcance nem estilo de jogo: use como referência, não como verdade absoluta. Armas empatadas dividem o mesmo rank.",
   "tierUnranked": "Sem classificação: estas armas não têm um atributo de dano comparável.",
   "tempered": "Armas temperadas",
   "temperOf": "Obtida ao temperar {name}",
   "typeName": "{kinds}: {type}",
-  "typeTitle": "{name} em {game}: lista, atributos e localizações",
+  "typeTitle": "As {n} {kindsl} ({typel}) de {game}: ranking, atributos e localizações",
   "typeDesc": "As {n} armas “{name}” de {game}: dano no nível 1 e no nível máximo, quebra de guarda, efeitos de status e onde encontrá-las.",
   "typeIntro": "As {n} armas deste tipo, ordenadas pelo dano no nível máximo.",
-  "byType": "Por tipo de arma"
+  "byType": "Por tipo de arma",
+  "hubH1": "Melhores builds de {game}",
+  "hubTitle": "Melhores builds de {game} ({date}): loadouts para cada fase e tipo de arma",
+  "hubDesc": "Os melhores builds de {game}: loadouts para início, meio e fim do jogo e um build por tipo de arma, só com armas que você pode ter, com link para o planner.",
+  "hubIntro": "Cada build abaixo usa só armas que você pode ter nesse ponto do jogo. Foram escolhidas por dano, quebra de guarda e status, não por dados de jogadores. Abra qualquer uma no planner para ajustar.",
+  "hubStages": "Builds por fase do jogo",
+  "hubTypes": "Melhor build para cada tipo de arma",
+  "hubTypeH": "Build com {name} ({type})",
+  "hubSee": "Guia completo"
  },
  "nav": {
   "label": "Navegação",
   "builds": "Builds",
   "tier": "Tier list",
   "locations": "Localizações",
-  "types": "Tipos de arma"
+  "types": "Tipos de arma",
+  "allBuilds": "Todos os builds"
  },
  "faq": {
   "title": "Perguntas frequentes",

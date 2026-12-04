@@ -149,7 +149,7 @@
  "meta": {
   "plannerTitle": "{game} Build Planner: weapons, stats and loadouts",
   "plannerDesc": "Compare every {game} weapon and Phantom Edge at level 1 and max level, build your loadout and share it.",
-  "weaponTitle": "{name} in {game}: How to Get It, Stats & Build",
+  "weaponTitle": "{name} Build, Location & Stats{tier} | {game}",
   "weaponDesc": "How to get {name} in {game}: {how} {type} {kind}, damage {damage}, skills and the best loadouts."
  },
  "notFound": {
@@ -169,7 +169,7 @@
  },
  "pg": {
   "buildH1": "{stage} game build",
-  "buildTitle": "{h1} in {game}: best weapons and Phantom Edges",
+  "buildTitle": "Best {stage} Game Build in {game}: Loadouts & Weapon Locations",
   "buildDesc": "{h1} for {game}: loadouts built only from weapons you can own at that point, where to find each one, and one click to open them in the planner.",
   "buildIntro": "These loadouts only use weapons you can pick up by this stage of the story ({zones}). They are picked from stats and drop locations, not from player usage data. If you run something better, tell us.",
   "available": "Every weapon you can own at this stage",
@@ -183,24 +183,33 @@
   "guides": "Guides",
   "lower": "0",
   "tierH1": "Weapon tier list",
-  "tierTitle": "{game} tier list: best blades and Phantom Edges",
+  "tierTitle": "{game} Tier List ({date}): Every Weapon Ranked S to C",
   "tierDesc": "Tier list of every weapon in {game}, ranked S to C by max-level damage, with the game stage where you can get each one.",
   "tierIntro": "The ranking follows max-level damage, with blades and Phantom Edges ranked separately. It ignores speed, reach and playstyle, so treat it as a reference point, not gospel. Tied weapons share the same tier.",
   "tierUnranked": "Unranked: these weapons have no comparable damage stat.",
   "tempered": "Tempered weapons",
   "temperOf": "Obtained by tempering {name}",
   "typeName": "{type} {kinds}",
-  "typeTitle": "{name} in {game}: list, stats and locations",
+  "typeTitle": "Best {name} in {game}: All {n} Ranked with Stats & Locations",
   "typeDesc": "All {n} {name} in {game}: damage at level 1 and max level, guard break, status effects and where to find each one.",
   "typeIntro": "All {n} weapons of this type, sorted by max-level damage.",
-  "byType": "By weapon type"
+  "byType": "By weapon type",
+  "hubH1": "Best {game} builds",
+  "hubTitle": "Best {game} Builds ({date}): Loadouts for Every Stage and Weapon Type",
+  "hubDesc": "The best {game} builds: early, mid and late game loadouts plus one build for each weapon type, made only from weapons you can actually own, with a one-click planner link.",
+  "hubIntro": "Every build below only uses weapons you can own at that point of the game. They are picked from damage, guard break and status stats, not from player usage data. Open any of them in the planner to tweak it.",
+  "hubStages": "Builds by game stage",
+  "hubTypes": "Best build for each weapon type",
+  "hubTypeH": "{type}: build around {name}",
+  "hubSee": "Full guide"
  },
  "nav": {
   "label": "Navigation",
   "builds": "Builds",
   "tier": "Tier list",
   "locations": "Locations",
-  "types": "Weapon types"
+  "types": "Weapon types",
+  "allBuilds": "All builds"
  },
  "faq": {
   "title": "Frequently asked questions",
