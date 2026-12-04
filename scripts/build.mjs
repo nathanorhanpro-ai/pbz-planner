@@ -450,13 +450,19 @@ ${g.kinds.map(kindSec).join("\n")}
       const beasts = `<div class="wl-cols">${WL.beasts.map((b) => `<div class="wl-card ph-${b.phase}"><h3>${esc(b.name)}</h3><p>${esc(W.virtues[b.phase])} · ${esc(fill(W.boosts, { insight: b.insight }))}</p></div>`).join("")}</div>`;
       const cycle = WL.cycle.map((k) => W.virtues[k]).join(" → ") + " → " + W.virtues[WL.cycle[0]];
       const cfg = { vk: VK, fx: Object.fromEntries(VK.map((k) => [k, WL.virtues[k].effects])), lab: W.fx, copied: W.copied, rel: WL.release, empty: W.empty };
+      const GLY = { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" }, GEN = ["wood", "fire", "earth", "metal", "water"];
+      const pt = (i, r, c = 100) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+      const wheel = `<svg class="wl-wheel" viewBox="0 0 200 200" role="img" aria-label="${esc(GEN.map((k) => W.virtues[k]).join(", "))}"><circle cx="100" cy="100" r="72" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="${[0, 2, 4, 1, 3, 0].map((i, j) => (j ? "L" : "M") + pt(i, 72).map((x) => x.toFixed(1)).join(" ")).join(" ")}" fill="none" stroke="var(--crimson)" stroke-opacity=".45" stroke-width="1"/>${GEN.map((k, i) => { const [x, y] = pt(i, 72); return `<g class="ph-${k}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="21" fill="var(--bg-2)" stroke="var(--c)" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 7).toFixed(1)}" text-anchor="middle" font-size="20" fill="var(--c)">${GLY[k]}</text></g>`; }).join("")}</svg>`;
+      const radar = `<svg class="wl-radar" viewBox="0 0 200 200" aria-hidden="true">${[1, 2, 3, 4].map((f) => `<polygon points="${GEN.map((_, i) => pt(i, f * 18).map((x) => x.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`).join("")}${GEN.map((k, i) => { const [x, y] = pt(i, 72), [tx, ty] = pt(i, 88); return `<line x1="100" y1="100" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text class="ph-${k}" x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" font-size="14" fill="var(--c)">${GLY[k]}</text>`; }).join("")}<polygon id="radar" points="100,100 100,100 100,100 100,100 100,100" fill="rgba(192,49,58,.35)" stroke="var(--crimson)" stroke-width="2"/></svg>`;
+      const arch = WL.archetypes.map((a) => { const [nm, line] = W.arch[a.id], mx = Math.max(...Object.values(a.v)); return `<article class="arch ph-${a.id}"><span class="arch-g">${GLY[a.id]}</span><h3>${esc(nm)}</h3><p>${esc(line)}</p><div class="arch-bars">${GEN.map((k) => `<i class="ph-${k}" style="height:${Math.round((a.v[k] / mx) * 100)}%" title="${esc(W.virtues[k])} ${a.v[k]}"></i>`).join("")}</div><dl><dt>${esc(W.tabW)}</dt><dd>${esc(a.weapon)}</dd><dt>${esc(W.tabS)}</dt><dd>${esc(a.spells.join(", "))}</dd><dt>${esc(W.beast)}</dt><dd>${esc(a.beast)}</dd></dl><button class="btn" type="button" data-load="${VK.map((k) => a.v[k]).join("-")}">${esc(W.load)}</button></article>`; }).join("");
       const tabs = [["virtues", W.tabV], ["weapons", W.tabW], ["spells", W.tabS], ["beasts", W.tabB], ["faq", W.tabF]];
       const panel = (id, inner) => `<section class="wl-panel band" id="${id}"><div class="inner">${inner}</div></section>`;
       const body = `${head}
 <main>
-<section class="band wl-hero"><div class="inner"><h1>${esc(W.h1)}</h1><p class="lede">${esc(W.lede)}</p><p class="wl-when">${esc(fill(W.outOn, v))}<span class="wl-count"> · <b id="wl-days">–</b> ${esc(W.days)}</span></p></div></section>
+<section class="band wl-hero"><div class="inner wl-hero-in"><div><h1>${esc(W.h1)}</h1><p class="lede">${esc(W.lede)}</p><p class="wl-when">${esc(fill(W.outOn, v))}</p><div class="wl-cd" id="wl-cd">${W.cd.map((l, i) => `<div><b id="cd-${i}">–</b><span>${esc(l)}</span></div>`).join("")}</div><p class="trust">${esc(WL.platforms.join(" · "))}</p></div>${wheel}</div></section>
+<section class="band wl-arch"><div class="inner"><h2>${esc(W.archH)}</h2><p class="trust">${esc(W.archIntro)}</p><div class="arch-row">${arch}</div></div></section>
 <nav class="wl-tabs band" aria-label="${esc(W.h1)}"><div class="inner">${tabs.map(([id, l], i) => `<a href="#${id}" data-tab="${id}"${i === 0 ? ' aria-current="true"' : ""}>${esc(l)}</a>`).join("")}</div></nav>
-${panel("virtues", `<h2 class="sr">${esc(W.plH)}</h2><div class="vtiles">${tiles}</div><div class="vsum" id="vsum"></div><div class="vfoot"><span class="trust">${esc(W.points)} : <b id="v-total" class="num">0</b></span><button class="lnk" type="button" id="v-share">${esc(W.share)}</button><button class="lnk" type="button" id="v-reset">${esc(W.reset)}</button></div><p class="trust">${esc(W.note)}</p>`)}
+${panel("virtues", `<h2 class="sr">${esc(W.plH)}</h2><div class="vplan"><div class="vtiles">${tiles}</div>${radar}</div><div class="vsum" id="vsum"></div><div class="vfoot"><span class="trust">${esc(W.points)} : <b id="v-total" class="num">0</b></span><button class="lnk" type="button" id="v-share">${esc(W.share)}</button><button class="lnk" type="button" id="v-reset">${esc(W.reset)}</button></div><p class="trust">${esc(W.note)}</p>`)}
 ${panel("weapons", `<h2 class="sr">${esc(W.wpH)}</h2>${weapons}`)}
 ${panel("spells", `<h2 class="sr">${esc(W.spH)}</h2>${spells}<p class="trust">${esc(fill(W.spIntro, { cycle }))}</p>`)}
 ${panel("beasts", `<h2 class="sr">${esc(W.bH)}</h2>${beasts}<p class="trust">${esc(W.bIntro)}</p>`)}
@@ -469,6 +475,8 @@ ${panel("faq", `<h2 class="sr">${esc(W.faqH)}</h2><div class="faq">${faq.map(([q
   const draw = () => {
     let tot = 0, rows = "";
     for (const k of C.vk) { document.getElementById("v-" + k).textContent = V[k]; tot += V[k]; for (const [s, per, u] of C.fx[k]) { const x = per * V[k]; if (x) rows += '<span class="ph-' + k + '"><b>' + (x > 0 ? "+" : "") + fmt(x) + u + '</b> ' + C.lab[s] + '</span>'; } }
+    const mx = Math.max(10, ...C.vk.map((k) => V[k])), ord = ["wood", "fire", "earth", "metal", "water"];
+    document.getElementById("radar").setAttribute("points", ord.map((k, i) => { const r = (V[k] / mx) * 72, a = -Math.PI / 2 + i * 2 * Math.PI / 5; return (100 + r * Math.cos(a)).toFixed(1) + "," + (100 + r * Math.sin(a)).toFixed(1); }).join(" "));
     document.getElementById("vsum").innerHTML = rows || '<em>' + C.empty + '</em>'; document.getElementById("v-total").textContent = tot;
     history.replaceState(null, "", (tot ? "#V-" + C.vk.map((k) => V[k]).join("-") : location.pathname));
   };
@@ -481,8 +489,9 @@ ${panel("faq", `<h2 class="sr">${esc(W.faqH)}</h2><div class="faq">${faq.map(([q
   tabs.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); show(t.dataset.tab); }));
   show(panels.some((p) => "#" + p.id === location.hash) ? location.hash.slice(1) : "virtues");
   document.querySelectorAll(".pills").forEach((g) => { const bs = [...g.querySelectorAll(".pill")], one = (id) => { bs.forEach((b) => { b.setAttribute("aria-selected", b.dataset.show === id); document.getElementById(b.dataset.show).hidden = b.dataset.show !== id; }); }; bs.forEach((b) => b.addEventListener("click", () => one(b.dataset.show))); one(bs[0].dataset.show); });
-  const d = Math.ceil((new Date(C.rel + "T00:00:00Z") - Date.now()) / 864e5);
-  if (d > 0) document.getElementById("wl-days").textContent = d; else document.querySelector(".wl-count").hidden = true;
+  const tick = () => { const ms = new Date(C.rel + "T00:00:00Z") - Date.now(); if (ms <= 0) { document.getElementById("wl-cd").hidden = true; return; } [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60].forEach((n, i) => (document.getElementById("cd-" + i).textContent = n)); };
+  tick(); setInterval(tick, 30000);
+  document.querySelectorAll("[data-load]").forEach((b) => b.addEventListener("click", () => { b.dataset.load.split("-").forEach((n, i) => (V[C.vk[i]] = +n)); draw(); show("virtues"); document.querySelector(".wl-tabs").scrollIntoView({ behavior: "smooth" }); }));
   draw();
 })();</script>`;
       files[path] = page(T.lang.locale, hd, body);

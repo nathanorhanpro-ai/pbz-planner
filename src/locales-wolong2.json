@@ -91,7 +91,38 @@
   "tabF": "Questions",
   "empty": "Add points to see your bonuses.",
   "note": "Alpha Demo values, may change at launch.",
-  "outOn": "Out {date}"
+  "outOn": "Out {date}",
+  "archH": "Starter builds",
+  "archIntro": "Not sure where to start? Pick a style, load it in the planner, then tweak it. Ideas built from the Alpha Demo, not a proven meta.",
+  "load": "Load this build",
+  "beast": "Beast",
+  "cd": [
+   "days",
+   "hours",
+   "min"
+  ],
+  "arch": {
+   "fire": [
+    "Fire Duelist",
+    "Spam Martial Arts: Fire cuts their Spirit cost."
+   ],
+   "water": [
+    "Water Deflector",
+    "Live on deflects and Spirit gain, punish with the spear."
+   ],
+   "earth": [
+    "Earth Juggernaut",
+    "Heavy armor, big hammer, Spirit that never runs dry."
+   ],
+   "wood": [
+    "Wood Sage",
+    "Lightning from range and a deep health pool."
+   ],
+   "metal": [
+    "Metal Venom",
+    "Poison everything and let it tick, with the new flails."
+   ]
+  }
  },
  "fr": {
   "title": "Wo Long 2 Build Planner : vertus, armes, sorts et arts martiaux",
@@ -185,7 +216,38 @@
   "tabF": "Questions",
   "empty": "Ajoute des points pour voir tes bonus.",
   "note": "Valeurs de la démo Alpha, elles peuvent changer à la sortie.",
-  "outOn": "Sortie le {date}"
+  "outOn": "Sortie le {date}",
+  "archH": "Builds de départ",
+  "archIntro": "Tu ne sais pas par où commencer ? Choisis un style, charge-le dans le planner et ajuste-le. Des idées tirées de la démo Alpha, pas une méta prouvée.",
+  "load": "Charger ce build",
+  "beast": "Bête",
+  "cd": [
+   "jours",
+   "heures",
+   "min"
+  ],
+  "arch": {
+   "fire": [
+    "Duelliste du Feu",
+    "Enchaîne les arts martiaux : le Feu réduit leur coût en esprit."
+   ],
+   "water": [
+    "Maître de l'Eau",
+    "Vis de déviations et de gain d'esprit, punis à la lance."
+   ],
+   "earth": [
+    "Colosse de Terre",
+    "Armure lourde, gros marteau, esprit qui ne s'épuise jamais."
+   ],
+   "wood": [
+    "Sage du Bois",
+    "La foudre à distance et une grosse réserve de vie."
+   ],
+   "metal": [
+    "Venin de Métal",
+    "Empoisonne tout et laisse agir, avec les nouveaux fléaux."
+   ]
+  }
  },
  "de": {
   "title": "Wo Long 2 Build Planner: Tugenden, Waffen, Zauber und Kampfkünste",
@@ -279,7 +341,38 @@
   "tabF": "Fragen",
   "empty": "Verteile Punkte, um deine Boni zu sehen.",
   "note": "Werte aus der Alpha-Demo, können sich ändern.",
-  "outOn": "Erscheint am {date}"
+  "outOn": "Erscheint am {date}",
+  "archH": "Start-Builds",
+  "archIntro": "Unsicher, wo du anfangen sollst? Wähle einen Stil, lade ihn in den Planner und passe ihn an. Ideen aus der Alpha-Demo, keine bewiesene Meta.",
+  "load": "Build laden",
+  "beast": "Bestie",
+  "cd": [
+   "Tage",
+   "Std.",
+   "Min."
+  ],
+  "arch": {
+   "fire": [
+    "Feuer-Duellant",
+    "Kampfkünste am Stück: Feuer senkt ihre Geistkosten."
+   ],
+   "water": [
+    "Wasser-Abwehrmeister",
+    "Lebe von Abwehr und Geistgewinn, bestrafe mit dem Speer."
+   ],
+   "earth": [
+    "Erd-Koloss",
+    "Schwere Rüstung, großer Hammer, Geist ohne Ende."
+   ],
+   "wood": [
+    "Holz-Weiser",
+    "Blitze aus der Distanz und viel Leben."
+   ],
+   "metal": [
+    "Metall-Gift",
+    "Alles vergiften und wirken lassen, mit den neuen Flegeln."
+   ]
+  }
  },
  "es": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, hechizos y artes marciales",
@@ -373,7 +466,38 @@
   "tabF": "Preguntas",
   "empty": "Añade puntos para ver tus bonos.",
   "note": "Valores de la demo Alpha, pueden cambiar.",
-  "outOn": "Sale el {date}"
+  "outOn": "Sale el {date}",
+  "archH": "Builds iniciales",
+  "archIntro": "¿No sabes por dónde empezar? Elige un estilo, cárgalo en el planificador y ajústalo. Ideas sacadas de la demo Alpha, no una meta probada.",
+  "load": "Cargar este build",
+  "beast": "Bestia",
+  "cd": [
+   "días",
+   "horas",
+   "min"
+  ],
+  "arch": {
+   "fire": [
+    "Duelista de Fuego",
+    "Encadena artes marciales: el Fuego reduce su coste de espíritu."
+   ],
+   "water": [
+    "Maestro del Agua",
+    "Vive de desvíos y ganancia de espíritu, castiga con la lanza."
+   ],
+   "earth": [
+    "Coloso de Tierra",
+    "Armadura pesada, gran martillo, espíritu que nunca se agota."
+   ],
+   "wood": [
+    "Sabio de Madera",
+    "Rayos a distancia y mucha vida."
+   ],
+   "metal": [
+    "Veneno de Metal",
+    "Envenena todo y deja que actúe, con los nuevos mayales."
+   ]
+  }
  },
  "pt": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, magias e artes marciais",
@@ -467,7 +591,38 @@
   "tabF": "Perguntas",
   "empty": "Adicione pontos para ver seus bônus.",
   "note": "Valores da demo Alpha, podem mudar.",
-  "outOn": "Chega em {date}"
+  "outOn": "Chega em {date}",
+  "archH": "Builds iniciais",
+  "archIntro": "Não sabe por onde começar? Escolha um estilo, carregue no planner e ajuste. Ideias tiradas da demo Alpha, não uma meta comprovada.",
+  "load": "Carregar esta build",
+  "beast": "Besta",
+  "cd": [
+   "dias",
+   "horas",
+   "min"
+  ],
+  "arch": {
+   "fire": [
+    "Duelista do Fogo",
+    "Encadeie artes marciais: o Fogo reduz o custo de espírito."
+   ],
+   "water": [
+    "Mestre da Água",
+    "Viva de desvios e ganho de espírito, puna com a lança."
+   ],
+   "earth": [
+    "Colosso da Terra",
+    "Armadura pesada, martelo grande, espírito que nunca acaba."
+   ],
+   "wood": [
+    "Sábio da Madeira",
+    "Raios à distância e muita vida."
+   ],
+   "metal": [
+    "Veneno do Metal",
+    "Envenene tudo e deixe agir, com os novos manguais."
+   ]
+  }
  },
  "ru": {
   "title": "Планировщик билдов Wo Long 2: добродетели, оружие, заклинания и боевые искусства",
@@ -561,7 +716,38 @@
   "tabF": "Вопросы",
   "empty": "Добавь очки, чтобы увидеть бонусы.",
   "note": "Значения из альфа-демо, могут измениться.",
-  "outOn": "Выход {date}"
+  "outOn": "Выход {date}",
+  "archH": "Стартовые билды",
+  "archIntro": "Не знаешь, с чего начать? Выбери стиль, загрузи в планировщик и настрой. Идеи по альфа-демо, а не проверенная мета.",
+  "load": "Загрузить билд",
+  "beast": "Зверь",
+  "cd": [
+   "дн.",
+   "ч",
+   "мин"
+  ],
+  "arch": {
+   "fire": [
+    "Дуэлянт Огня",
+    "Боевые искусства без остановки: Огонь снижает их расход духа."
+   ],
+   "water": [
+    "Мастер Воды",
+    "Живи отражениями и духом, наказывай копьём."
+   ],
+   "earth": [
+    "Колосс Земли",
+    "Тяжёлая броня, большой молот, неиссякаемый дух."
+   ],
+   "wood": [
+    "Мудрец Дерева",
+    "Молнии издалека и большой запас здоровья."
+   ],
+   "metal": [
+    "Яд Металла",
+    "Отрави всех и жди, с новыми цепами."
+   ]
+  }
  },
  "ja": {
   "title": "ウォーロン2 ビルドプランナー：徳・武器・奇術・武技",
@@ -655,7 +841,38 @@
   "tabF": "よくある質問",
   "empty": "ポイントを振ると効果が表示されます。",
   "note": "アルファ体験版の数値です。製品版で変わる可能性があります。",
-  "outOn": "{date}発売"
+  "outOn": "{date}発売",
+  "archH": "おすすめ初期ビルド",
+  "archIntro": "どこから始めるか迷ったら、スタイルを選んでプランナーに読み込み、調整しよう。アルファ体験版を元にしたアイデアで、確立したメタではありません。",
+  "load": "このビルドを読み込む",
+  "beast": "神獣",
+  "cd": [
+   "日",
+   "時間",
+   "分"
+  ],
+  "arch": {
+   "fire": [
+    "火の剣客",
+    "武技を連打。火の徳で気勢消費が下がる。"
+   ],
+   "water": [
+    "水の化勁使い",
+    "化勁と気勢獲得で戦い、槍で反撃。"
+   ],
+   "earth": [
+    "土の豪傑",
+    "重装と大槌、尽きない気勢。"
+   ],
+   "wood": [
+    "木の賢者",
+    "遠距離の雷と高い体力。"
+   ],
+   "metal": [
+    "金の毒使い",
+    "新武器の連節棍で毒を撒く。"
+   ]
+  }
  },
  "ko": {
   "title": "와룡 2 빌드 플래너: 덕, 무기, 주술, 무예",
@@ -749,7 +966,38 @@
   "tabF": "질문",
   "empty": "포인트를 넣으면 보너스가 표시됩니다.",
   "note": "알파 데모 수치이며 출시 때 바뀔 수 있습니다.",
-  "outOn": "{date} 출시"
+  "outOn": "{date} 출시",
+  "archH": "추천 시작 빌드",
+  "archIntro": "어디서 시작할지 모르겠다면 스타일을 고르고 플래너에 불러와 조정하세요. 알파 데모 기반 아이디어이며 검증된 메타는 아닙니다.",
+  "load": "이 빌드 불러오기",
+  "beast": "신수",
+  "cd": [
+   "일",
+   "시간",
+   "분"
+  ],
+  "arch": {
+   "fire": [
+    "화의 검객",
+    "무예 연타: 화 덕이 기세 소모를 줄입니다."
+   ],
+   "water": [
+    "수의 튕겨내기 달인",
+    "튕겨내기와 기세 획득으로 싸우고 창으로 응징."
+   ],
+   "earth": [
+    "토의 거인",
+    "중갑, 큰 망치, 마르지 않는 기세."
+   ],
+   "wood": [
+    "목의 현자",
+    "원거리 번개와 높은 체력."
+   ],
+   "metal": [
+    "금의 독술사",
+    "새 무기 연절곤으로 모든 적에게 독을."
+   ]
+  }
  },
  "zh": {
   "title": "卧龙2 配装模拟器：五德、武器、奇术与武技",
@@ -843,6 +1091,37 @@
   "tabF": "常见问题",
   "empty": "加点后即可看到加成。",
   "note": "数值来自 Alpha 试玩版，正式版可能调整。",
-  "outOn": "{date}发售"
+  "outOn": "{date}发售",
+  "archH": "入门配装",
+  "archIntro": "不知道从哪开始？选一种风格，载入配装器再微调。基于 Alpha 试玩版的思路，并非已验证的版本答案。",
+  "load": "载入此配装",
+  "beast": "神兽",
+  "cd": [
+   "天",
+   "小时",
+   "分"
+  ],
+  "arch": {
+   "fire": [
+    "火之剑客",
+    "连放武技：火德降低武技气势消耗。"
+   ],
+   "water": [
+    "水之化劲师",
+    "靠化劲和气势获取作战，用枪反击。"
+   ],
+   "earth": [
+    "土之猛将",
+    "重甲大锤，气势用不完。"
+   ],
+   "wood": [
+    "木之贤者",
+    "远程雷击，生命充沛。"
+   ],
+   "metal": [
+    "金之毒士",
+    "用新武器连节棍让敌人中毒。"
+   ]
+  }
  }
 }

@@ -341,3 +341,32 @@ footer a { color: var(--gold); }
 .wl-card p { margin: 0; font-size: 14px; color: var(--muted); }
 .tag-new { font-size: 11px; color: var(--bg); background: var(--gold); padding: 1px 6px; margin-left: 8px; vertical-align: middle; letter-spacing: .05em; }
 .ph-wood { --c: #6fb39a; } .ph-fire { --c: #d9505a; } .ph-earth { --c: #c39a5e; } .ph-metal { --c: #cfc9bc; } .ph-water { --c: #86a6cb; }
+.wl-hero { background: radial-gradient(ellipse 60% 80% at 85% 40%, rgba(192,49,58,.18), transparent 70%); }
+.wl-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: center; }
+.wl-wheel { width: 100%; max-width: 260px; }
+.wl-wheel text, .wl-radar text { font-family: serif; }
+.wl-cd { display: flex; gap: 10px; margin: 12px 0; }
+.wl-cd div { display: grid; justify-items: center; min-width: 74px; padding: 10px 8px; background: var(--bg-2); border: 1px solid var(--line); border-bottom: 2px solid var(--crimson); }
+.wl-cd b { font-family: var(--f-num); font-size: 30px; line-height: 1; color: var(--ink); }
+.wl-cd span { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.wl-arch { padding-block: 10px 28px; }
+.wl-arch h2 { margin: 0 0 4px; }
+.arch-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 0 6px; }
+.arch { position: relative; scroll-snap-align: start; display: grid; gap: 8px; align-content: start; padding: 16px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, var(--bg-2)), var(--bg-2) 60%); border: 1px solid var(--line); border-top: 3px solid var(--c); overflow: hidden; }
+.arch-g { position: absolute; right: -6px; top: -14px; font-family: serif; font-size: 96px; line-height: 1; color: var(--c); opacity: .14; pointer-events: none; }
+.arch h3 { margin: 0; font-size: 20px; color: var(--c); }
+.arch p { margin: 0; font-size: 14px; min-height: 3em; }
+.arch-bars { display: flex; align-items: flex-end; gap: 6px; height: 46px; }
+.arch-bars i { flex: 1; background: var(--c); min-height: 3px; opacity: .9; }
+.arch dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 13px; }
+.arch dt { color: var(--muted); } .arch dd { margin: 0; }
+.arch .btn { justify-self: start; margin-top: 4px; }
+.vplan { display: grid; grid-template-columns: minmax(0, 620px) 220px; gap: 20px; align-items: center; }
+.wl-radar { width: 100%; max-width: 220px; }
+@media (max-width: 720px) {
+  .wl-hero-in { grid-template-columns: 1fr; }
+  .wl-wheel { order: -1; max-width: 150px; justify-self: center; }
+  .vplan { grid-template-columns: 1fr; }
+  .wl-radar { justify-self: center; max-width: 200px; }
+  .wl-cd div { min-width: 64px; }
+}
