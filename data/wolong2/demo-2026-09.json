@@ -1,0 +1,40 @@
+{
+ "id": "wo-long-2",
+ "name": "Wo Long 2: Wings of Ember",
+ "short": "Wo Long 2",
+ "release": "2027-03-04",
+ "updated": "2026-12-04",
+ "dev": "Team NINJA / KOEI TECMO",
+ "platforms": ["PC (Steam)", "PS5", "Xbox Series X|S", "Nintendo Switch 2"],
+ "steam": "https://store.steampowered.com/app/4507990/Wo_Long_2_Wings_of_Ember/",
+ "official": "https://teamninja-studio.com/wolong2/us/",
+ "sources": "Team NINJA official site and Alpha Demo feedback report (2026-10-23), PlayStation Blog (2026-09-15), Fextralife Wo Long 2 wiki (Alpha Demo pages, 2026-09). Per-level values come from the Alpha Demo and may change at launch.",
+ "virtues": {
+  "wood": { "phase": "Wood", "effects": [["hp", 8, ""], ["melee", 2, ""]] },
+  "fire": { "phase": "Fire", "effects": [["spiritDmg", 1, "%"], ["maCost", -1, "%"]] },
+  "earth": { "phase": "Earth", "effects": [["weight", 1.5, ""], ["sustain", 5, ""]] },
+  "metal": { "phase": "Metal", "effects": [["persist", 5, ""]] },
+  "water": { "phase": "Water", "effects": [["atkGain", 1, "%"], ["defGain", 1, "%"]] }
+ },
+ "cycle": ["wood", "earth", "water", "fire", "metal"],
+ "weapons": [
+  { "type": "Straight Sabre", "demo": ["Ring Pommel Sabre"], "arts": ["Dawning Sky", "Jewel of Judgment", "Meteor", "Moon Break", "Pierce", "Starfall", "Turning Clouds", "Whirlwind Advance"] },
+  { "type": "Spear", "demo": ["Wooden Poled Spear"], "arts": ["Cloud Dragon", "Emerging Dragon", "Frightened Phoenix", "Helmet Breaker", "Impale", "Pegasus Thrust", "Serpent's Torment", "Whistling Vortex"] },
+  { "type": "Glaive", "demo": [], "arts": ["Dragon Slayer", "Iron Calf", "Mongrel's Rampart", "Phoenix Sunrise", "Soaring Phoenix", "Wandering Wolf", "White Crane"] },
+  { "type": "Hammer", "demo": [], "arts": ["Earth Buster", "Heaven Splitter", "Heavenly Swing", "Mountain Shaker", "Rising Tides", "Rock Crash", "Sea Split", "Thunder Crash"] },
+  { "type": "Staff", "demo": [], "arts": ["Dragontail Whip", "Goshawk's Dance", "Hundred Phoenix Sunrise", "Hunter's Strike", "Nightbird Spin", "Panther's Grit", "Plummeting Ape", "Sinking Flip", "Sunder Point"] },
+  { "type": "Jointed Flails", "new": true, "demo": ["Plainwood Jointed Flails"], "arts": ["Cloudflow", "Dragon Fang", "Falling Moon", "Gale Rush", "Phantom Rush", "Solitary Moon", "Thunderclap", "Turning Stars"] }
+ ],
+ "spells": {
+  "wood": ["Lightning Bolt", "Lightning Weapon", "Absorb Vitality", "Inner Breath", "Thunderstroke Blade", "Heaven's Rage", "Barbed Nightmare"],
+  "fire": ["Blasting Flare", "Fire Bolt", "Flame Weapon", "Devouring Flames", "Amplify Damage", "Predestined Doom", "Bursting Fireball"],
+  "earth": ["Mighty Shockwave", "Enveloping Earthspike", "Stone Weapon", "Revenant Comets", "Rock Toughness", "Enhanced Defense", "Fiend Vanquisher"],
+  "metal": ["Poison Bubbles", "Repression Crush", "Metallic Execution", "Toxin Weapon", "Calamity Bolts", "Ravaging Axe", "Thorny Ground"],
+  "water": ["Frost Lance", "Aqua Blink", "Cloud Stance", "Ice Weapon", "Flashing Icicles", "Unrelenting Frost", "Frozen Splinters"]
+ },
+ "beasts": [
+  { "name": "Qinglong", "phase": "wood", "insight": "Insight Jump" },
+  { "name": "Baihu", "phase": "metal", "insight": "Insight Deflect" },
+  { "name": "Xuanwu", "phase": "water", "insight": "Insight Aerial Skill" }
+ ]
+}
