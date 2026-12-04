@@ -128,7 +128,9 @@
   "k3": "Arsenal",
   "k4": "Wizardry",
   "pickStyle": "Pick a style",
-  "inDays": "in {n} days"
+  "inDays": "in {n} days",
+  "bonus": "Your bonuses",
+  "wheelCap": "Click a phase. Arrows follow the game's phase cycle."
  },
  "fr": {
   "title": "Wo Long 2 Build Planner : vertus, armes, sorts et arts martiaux",
@@ -259,7 +261,9 @@
   "k3": "Arsenal",
   "k4": "Sorcellerie",
   "pickStyle": "Choisis un style",
-  "inDays": "dans {n} jours"
+  "inDays": "dans {n} jours",
+  "bonus": "Tes bonus",
+  "wheelCap": "Clique sur une phase. Les flèches suivent le cycle des phases du jeu."
  },
  "de": {
   "title": "Wo Long 2 Build Planner: Tugenden, Waffen, Zauber und Kampfkünste",
@@ -390,7 +394,9 @@
   "k3": "Arsenal",
   "k4": "Zauberei",
   "pickStyle": "Wähle einen Stil",
-  "inDays": "in {n} Tagen"
+  "inDays": "in {n} Tagen",
+  "bonus": "Deine Boni",
+  "wheelCap": "Wähle eine Phase. Die Pfeile folgen dem Phasenzyklus des Spiels."
  },
  "es": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, hechizos y artes marciales",
@@ -521,7 +527,9 @@
   "k3": "Arsenal",
   "k4": "Hechicería",
   "pickStyle": "Elige un estilo",
-  "inDays": "en {n} días"
+  "inDays": "en {n} días",
+  "bonus": "Tus bonificaciones",
+  "wheelCap": "Pulsa una fase. Las flechas siguen el ciclo de fases del juego."
  },
  "pt": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, magias e artes marciais",
@@ -652,7 +660,9 @@
   "k3": "Arsenal",
   "k4": "Feitiçaria",
   "pickStyle": "Escolha um estilo",
-  "inDays": "em {n} dias"
+  "inDays": "em {n} dias",
+  "bonus": "Seus bônus",
+  "wheelCap": "Clique numa fase. As setas seguem o ciclo de fases do jogo."
  },
  "ru": {
   "title": "Планировщик билдов Wo Long 2: добродетели, оружие, заклинания и боевые искусства",
@@ -783,7 +793,9 @@
   "k3": "Арсенал",
   "k4": "Магия",
   "pickStyle": "Выбери стиль",
-  "inDays": "через {n} дн."
+  "inDays": "через {n} дн.",
+  "bonus": "Твои бонусы",
+  "wheelCap": "Нажми на фазу. Стрелки показывают цикл фаз в игре."
  },
  "ja": {
   "title": "ウォーロン2 ビルドプランナー：徳・武器・奇術・武技",
@@ -914,7 +926,9 @@
   "k3": "武器",
   "k4": "奇術",
   "pickStyle": "スタイルを選ぶ",
-  "inDays": "あと{n}日"
+  "inDays": "あと{n}日",
+  "bonus": "ボーナス",
+  "wheelCap": "フェーズを選んでください。矢印はゲーム内の五行の循環です。"
  },
  "ko": {
   "title": "와룡 2 빌드 플래너: 덕, 무기, 주술, 무예",
@@ -1045,7 +1059,9 @@
   "k3": "무기",
   "k4": "주술",
   "pickStyle": "스타일 선택",
-  "inDays": "{n}일 남음"
+  "inDays": "{n}일 남음",
+  "bonus": "보너스",
+  "wheelCap": "속성을 눌러 보세요. 화살표는 게임의 오행 순환입니다."
  },
  "zh": {
   "title": "卧龙2 配装模拟器：五德、武器、奇术与武技",
@@ -1176,6 +1192,8 @@
   "k3": "武器",
   "k4": "奇术",
   "pickStyle": "选择风格",
-  "inDays": "还有 {n} 天"
+  "inDays": "还有 {n} 天",
+  "bonus": "你的加成",
+  "wheelCap": "点击一个五行。箭头为游戏中的五行循环。"
  }
 }
