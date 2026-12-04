@@ -439,6 +439,7 @@ ${g.kinds.map(kindSec).join("\n")}
         `<style>\n${WLCSS.replaceAll("%BASE%", base)}</style>\n`;
       const langs = Object.values(LANGS).map((L) => `<a href="${base}${PREFIX[L.lang.code]}${rel}" hreflang="${L.lang.code}"${L.lang.code === lang ? ' aria-current="true"' : ""}>${L.lang.name}</a>`).join("");
       const GLY = { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" }, BG = { Qinglong: "龍", Baihu: "虎", Xuanwu: "龜" };
+      const WG = { "Straight Sabre": "劍", Spear: "槍", Glaive: "戟", Hammer: "錘", Staff: "棍", "Jointed Flails": "鞭" };
       const cycle = WL.cycle.map((k) => W.virtues[k]).join(" → ") + " → " + W.virtues[WL.cycle[0]];
       const days = Math.max(0, Math.ceil((new Date(WL.release + "T00:00:00Z") - new Date(WL.updated + "T12:00:00Z")) / 864e5));
       const A = WL.archetypes.map((a) => ({ id: a.id, name: W.arch[a.id][0], line: W.arch[a.id][1], v: VK.map((k) => a.v[k]), weapon: a.weapon, spells: a.spells, beast: a.beast }));
@@ -449,7 +450,7 @@ ${g.kinds.map(kindSec).join("\n")}
       const arcs = WL.cycle.map((_, i) => { const [x1, y1] = pt(ang(i) + 17), [x2, y2] = pt(ang(i + 1) - 17); return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" marker-end="url(#ah)"/>`; }).join("");
       const nodes = WL.cycle.map((k, i) => { const [x, y] = pt(ang(i)), ai = A.findIndex((a) => a.id === k); return `<button type="button" class="node ph-${k}" style="left:${x}%;top:${y}%" data-a="${ai}" aria-pressed="${ai === 0}" aria-label="${esc(A[ai].name)}"><span class="gly">${GLY[k]}</span><small>${esc(W.virtues[k])}</small></button>`; }).join("");
       const cfg = { vk: VK, fx: Object.fromEntries(VK.map((k) => [k, WL.virtues[k].effects])), lab: W.fx, copied: W.copied, empty: W.empty, A, pips: PIPS, vn: VK.map((k) => W.virtues[k]), gly: VK.map((k) => GLY[k]),
-        W: WL.weapons.map((w) => ({ type: w.type, demo: w.demo, arts: w.arts, n: fill(W.artsN, { n: w.arts.length }) })), S: VK.map((k) => WL.spells[k]), demoW: W.demoW };
+        W: WL.weapons.map((w) => ({ type: w.type, g: WG[w.type] || "", demo: w.demo, arts: w.arts, n: fill(W.artsN, { n: w.arts.length }) })), S: VK.map((k) => WL.spells[k]), demoW: W.demoW };
       const sec = (id, n, h, sub, inner) => `<section class="wl-sec" id="${id}"><div class="wrap"><div class="sec-h"><span class="n">${n}</span><h2>${esc(h)}</h2></div>${sub ? `<p class="sec-sub">${esc(sub)}</p>` : ""}${inner}</div></section>`;
       const wtag = (w) => fill(W.artsN, { n: w.arts.length }) + (w.demo.length ? " · " + W.demoW + " : " + w.demo.join(", ") : "");
       const body = `<header class="wl-head"><div class="wrap">
@@ -457,7 +458,7 @@ ${g.kinds.map(kindSec).join("\n")}
   <details class="wl-langs"><summary>${lang.toUpperCase()} ▾</summary><div>${langs}</div></details>
 </div></header>
 <main>
-<section class="wl-hero"><div class="wrap">
+<section class="wl-hero"><span class="wl-mark gly" aria-hidden="true">臥龍</span><div class="embers" aria-hidden="true">${"<i></i>".repeat(12)}</div><div class="wrap">
   <p class="wl-when">${esc(WL.name)} · ${esc(fill(W.outOn, v))} · ${esc(fill(W.inDays, { n: days }))}</p>
   <h1>${esc(W.h1)}</h1>
   <p class="lede">${esc(W.lede)}</p>
@@ -483,7 +484,7 @@ ${g.kinds.map(kindSec).join("\n")}
     </article>
   </div>
 </div></section>
-${sec("virtues", "一", W.plH, W.plIntro, `<div class="scroll"><div class="plan">
+${sec("virtues", "一", W.plH, W.plIntro, `<div class="scroll"><span class="seal big" id="v-seal" aria-hidden="true">德</span><div class="plan">
   <div>${VK.map((k) => `<div class="vrow ph-${k}"><span class="gly">${GLY[k]}</span><h3>${esc(W.virtues[k])}<small>${esc(W.vdesc[k])}</small></h3><span class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="− ${esc(W.virtues[k])}">−</button><output id="v-${k}" class="num">0</output><button type="button" data-k="${k}" data-d="1" aria-label="+ ${esc(W.virtues[k])}">+</button></span><span class="line"><i id="b-${k}" style="width:0%"></i></span></div>`).join("")}</div>
   <div class="bonus"><h3>${esc(W.bonus)}</h3><div id="vsum"></div></div>
   </div>
@@ -491,10 +492,10 @@ ${sec("virtues", "一", W.plH, W.plIntro, `<div class="scroll"><div class="plan"
 </div>`)}
 ${sec("weapons", "二", W.wpH, W.wpIntro, `<div class="arsenal">
   <ul class="wlist">${WL.weapons.map((w, i) => `<li><button type="button" data-grp="w" data-i="${i}" aria-pressed="${i === 0}">${esc(w.type)}${w.new ? ` <em>${esc(W.newTag)}</em>` : ""}</button></li>`).join("")}</ul>
-  <div class="detail"><h3 id="w-name">${esc(WL.weapons[0].type)}</h3><span class="tag" id="w-tag">${esc(wtag(WL.weapons[0]))}</span><ol class="arts" id="w-arts">${WL.weapons[0].arts.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
+  <div class="detail"><span class="wm gly" id="w-gly" aria-hidden="true">${WG[WL.weapons[0].type] || ""}</span><h3 id="w-name">${esc(WL.weapons[0].type)}</h3><span class="tag" id="w-tag">${esc(wtag(WL.weapons[0]))}</span><ol class="arts" id="w-arts">${WL.weapons[0].arts.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
 </div>`)}
 ${sec("spells", "三", W.spH, fill(W.spIntro, { cycle }), `<div class="seals">${VK.map((k, i) => `<button type="button" class="ph-${k}" data-grp="s" data-i="${i}" aria-pressed="${i === 0}"><span class="gly">${GLY[k]}</span>${esc(W.virtues[k])}</button>`).join("")}</div>
-<ol class="arts" id="s-list">${WL.spells[VK[0]].map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`)}
+<div class="detail"><span class="wm gly ph-${VK[0]}" id="s-gly" aria-hidden="true">${GLY[VK[0]]}</span><ol class="arts" id="s-list">${WL.spells[VK[0]].map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`)}
 ${sec("beasts", "四", W.bH, W.bIntro, `<div class="beasts">${WL.beasts.map((b) => `<div class="ph-${b.phase}"><span class="gly">${BG[b.name] || GLY[b.phase]}</span><h3>${esc(b.name)}</h3><p>${esc(W.virtues[b.phase])} · ${esc(fill(W.boosts, { insight: b.insight }))}</p></div>`).join("")}</div>`)}
 ${sec("faq", "五", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}<details><summary>${esc(W.nwH)}</summary><ul>${W.nw.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></div>
 <p class="fine" style="margin-top:18px">${esc(W.launchNote)}</p>`)}
@@ -507,6 +508,7 @@ ${sec("faq", "五", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<detail
   const draw = () => {
     let tot = 0, rows = ""; const mx = Math.max(10, ...C.vk.map((k) => V[k]));
     for (const k of C.vk) { $("v-" + k).textContent = V[k]; $("b-" + k).style.width = (100 * V[k] / mx) + "%"; tot += V[k]; for (const [s, per, u] of C.fx[k]) { const x = per * V[k]; if (x) rows += '<div class="row"><span>' + esc(C.lab[s]) + '</span><span class="dots"></span><span class="num">' + (x > 0 ? "+" : "") + fmt(x) + u + '</span></div>'; } }
+    const top = C.vk.reduce((a, k) => (V[k] > V[a] ? k : a), C.vk[0]); $("v-seal").textContent = tot ? C.gly[C.vk.indexOf(top)] : "德";
     $("vsum").innerHTML = rows || '<p class="empty">' + esc(C.empty) + '</p>'; $("v-total").textContent = tot;
     history.replaceState(null, "", tot ? "#V-" + C.vk.map((k) => V[k]).join("-") : location.pathname);
   };
@@ -516,13 +518,13 @@ ${sec("faq", "五", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<detail
   $("v-share").addEventListener("click", (e) => { try { navigator.clipboard.writeText(location.href); e.target.textContent = C.copied; } catch (_) {} });
   let ai = 0;
   const pick = (i) => { ai = i; const a = C.A[i], k = a.id, vi = C.vk.indexOf(k);
-    $("wheel").className = "wheel ph-" + k; $("a-card").className = "scroll ph-" + k; $("a-gly").textContent = C.gly[vi]; $("a-seal").textContent = C.gly[vi];
+    $("wheel").className = "wheel ph-" + k; const g = $("a-gly"); g.classList.remove("in"); void g.offsetWidth; g.classList.add("in"); $("a-card").className = "scroll ph-" + k; $("a-gly").textContent = C.gly[vi]; $("a-seal").textContent = C.gly[vi];
     $("a-name").textContent = a.name; $("a-line").textContent = a.line; $("a-wp").textContent = a.weapon; $("a-bt").textContent = a.beast; $("a-sp").textContent = a.spells.join(" · ");
     $("a-pips").innerHTML = C.vk.map((v, j) => '<div class="ph-' + v + '"><span class="gly">' + C.gly[j] + '</span><span>' + esc(C.vn[j]) + '</span><i>' + Array.from({ length: C.pips }, (_, p) => p < a.v[j] ? '<b class="on"></b>' : "<b></b>").join("") + '</i><span class="num">' + a.v[j] + '</span></div>').join("");
     document.querySelectorAll(".wheel .node").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.a === i)); };
   document.querySelectorAll(".wheel .node").forEach((b) => b.addEventListener("click", () => pick(+b.dataset.a)));
-  const show = { w: (i) => { const w = C.W[i]; $("w-name").textContent = w.type; $("w-tag").textContent = w.n + (w.demo.length ? " · " + C.demoW + " : " + w.demo.join(", ") : ""); $("w-arts").innerHTML = w.arts.map((x) => "<li>" + esc(x) + "</li>").join(""); },
-    s: (i) => { $("s-list").innerHTML = C.S[i].map((x) => "<li>" + esc(x) + "</li>").join(""); } };
+  const show = { w: (i) => { const w = C.W[i]; $("w-gly").textContent = w.g; $("w-name").textContent = w.type; $("w-tag").textContent = w.n + (w.demo.length ? " · " + C.demoW + " : " + w.demo.join(", ") : ""); $("w-arts").innerHTML = w.arts.map((x) => "<li>" + esc(x) + "</li>").join(""); },
+    s: (i) => { $("s-gly").textContent = C.gly[i]; $("s-gly").className = "wm gly ph-" + C.vk[i]; $("s-list").innerHTML = C.S[i].map((x) => "<li>" + esc(x) + "</li>").join(""); } };
   document.querySelectorAll("[data-grp]").forEach((b) => b.addEventListener("click", () => { const g = b.dataset.grp; show[g](+b.dataset.i); document.querySelectorAll('[data-grp="' + g + '"]').forEach((x) => x.setAttribute("aria-pressed", x === b)); }));
   $("a-load").addEventListener("click", () => { C.A[ai].v.forEach((n, i) => (V[C.vk[i]] = n)); draw(); $("virtues").scrollIntoView({ behavior: "smooth" }); });
   draw();
