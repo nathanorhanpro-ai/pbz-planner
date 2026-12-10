@@ -117,7 +117,11 @@
   "whereToFind": "Fundort",
   "search": "Waffe suchen",
   "noResult": "Keine Waffe gefunden.",
-  "tier": "Rang {t}"
+  "tier": "Rang {t}",
+  "vsLink": "{a} mit {b} vergleichen",
+  "weekH": "Build der Woche",
+  "weekNote": "Jeden Montag ein neuer Build.",
+  "updH": "Updates der Seite"
  },
  "pitch": {
   "summon": "Ruft Hilfe herbei oder unterstützt dich direkt. {extra}.",

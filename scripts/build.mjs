@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
-const CSS = read("src/style.css"), PLANNER = read("src/planner.html"), LOGIC = read("src/logic.js");
+const CHANGELOG = JSON.parse(read("data/changelog.json")), CSS = read("src/style.css"), PLANNER = read("src/planner.html"), LOGIC = read("src/logic.js");
 const SITE = JSON.parse(read("data/site.json"));
 const DETAILS = existsSync(join(root, "data/weapon-details-2026-11-19.json")) ? JSON.parse(read("data/weapon-details-2026-11-19.json")).weapons : {};
 const FX30 = existsSync(join(root, "data/fextralife-2026-11-11.json")) ? JSON.parse(read("data/fextralife-2026-11-11.json")).weapons : {};
@@ -263,6 +263,7 @@ function weaponPage(g, T, L, it, base) {
     <div class="meta"><span>${esc(T.kinds[it.kind])}</span><span>${esc(T.types[it.type])}</span>${it.rarity ? `<span class="rar-${it.rarity}">${esc(T.rarity[it.rarity])}</span>` : ""}${tier ? `<a class="tier-chip tg-${tier.toLowerCase()}" href="${base}${P}tier-list/index.html#${it.kind}">${esc(fill(T.ui.tier, { t: tier }))}</a>` : ""}</div>
     <h1 style="font-size:clamp(32px,5vw,52px)">${esc(it.name)}</h1>
     <p class="pitch">${esc(L.pitch(it, "base"))}</p>${it.zone ? `\n    <p class="where"><b>${esc(T.ui.whereToFind)} :</b> <a href="${base}${P}locations/index.html#${it.zone.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${esc(it.zone)}</a> · <a href="${base}${P}builds/${it.stage}/index.html">${esc(T.stages[it.stage])}</a></p>` : ""}${it.temperOf ? `\n    <p class="where"><b>${esc(T.ui.whereToFind)} :</b> <a href="${base}${P}weapons/${it.temperOf}/index.html">${esc(fill(T.pg.temperOf, { name: g.items.find((x) => x.id === it.temperOf).name }))}</a></p>` : ""}
+    ${(() => { const v = (o) => o.stats.max.damage ?? -1, r = g.items.filter((o) => o.id !== it.id && o.kind === it.kind && !o.extra && v(o) > 0).sort((a, b) => (b.type === it.type) - (a.type === it.type) || v(b) - v(a))[0]; return r ? `<p class="vs-link"><a href="${process.env.CF_PAGES ? planner.replace(/index\.html$/, "") : planner}?vs=${it.id},${r.id}">${esc(fill(T.ui.vsLink, { a: it.name, b: r.name }))} →</a></p>` : ""; })()}
     ${rows ? `<table class="stat-table"><thead><tr><th>${esc(T.ui.statsTitle)}</th><th class="r">${esc(T.levels.base)}</th><th class="r">${esc(T.levels.max)}</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="trust">${esc(T.ui.noStats)}</p>`}
     <p class="trust ${st}"><b>${esc(L.trust(it))}</b>${src ? ` · ${esc(T.ui.sourcesAt1)}${esc(src)}` : ""}</p>
     <div class="equip"><a class="btn" href="${planner}#W-${it.id}">${esc(T.ui.openInPlanner)}</a>${SITE.reportUrl ? `<a class="btn ghost" href="${esc(reportHref(it.name, T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}</div>
@@ -306,6 +307,16 @@ for (const f of games) {
       .replace("{{INDEX}}", () => indexHtml(g, T, (i) => `weapons/${i.id}/index.html`))
       .replace("{{FAQ}}", () => faq.html).replace("{{FOOTER}}", () => footer(T, pBase))
       .replace("{{PROMO}}", () => promoBlock(T))
+      .replace("{{WEEK}}", () => {
+        const val = (o) => o.stats.max.damage ?? o.stats.base.damage ?? -1;
+        const W = [...new Set(g.items.map((i) => i.type))].map((type) => g.items.filter((o) => o.type === type && ["agree", "verified"].includes(L.stateOf(o)) && !o.extra && val(o) > 0).sort((a, b) => val(b) - val(a))[0]).filter(Boolean)
+          .map((m) => [m, bestBuild(g, L, m)]).filter(([, b]) => b);
+        if (!W.length) return "";
+        const card = (o, core) => `<a class="mini${core ? " core" : ""}" href="${pBase}${P}weapons/${o.id}/index.html">${o.image ? `<img src="${pBase}assets/thumbs/${o.image}" alt="${esc(o.name)}" loading="lazy">` : ""}<span>${esc(o.name)}</span><small>${esc(T.kinds[o.kind])} · ${esc(T.types[o.type])}</small></a>`;
+        return `<section class="band week" aria-labelledby="h-week"><div class="inner"><h2 id="h-week">${esc(T.ui.weekH)}</h2>${W.map(([m, b], i) => `<div class="week-b" data-i="${i}"${i ? " hidden" : ""}><p class="week-t">${esc(fill(T.pg.hubTypeH, { type: T.types[m.type], name: m.name }))} <small>${esc(T.ui.weekNote)}</small></p><div class="cards build-cards">${b.picks.map(([o]) => card(o, o.id === m.id)).join("")}</div><div class="equip"><a class="btn" href="${pBase}${P}index.html${b.hash}">${esc(T.ui.openInPlanner)}</a></div></div>`).join("")}
+<script>(() => { const xs = document.querySelectorAll(".week-b"), i = Math.floor((Date.now() / 864e5 + 3) / 7) % xs.length; xs.forEach((x, j) => (x.hidden = j !== i)); })();</script></div></section>`;
+      })
+      .replace("{{UPDATES}}", () => `<section class="band updates" aria-labelledby="h-upd"><div class="inner"><h2 id="h-upd">${esc(T.ui.updH)}</h2><ul class="upd">${CHANGELOG.slice(0, 5).map(([d, t]) => `<li><time datetime="${d}">${esc(new Intl.DateTimeFormat(T.lang.locale, { day: "numeric", month: "short" }).format(new Date(d + "T12:00:00Z")))}</time><span>${esc(t[lang] || t.en)}</span></li>`).join("")}</ul></div></section>`)
       .replace("{{SUPPORT}}", () => (SITE.support ? `<a class="btn ghost" href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : "") + "")
       .replace("{{DATA}}", () => json(g)).replace("{{T}}", () => json(T)).replace("{{LOGIC}}", () => LOGIC)
       .replaceAll("{{BASE}}", pBase);

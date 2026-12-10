@@ -117,7 +117,11 @@
   "whereToFind": "获取地点",
   "search": "搜索武器",
   "noResult": "未找到武器。",
-  "tier": "{t} 级"
+  "tier": "{t} 级",
+  "vsLink": "对比 {a} 和 {b}",
+  "weekH": "本周配装",
+  "weekNote": "每周一更新。",
+  "updH": "网站更新"
  },
  "pitch": {
   "summon": "可召唤援手或直接为你提供支援。{extra}。",

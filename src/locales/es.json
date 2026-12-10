@@ -117,7 +117,11 @@
   "whereToFind": "Dónde encontrarla",
   "search": "Buscar un arma",
   "noResult": "No se encontró ningún arma.",
-  "tier": "Rango {t}"
+  "tier": "Rango {t}",
+  "vsLink": "Comparar {a} con {b}",
+  "weekH": "Build de la semana",
+  "weekNote": "Uno nuevo cada lunes.",
+  "updH": "Novedades del sitio"
  },
  "pitch": {
   "summon": "Invoca ayuda o te apoya directamente. {extra}.",

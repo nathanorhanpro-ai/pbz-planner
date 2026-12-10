@@ -54,6 +54,8 @@
     {{PROMO}}
   </div></section>
 
+  {{WEEK}}
+
   <section class="index band" aria-labelledby="h-index"><div class="inner">
     <div style="display:grid;gap:6px">
       <span class="kicker">{{t.ui.allWeaponsKicker}}</span>
@@ -61,6 +63,8 @@
     </div>
     {{INDEX}}
   </div></section>
+
+  {{UPDATES}}
 
   <section class="index band" aria-labelledby="h-faq"><div class="inner">
     <h2 id="h-faq">{{t.faq.title}}</h2>
@@ -100,6 +104,9 @@
   let filter = { kind: "blade", type: "" };
   let current = loadout[0], showSrc = false;
   let cmp = [loadout[0], loadout[1]];
+  const vsQ = (new URLSearchParams(location.search).get("vs") || "").split(",").filter((id) => byId[id]);
+  if (vsQ.length === 2) cmp = vsQ;
+  const vsUrl = () => { try { const u = new URL(location.href); u.searchParams.set("vs", cmp.join(",")); history.replaceState(null, "", u); } catch (_) {} };
   const want = /^#W-([a-z0-9-]+)$/.exec(location.hash);
   if (want && byId[want[1]]) { current = want[1]; filter.kind = byId[current].kind; }
 
@@ -217,7 +224,7 @@
     }).join("") || `<p class="trust">${T.ui.noStats}</p>`;
     $("duel").innerHTML = `${side(a, 0)}<div class="duel-mid"><div class="level" role="group" aria-label="${T.ui.levelLabel}">${G.levels.map((l) => `<button type="button" data-l="${l}" aria-pressed="${l === lvl}">${T.levels[l]}</button>`).join("")}</div>${rows}</div>${side(b, 1)}`;
   }
-  $("duel").addEventListener("change", (e) => { const sel = e.target.closest("select"); if (sel) { cmp[+sel.dataset.i] = sel.value; renderDuel(); } });
+  $("duel").addEventListener("change", (e) => { const sel = e.target.closest("select"); if (sel) { cmp[+sel.dataset.i] = sel.value; renderDuel(); vsUrl(); } });
   $("duel").addEventListener("click", (e) => { const lv = e.target.closest("[data-l]"); if (lv) { lvl = lv.dataset.l; renderStage(); renderDuel(); renderLoadout(); } });
 
   function renderLoadout() {
@@ -277,5 +284,6 @@
   window.addEventListener("hashchange", () => { const h = readHash(); if (h) { loadout = h; renderStage(); renderRail(); renderLoadout(); } });
 
   renderTypes(); renderStage(); renderRail(); renderDuel(); renderLoadout();
+  if (vsQ.length === 2) requestAnimationFrame(() => $("h-compare").scrollIntoView({ block: "start" }));
 })();
 </script>

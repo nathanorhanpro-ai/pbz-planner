@@ -117,7 +117,11 @@
   "whereToFind": "Where to find",
   "search": "Search a weapon",
   "noResult": "No weapon found.",
-  "tier": "{t} tier"
+  "tier": "{t} tier",
+  "vsLink": "Compare {a} with {b}",
+  "weekH": "Build of the week",
+  "weekNote": "A new pick every Monday.",
+  "updH": "Site updates"
  },
  "pitch": {
   "summon": "Summons help or supports you directly. {extra}.",

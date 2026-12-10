@@ -117,7 +117,11 @@
   "whereToFind": "入手場所",
   "search": "武器を検索",
   "noResult": "武器が見つかりません。",
-  "tier": "{t}ランク"
+  "tier": "{t}ランク",
+  "vsLink": "{a}と{b}を比較",
+  "weekH": "今週のビルド",
+  "weekNote": "毎週月曜に更新。",
+  "updH": "サイト更新履歴"
  },
  "pitch": {
   "summon": "援軍を呼ぶ、または直接あなたを支援する。{extra}。",
