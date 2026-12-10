@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
-const CHANGELOG = JSON.parse(read("data/changelog.json")), CSS = read("src/style.css"), PLANNER = read("src/planner.html"), LOGIC = read("src/logic.js");
+const CHANGELOG = JSON.parse(read("data/changelog.json")), COMMUNITY = JSON.parse(read("data/community.json")), CSS = read("src/style.css"), PLANNER = read("src/planner.html"), LOGIC = read("src/logic.js");
 const SITE = JSON.parse(read("data/site.json"));
 const DETAILS = existsSync(join(root, "data/weapon-details-2026-11-19.json")) ? JSON.parse(read("data/weapon-details-2026-11-19.json")).weapons : {};
 const FX30 = existsSync(join(root, "data/fextralife-2026-11-11.json")) ? JSON.parse(read("data/fextralife-2026-11-11.json")).weapons : {};
@@ -402,6 +402,12 @@ ${sec("start", T.pg.start, T.stages.early, g.items.filter((i) => i.stage && !i.z
 ${g.zoneOrder.map((z) => { const xs = g.items.filter((i) => i.zone === z); return sec(slugOf(z), z, xs[0] ? T.stages[xs[0].stage] : "", xs); }).join("\n")}
 ${tempered.length ? `<section class="wsec band" id="tempered"><div class="inner"><h2>${esc(T.pg.tempered)}</h2><div class="cards">${tempered.map((o) => `<a class="mini" href="${base}${P}weapons/${o.id}/index.html">${o.image ? `<img src="${base}assets/thumbs/${o.image}" alt="${esc(o.name)}" loading="lazy">` : ""}<span>${esc(o.name)}</span><small>${esc(fill(T.pg.temperOf, { name: byId[o.temperOf].name }))}</small></a>`).join("")}</div></div></section>` : ""}
 ${sec("unknown", T.pg.unknown, "", unknown)}`;
+    });
+    // Builds de la communauté : page publiée seulement à partir de 3 vrais builds de joueurs (data/community.json).
+    if (COMMUNITY.length >= 3) guide("community/index.html", fill(T.pg.commTitle, { game: g.name }), T.pg.commDesc, T.pg.commH1, (base) => {
+      const card = cardOf(base);
+      return `<section class="band ghead"><div class="inner"><span class="kicker">${esc(T.pg.guides)}</span><h1>${esc(T.pg.commH1)}</h1><p>${esc(T.pg.commIntro)}</p></div></section>
+${COMMUNITY.map((c) => `<section class="wsec band"><div class="inner"><h2>${esc(c.title)}</h2><p class="trust">${c.source ? `<a href="${esc(c.source)}" rel="nofollow noopener" target="_blank">${esc(fill(T.pg.commBy, { by: c.by }))}</a>` : esc(fill(T.pg.commBy, { by: c.by }))}${c.note ? ` · ${esc(c.note)}` : ""}</p><div class="cards build-cards">${c.ids.map((id) => card(byId[id])).join("")}</div><div class="equip"><a class="btn" href="${base}${P}index.html${L.hashOf(c.ids, g.levels[g.levels.length - 1])}">${esc(T.ui.openInPlanner)}</a></div></div></section>`).join("\n")}`;
     });
     // Tier list : classement par dégâts au niveau max, par famille. Les égalités partagent le même rang.
     guide("tier-list/index.html", fill(T.pg.tierTitle, { game: g.name, date }), fill(T.pg.tierDesc, { game: g.name }), T.pg.tierH1, (base) => {

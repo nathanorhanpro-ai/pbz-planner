@@ -121,7 +121,8 @@
   "vsLink": "对比 {a} 和 {b}",
   "weekH": "本周配装",
   "weekNote": "每周一更新。",
-  "updH": "网站更新"
+  "updH": "网站更新",
+  "shareText": "我的 Phantom Blade Zero 配装：{list}"
  },
  "pitch": {
   "summon": "可召唤援手或直接为你提供支援。{extra}。",
@@ -205,7 +206,12 @@
   "hubStages": "按游戏进度的配装",
   "hubTypes": "每种武器类型的最佳配装",
   "hubTypeH": "{type}：以{name}为核心的配装",
-  "hubSee": "完整攻略"
+  "hubSee": "完整攻略",
+  "commH1": "社区配装",
+  "commTitle": "{game} 社区配装：玩家分享的配装",
+  "commDesc": "玩家在 Reddit 和 X 上分享的 Phantom Blade Zero 配装，可一键在配装器中打开。",
+  "commIntro": "玩家分享的配装。想上榜？在配装器里用 Reddit 或 X 按钮分享吧。",
+  "commBy": "分享者：{by}"
  },
  "nav": {
   "label": "导航",

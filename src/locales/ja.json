@@ -121,7 +121,8 @@
   "vsLink": "{a}と{b}を比較",
   "weekH": "今週のビルド",
   "weekNote": "毎週月曜に更新。",
-  "updH": "サイト更新履歴"
+  "updH": "サイト更新履歴",
+  "shareText": "Phantom Blade Zeroの私のビルド：{list}"
  },
  "pitch": {
   "summon": "援軍を呼ぶ、または直接あなたを支援する。{extra}。",
@@ -205,7 +206,12 @@
   "hubStages": "進行度別ビルド",
   "hubTypes": "武器タイプ別おすすめビルド",
   "hubTypeH": "{type}：{name}中心のビルド",
-  "hubSee": "詳しいガイド"
+  "hubSee": "詳しいガイド",
+  "commH1": "コミュニティビルド",
+  "commTitle": "{game} コミュニティビルド：プレイヤー投稿の装備",
+  "commDesc": "RedditやXでプレイヤーが共有したPhantom Blade Zeroの装備。プランナーで開けます。",
+  "commIntro": "プレイヤーが共有したビルドです。プランナーのReddit・Xボタンから共有すると掲載されるかも。",
+  "commBy": "投稿：{by}"
  },
  "nav": {
   "label": "ナビゲーション",

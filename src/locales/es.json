@@ -121,7 +121,8 @@
   "vsLink": "Comparar {a} con {b}",
   "weekH": "Build de la semana",
   "weekNote": "Uno nuevo cada lunes.",
-  "updH": "Novedades del sitio"
+  "updH": "Novedades del sitio",
+  "shareText": "Mi build de Phantom Blade Zero: {list}"
  },
  "pitch": {
   "summon": "Invoca ayuda o te apoya directamente. {extra}.",
@@ -205,7 +206,12 @@
   "hubStages": "Builds por etapa del juego",
   "hubTypes": "Mejor build para cada tipo de arma",
   "hubTypeH": "Build con {name} ({type})",
-  "hubSee": "Guía completa"
+  "hubSee": "Guía completa",
+  "commH1": "Builds de la comunidad",
+  "commTitle": "Builds de la comunidad de {game}: loadouts de jugadores",
+  "commDesc": "Loadouts de Phantom Blade Zero compartidos por jugadores en Reddit y X, con enlace al planificador.",
+  "commIntro": "Builds enviados por jugadores. ¿Quieres el tuyo aquí? Compártelo desde el planificador con Reddit o X.",
+  "commBy": "Compartido por {by}"
  },
  "nav": {
   "label": "Navegación",

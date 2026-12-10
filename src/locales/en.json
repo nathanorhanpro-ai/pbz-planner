@@ -121,7 +121,8 @@
   "vsLink": "Compare {a} with {b}",
   "weekH": "Build of the week",
   "weekNote": "A new pick every Monday.",
-  "updH": "Site updates"
+  "updH": "Site updates",
+  "shareText": "My Phantom Blade Zero build: {list}"
  },
  "pitch": {
   "summon": "Summons help or supports you directly. {extra}.",
@@ -205,7 +206,12 @@
   "hubStages": "Builds by game stage",
   "hubTypes": "Best build for each weapon type",
   "hubTypeH": "{type}: build around {name}",
-  "hubSee": "Full guide"
+  "hubSee": "Full guide",
+  "commH1": "Community builds",
+  "commTitle": "{game} Community Builds: Loadouts Shared by Players",
+  "commDesc": "Phantom Blade Zero loadouts shared by players on Reddit and X, each with a one-click planner link.",
+  "commIntro": "Builds sent by players. Want yours here? Share it from the planner with the Reddit or X button.",
+  "commBy": "Shared by {by}"
  },
  "nav": {
   "label": "Navigation",

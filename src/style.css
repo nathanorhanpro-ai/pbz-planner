@@ -347,3 +347,6 @@ footer a { color: var(--gold); }
 .upd time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 2px; }
 .vs-link { margin: 0 0 10px; font-size: 14px; }
 .week, .updates { padding-block: 36px; border-top: 1px solid var(--line); }
+.social { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
+.social a { padding: 8px 12px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+.social a:hover { color: var(--ink); border-color: var(--muted); }

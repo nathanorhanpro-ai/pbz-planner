@@ -45,6 +45,7 @@
         <ul class="advice" id="advice"></ul>
         <div class="share">
           <button id="share" type="button" class="btn">{{t.ui.share}}</button>
+          <span class="social"><a id="sh-reddit" href="https://www.reddit.com/r/PhantomBladeZero/submit" target="_blank" rel="noopener">Reddit</a><a id="sh-x" href="https://x.com/intent/post" target="_blank" rel="noopener">X</a></span>
           <button id="reset" type="button" class="btn ghost">{{t.ui.recommended}}</button>
           {{SUPPORT}}
           <span class="toast" id="toast" role="status"></span>
@@ -263,6 +264,13 @@
     const done = (msg) => { $("toast").textContent = msg; setTimeout(() => ($("toast").textContent = ""), 2500); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(T.ui.copied), () => done(url)); else done(url);
   });
+  const social = () => {
+    const url = location.href.split("#")[0].split("?")[0] + hashOf(), text = fill(T.ui.shareText, { list: loadout.map((id) => byId[id].name).join(" · ") });
+    $("sh-reddit").href = "https://www.reddit.com/r/PhantomBladeZero/submit?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(text);
+    $("sh-x").href = "https://x.com/intent/post?text=" + encodeURIComponent(text + " #PhantomBladeZero") + "&url=" + encodeURIComponent(url);
+  };
+  ["sh-reddit", "sh-x"].forEach((id) => $(id).addEventListener("pointerdown", social));
+  $("sh-reddit").addEventListener("focus", social); $("sh-x").addEventListener("focus", social);
   // Loadouts conseillés par étape du jeu (début, milieu, fin)
   const same = (a, b) => a.every((x, i) => x === b[i]);
   function renderPresets() {

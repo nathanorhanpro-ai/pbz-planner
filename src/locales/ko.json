@@ -121,7 +121,8 @@
   "vsLink": "{a}와 {b} 비교",
   "weekH": "이번 주 빌드",
   "weekNote": "매주 월요일 새 빌드.",
-  "updH": "사이트 업데이트"
+  "updH": "사이트 업데이트",
+  "shareText": "내 Phantom Blade Zero 빌드: {list}"
  },
  "pitch": {
   "summon": "지원군을 부르거나 직접 지원합니다. {extra}.",
@@ -205,7 +206,12 @@
   "hubStages": "진행 단계별 빌드",
   "hubTypes": "무기 유형별 최고의 빌드",
   "hubTypeH": "{type}: {name} 중심 빌드",
-  "hubSee": "전체 가이드"
+  "hubSee": "전체 가이드",
+  "commH1": "커뮤니티 빌드",
+  "commTitle": "{game} 커뮤니티 빌드: 플레이어가 공유한 장비",
+  "commDesc": "Reddit과 X에서 플레이어가 공유한 Phantom Blade Zero 빌드, 플래너 링크 포함.",
+  "commIntro": "플레이어가 보낸 빌드입니다. 플래너의 Reddit·X 버튼으로 공유해 보세요.",
+  "commBy": "공유: {by}"
  },
  "nav": {
   "label": "내비게이션",
