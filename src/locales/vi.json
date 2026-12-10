@@ -1,0 +1,306 @@
+{
+ "lang": {
+  "code": "vi",
+  "locale": "vi-VN",
+  "name": "Tiếng Việt"
+ },
+ "site": {
+  "brand": "Build Planner",
+  "fan": "trang của fan",
+  "gameVersion": "Phiên bản game",
+  "dataFrom": "dữ liệu từ"
+ },
+ "kinds": {
+  "blade": "Kiếm",
+  "edge": "Phantom Edge"
+ },
+ "kindsPlural": {
+  "blade": "Kiếm",
+  "edge": "Phantom Edge"
+ },
+ "types": {
+  "One-Handed": "Một tay",
+  "Dual-Wield": "Song kiếm",
+  "Two-Handed": "Hai tay",
+  "Artifice": "Cơ quan",
+  "Destructive": "Hủy diệt",
+  "Martial": "Võ thuật",
+  "Ranged": "Tầm xa",
+  "Summoning": "Triệu hồi"
+ },
+ "stats": {
+  "damage": "Sát thương",
+  "guardBreak": "Phá thủ",
+  "status": "Hiệu ứng trạng thái"
+ },
+ "extra": {
+  "summonHealth": "Máu triệu hồi",
+  "summonDamage": "Sát thương triệu hồi",
+  "hpRecovery": "Hồi HP",
+  "shaChiRecovery": "Hồi Sha-Chi"
+ },
+ "levels": {
+  "base": "Cấp 1",
+  "max": "Cấp tối đa"
+ },
+ "slots": {
+  "b1": "Kiếm chính",
+  "b2": "Kiếm phụ",
+  "e1": "Phantom Edge 1",
+  "e2": "Phantom Edge 2"
+ },
+ "rarity": {
+  "Common": "Thường",
+  "Rare": "Hiếm",
+  "Epic": "Sử thi"
+ },
+ "trust": {
+  "verified": "Đã kiểm chứng trong game",
+  "agree": "Khớp giữa {n} nguồn",
+  "single": "Chỉ một nguồn",
+  "conflict": "Các nguồn không khớp",
+  "missing": "Chưa có số liệu"
+ },
+ "ui": {
+  "arsenalKicker": "KHO VŨ KHÍ",
+  "arsenalTitle": "Chọn vũ khí",
+  "all": "Tất cả",
+  "prev": "Vũ khí trước",
+  "next": "Vũ khí sau",
+  "noImage": "Chưa có ảnh cho vũ khí này",
+  "railLabel": "Vũ khí trong mục này",
+  "badgeGuard": "Phá thủ",
+  "badgeStatus": "Hiệu ứng trạng thái",
+  "badgeMain": "Vũ khí chính",
+  "badgeSecondary": "Vũ khí phụ",
+  "levelLabel": "Cấp nâng cấp",
+  "showSources": "xem nguồn",
+  "hideSources": "ẩn nguồn",
+  "sourcesAt1": "Ở cấp 1: ",
+  "equipIn": "Trang bị làm {slot}",
+  "alreadyIn": "Đang là {slot}",
+  "equipped": "ĐANG TRANG BỊ",
+  "noStats": "Chưa có số liệu.",
+  "loadoutKicker": "LOADOUT",
+  "loadoutTitle": "Trang bị của bạn",
+  "totBladeDmg": "Sát thương kiếm",
+  "totEdgeDmg": "Sát thương Phantom Edge",
+  "totGuard": "Phá thủ",
+  "totStatus": "Hiệu ứng trạng thái",
+  "share": "Chia sẻ loadout này",
+  "recommended": "Loadout đề xuất",
+  "copied": "Đã sao chép link",
+  "allWeapons": "Tất cả vũ khí",
+  "allWeaponsKicker": "DANH MỤC",
+  "openInPlanner": "Mở trong planner",
+  "statsTitle": "Chỉ số",
+  "howTo": "Cách dùng",
+  "pairs": "Kết hợp tốt với",
+  "sameType": "Vũ khí {type} khác",
+  "sources": "Số liệu lấy từ đâu",
+  "home": "Planner",
+  "rankLine": "{stat}: hạng {k}/{n} {kinds}",
+  "ranksTitle": "Xếp hạng",
+  "compareKicker": "ĐỐI ĐẦU",
+  "compareTitle": "So sánh hai vũ khí",
+  "compareBtn": "So sánh",
+  "better": "Tốt hơn",
+  "vs": "vs",
+  "report": "Báo số liệu sai",
+  "support": "☕ Ủng hộ trang",
+  "buyGame": "🎮 Phantom Blade Zero giá rẻ hơn",
+  "affiliate": "link liên kết",
+  "similarTitle": "Game tương tự",
+  "seePrice": "Xem giá",
+  "presetsTitle": "Loadout theo giai đoạn game",
+  "presetsHint": "Vũ khí có được ở giai đoạn đó. Bấm để tải.",
+  "whereToFind": "Tìm ở đâu",
+  "search": "Tìm vũ khí",
+  "noResult": "Không tìm thấy vũ khí.",
+  "tier": "hạng {t}",
+  "vsLink": "So sánh {a} với {b}",
+  "weekH": "Build của tuần",
+  "weekNote": "Đổi mới mỗi thứ Hai.",
+  "updH": "Cập nhật của trang",
+  "shareText": "Build Phantom Blade Zero của tôi: {list}"
+ },
+ "pitch": {
+  "summon": "Triệu hồi trợ thủ hoặc hỗ trợ bạn trực tiếp. {extra}.",
+  "unknown": "Chưa có số liệu. Nếu bạn có vũ khí này, hãy giúp chúng tôi ghi lại.",
+  "dmgHigh": "Thuộc nhóm đánh mạnh nhất trong loại.",
+  "dmgMid": "Sát thương ổn, không quá nổi bật.",
+  "dmgLow": "Sát thương thô thấp, mạnh ở mặt khác.",
+  "gbHigh": "Đập nát thế thủ: lời giải cho kẻ địch cầm khiên.",
+  "gbMid": "Phá thủ khá ổn.",
+  "gbLow": "Gặp khó với kẻ địch hay đỡ đòn.",
+  "stHigh": "Tích hiệu ứng trạng thái nhanh, hợp trận dài.",
+  "stLow": "Gây hiệu ứng trạng thái khi đánh liên tục."
+ },
+ "advice": {
+  "noGuard": "Không có kiếm nào phá thủ. Đổi một thanh, nếu không kẻ địch cầm khiên sẽ chặn đứng bạn.",
+  "guard1": "{names} phá thủ được. Dùng ngay khi kẻ địch đỡ đòn.",
+  "guardN": "{names} phá thủ được. Dùng ngay khi kẻ địch đỡ đòn.",
+  "sameStyle": "Cả hai kiếm đều là {type}. Thêm phong cách thứ hai để đổi nhịp giữa trận.",
+  "twoStyles": "Hai phong cách kiếm ({types}). Đổi tùy kẻ địch.",
+  "edgeGuard": "Một trong những Phantom Edge phá thủ tốt nhất. Giữ để trừng phạt boss.",
+  "noStatus": "Không có hiệu ứng trạng thái. Thêm một món nếu trận dài làm khó bạn.",
+  "unsure": "Số liệu của {names} chưa được xác nhận. Hãy coi tổng là ước tính."
+ },
+ "footer": {
+  "sources": "Số liệu được đối chiếu giữa pbz.gg, Fextralife, ofzenandcomputing và thegameswiki. “Khớp” nghĩa là nhiều nguồn cho cùng giá trị. Thấy số sai? Báo cho chúng tôi để sửa.",
+  "disclaimer": "Trang của fan, không chính thức, không liên kết với S-GAME. Phantom Blade Zero, tên gọi và hình ảnh thuộc về S-GAME.",
+  "legal": "Thông tin pháp lý & quyền riêng tư"
+ },
+ "meta": {
+  "plannerTitle": "{game} Build Planner: vũ khí, chỉ số và loadout",
+  "plannerDesc": "So sánh mọi vũ khí và Phantom Edge trong {game} ở cấp 1 và cấp tối đa, tạo loadout và chia sẻ.",
+  "weaponTitle": "{name}: build, vị trí và chỉ số{tier} | {game}",
+  "weaponDesc": "Cách lấy {name} trong {game}: {how} {kind} {type}, sát thương {damage}, kỹ năng và loadout tốt nhất."
+ },
+ "notFound": {
+  "title": "Không tìm thấy trang",
+  "text": "Trang này không tồn tại hoặc đã được chuyển.",
+  "back": "Về planner"
+ },
+ "stages": {
+  "early": "Đầu game",
+  "mid": "Giữa game",
+  "late": "Cuối game"
+ },
+ "focus": {
+  "start": "Những giờ đầu",
+  "power": "Sát thương",
+  "status": "Trạng thái"
+ },
+ "pg": {
+  "buildH1": "Build {stage}",
+  "buildTitle": "Build {stage} tốt nhất trong {game}: loadout và vị trí vũ khí",
+  "buildDesc": "{h1} cho {game}: loadout chỉ dùng vũ khí có được ở thời điểm đó, vị trí từng món và mở trong planner bằng một cú bấm.",
+  "buildIntro": "Các loadout này chỉ dùng vũ khí nhặt được trước giai đoạn này của cốt truyện ({zones}). Chọn theo chỉ số và nơi rơi đồ, không theo dữ liệu người chơi. Nếu bạn có bộ tốt hơn, hãy cho chúng tôi biết.",
+  "available": "Mọi vũ khí có được ở giai đoạn này",
+  "otherStages": "Giai đoạn khác",
+  "locH1": "Vị trí của mọi vũ khí",
+  "locTitle": "Vị trí mọi vũ khí trong {game}: tất cả Kiếm và Phantom Edge theo khu vực",
+  "locDesc": "Vị trí của mọi Kiếm và Phantom Edge trong {game}, theo từng khu vực, theo thứ tự cốt truyện.",
+  "locIntro": "Các khu vực xếp theo thứ tự cốt truyện.",
+  "unknown": "Chưa xác nhận vị trí",
+  "start": "Vũ khí khởi đầu",
+  "guides": "Hướng dẫn",
+  "lower": "1",
+  "tierH1": "Tier list vũ khí",
+  "tierTitle": "Tier list {game} ({date}): xếp hạng mọi vũ khí từ S đến C",
+  "tierDesc": "Tier list mọi vũ khí trong {game}, xếp từ S đến C theo sát thương ở cấp tối đa, kèm giai đoạn có thể lấy.",
+  "tierIntro": "Xếp hạng theo sát thương ở cấp tối đa, Kiếm và Phantom Edge xếp riêng. Không tính tốc độ, tầm đánh hay lối chơi, nên chỉ là mốc tham khảo. Vũ khí bằng nhau chung một hạng.",
+  "tierUnranked": "Không xếp hạng: các vũ khí này không có chỉ số sát thương để so sánh.",
+  "tempered": "Vũ khí rèn hồn",
+  "temperOf": "Có được khi rèn hồn {name}",
+  "typeName": "{kinds} {type}",
+  "typeTitle": "{name} tốt nhất trong {game}: xếp hạng cả {n} món kèm chỉ số và vị trí",
+  "typeDesc": "Cả {n} {name} trong {game}: sát thương ở cấp 1 và cấp tối đa, phá thủ, hiệu ứng trạng thái và vị trí từng món.",
+  "typeIntro": "Cả {n} vũ khí thuộc loại này, xếp theo sát thương ở cấp tối đa.",
+  "byType": "Theo loại vũ khí",
+  "hubH1": "Build {game} tốt nhất",
+  "hubTitle": "Build {game} tốt nhất ({date}): loadout cho mọi giai đoạn và loại vũ khí",
+  "hubDesc": "Các build {game} tốt nhất: loadout đầu, giữa và cuối game cùng một build cho mỗi loại vũ khí, chỉ dùng vũ khí thực sự có được, mở trong planner bằng một cú bấm.",
+  "hubIntro": "Mọi build dưới đây chỉ dùng vũ khí có được ở thời điểm đó. Chọn theo sát thương, phá thủ và trạng thái, không theo dữ liệu người chơi. Mở trong planner để chỉnh sửa.",
+  "hubStages": "Build theo giai đoạn game",
+  "hubTypes": "Build tốt nhất cho mỗi loại vũ khí",
+  "hubTypeH": "{type}: build xoay quanh {name}",
+  "hubSee": "Hướng dẫn đầy đủ",
+  "commH1": "Build cộng đồng",
+  "commTitle": "Build cộng đồng {game}: loadout do người chơi chia sẻ",
+  "commDesc": "Loadout Phantom Blade Zero do người chơi chia sẻ trên Reddit và X, kèm link mở trong planner.",
+  "commIntro": "Build do người chơi gửi. Muốn build của bạn ở đây? Chia sẻ từ planner bằng nút Reddit hoặc X.",
+  "commBy": "Chia sẻ bởi {by}"
+ },
+ "nav": {
+  "label": "Điều hướng",
+  "builds": "Build",
+  "tier": "Tier list",
+  "locations": "Vị trí",
+  "types": "Loại vũ khí",
+  "allBuilds": "Tất cả build"
+ },
+ "faq": {
+  "title": "Câu hỏi thường gặp",
+  "items": [
+   [
+    "Vũ khí tốt nhất trong {game} là gì?",
+    "Theo sát thương ở cấp tối đa, {blade} là kiếm tốt nhất và {edge} là Phantom Edge tốt nhất. Xếp hạng này không tính tốc độ và lối chơi."
+   ],
+   [
+    "Đầu game nên dùng build nào?",
+    "{w1}, {w2}, {w3} và {w4} đều có ở các khu vực đầu và tạo thành một loadout chắc chắn."
+   ],
+   [
+    "{game} có bao nhiêu vũ khí?",
+    "Planner có {nb} kiếm và {ne} Phantom Edge, tổng cộng {n} vũ khí."
+   ],
+   [
+    "Số liệu lấy từ đâu?",
+    "Được đối chiếu giữa nhiều nguồn công khai. {ok}/{n} vũ khí được ít nhất hai nguồn xác nhận, số còn lại được đánh dấu trên trang của chúng."
+   ]
+  ]
+ },
+ "det": {
+  "obtainH": "Cách lấy",
+  "playH": "Cách chơi",
+  "boss": "Phần thưởng khi hạ {boss} ở {area}.",
+  "spot": " Mốc: {spot}.",
+  "story": " Boss cốt truyện chính, không thể bỏ lỡ.",
+  "missable": " Cẩn thận: có thể bỏ lỡ.",
+  "quest1": " Nhiệm vụ liên quan: {quest}.",
+  "rack": "Nhặt trên giá vũ khí ở {area}, không cần đánh.",
+  "after": "Nhặt ở {area} ngay sau trận với {boss}. Lấy trước khi rời khu vực.",
+  "npc": "Nhận từ {npc} ở {area}.",
+  "repair": "{npc} ở {area} sửa cho bạn.",
+  "treasures": " Trước tiên mang về {n} báu vật của họ.",
+  "quest": "Phần thưởng nhiệm vụ {quest} ở {area}.",
+  "start": "Vũ khí khởi đầu: có trong túi đồ từ Chương 1.",
+  "prologue": "Vũ khí khởi đầu: nhận được trong phần mở đầu.",
+  "temper": "Có được khi rèn hồn (Soul Tempering) {from} với {npc} ở {area}.",
+  "mats": "Nguyên liệu: {mats}.",
+  "unknown": "Các nguồn của chúng tôi chưa xác nhận cách lấy. Bạn biết? Hãy báo cho chúng tôi.",
+  "upgrade": "Có thể nâng lên cấp 30 bằng Rèn (Mandate Outpost, Weeping Creek Valley).",
+  "temperInto": "Có thể rèn hồn thành {name}.",
+  "lv30": "Chỉ số cấp 30 (Fextralife): sát thương {d}, phá thủ {g}.",
+  "surge": "Power Surge: {name}.",
+  "unblockable": " Không thể đỡ.",
+  "status": "Hiệu ứng trạng thái: {name}.",
+  "unique": "Kỹ năng riêng: {name}.",
+  "profile": "So với các {kinds} khác: sát thương {d}, phá thủ {g}.",
+  "dmgLv": [
+   "cao",
+   "trung bình",
+   "thấp"
+  ],
+  "gbLv": [
+   "cao",
+   "trung bình",
+   "thấp"
+  ],
+  "skillsH": "Kỹ năng mở theo cấp",
+  "colLevel": "Cấp",
+  "colSkill": "Kỹ năng",
+  "skillsNote": "Tên kỹ năng theo bản tiếng Anh của game.",
+  "noSkills": "Vũ khí này không có kỹ năng nâng cấp nào trong danh sách."
+ },
+ "bb": {
+  "h": "Build tốt nhất cho {name}",
+  "intro": "Một loadout đầy đủ xoay quanh {name}, chỉ dùng vũ khí đã có được ở thời điểm đó ({stage}).",
+  "main": "Trụ cột của build.",
+  "dmg": "Sát thương cao nhất cùng loại có được lúc đó.",
+  "gb": "Phá thủ tốt nhất, với phong cách khác.",
+  "alt": "Một phong cách khác để đổi khi kẻ địch kháng.",
+  "open": "Mở build này trong planner"
+ },
+ "wfaq": {
+  "q1": "Làm sao để lấy {name} trong {game}?",
+  "q2": "{name} trong {game} có tốt không?",
+  "q3": "Build tốt nhất cho {name} là gì?",
+  "q4": "Chỉ số của {name} ở cấp tối đa là bao nhiêu?",
+  "a2": "{name} thuộc hạng {tier} trong tier list {kinds} của chúng tôi, xếp theo sát thương ở cấp tối đa. {pitch}",
+  "a3": "Kết hợp với {mate}, dùng {o1} và {o2} làm {other}. Tất cả đều có được trước giai đoạn {stage} của game.",
+  "a4": "Ở cấp tối đa: {max}. Ở cấp 1: {base}."
+ }
+}

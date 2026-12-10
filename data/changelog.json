@@ -1,7 +1,94 @@
 [
- ["2026-12-10", {"en":"Build of the week on the home page. Comparisons can now be shared with a link, and every weapon page has a compare button.","fr":"Build de la semaine sur l'accueil. Les comparaisons se partagent par lien, et chaque page d'arme a un bouton pour comparer.","de":"Build der Woche auf der Startseite. Vergleiche lassen sich per Link teilen, jede Waffenseite hat einen Vergleichsknopf.","es":"Build de la semana en la portada. Las comparaciones se comparten con un enlace y cada arma tiene un botón para comparar.","pt":"Build da semana na página inicial. Comparações podem ser compartilhadas por link e cada arma tem um botão de comparar.","ru":"Билд недели на главной. Сравнение можно отправить ссылкой, на странице каждого оружия есть кнопка сравнения.","ja":"トップに「今週のビルド」を追加。比較をリンクで共有でき、各武器ページに比較ボタンを追加。","ko":"메인에 '이번 주 빌드' 추가. 비교를 링크로 공유할 수 있고, 무기마다 비교 버튼이 생겼습니다.","zh":"首页新增“本周配装”。对比结果可用链接分享，每个武器页都有对比按钮。"}],
- ["2026-12-04", {"en":"New best builds page: one ready-made loadout for every weapon type.","fr":"Nouvelle page des meilleurs builds : un loadout prêt à l'emploi pour chaque type d'arme.","de":"Neue Seite mit den besten Builds: ein fertiges Loadout pro Waffentyp.","es":"Nueva página de mejores builds: un loadout listo para cada tipo de arma.","pt":"Nova página de melhores builds: um loadout pronto para cada tipo de arma.","ru":"Новая страница лучших билдов: готовая сборка для каждого типа оружия.","ja":"最強ビルドまとめページを追加。武器タイプごとにすぐ使える装備を掲載。","ko":"최고의 빌드 페이지 추가: 무기 유형마다 바로 쓰는 빌드.","zh":"新增最强配装合集：每种武器类型一套现成配装。"}],
- ["2026-11-19", {"en":"Every weapon page now explains how to get it and how to play it.","fr":"Chaque page d'arme explique maintenant comment l'obtenir et comment la jouer.","de":"Jede Waffenseite erklärt jetzt, wie man sie bekommt und spielt.","es":"Cada arma explica ahora cómo conseguirla y cómo jugarla.","pt":"Cada arma agora explica como obter e como jogar.","ru":"На странице каждого оружия теперь есть, как его получить и как им играть.","ja":"全武器ページに入手方法と立ち回りを追加。","ko":"모든 무기 페이지에 획득 방법과 운용법을 추가했습니다.","zh":"每个武器页都加入了获取方式和玩法说明。"}],
- ["2026-11-11", {"en":"Tier list, early/mid/late game loadouts and where to find every weapon. The planner remembers your last loadout.","fr":"Tier list, loadouts début/milieu/fin de jeu et emplacement de chaque arme. Le planner retient ton dernier loadout.","de":"Tier List, Loadouts für Anfang/Mitte/Ende und Fundorte aller Waffen. Der Planner merkt sich dein letztes Loadout.","es":"Tier list, loadouts de inicio/mitad/final y ubicación de cada arma. El planificador recuerda tu último loadout.","pt":"Tier list, loadouts de início/meio/fim e onde achar cada arma. O planner lembra seu último loadout.","ru":"Тир-лист, сборки для начала/середины/финала и где найти каждое оружие. Планировщик запоминает последнюю сборку.","ja":"ティアリスト、序盤・中盤・終盤の装備、全武器の入手場所を追加。最後の装備を記憶します。","ko":"티어 리스트, 초반/중반/후반 빌드, 모든 무기 획득처 추가. 마지막 빌드를 기억합니다.","zh":"新增强度榜、前中后期配装和全武器获取地点。配装器会记住你上次的配装。"}],
- ["2026-11-10", {"en":"Every weapon has its image.","fr":"Toutes les armes ont leur image.","de":"Alle Waffen haben jetzt ein Bild.","es":"Todas las armas tienen su imagen.","pt":"Todas as armas têm imagem.","ru":"У всего оружия есть изображения.","ja":"全武器に画像を追加。","ko":"모든 무기에 이미지를 추가했습니다.","zh":"所有武器都有了图片。"}]
+ [
+  "2026-12-10",
+  {
+   "en": "The site is now also in Traditional Chinese, Thai and Vietnamese. Builds can be shared straight to Reddit and X.",
+   "fr": "Le site existe maintenant aussi en chinois traditionnel, thaï et vietnamien. Les builds se partagent directement sur Reddit et X.",
+   "de": "Die Seite gibt es jetzt auch auf traditionellem Chinesisch, Thai und Vietnamesisch. Builds lassen sich direkt auf Reddit und X teilen.",
+   "es": "El sitio ya está también en chino tradicional, tailandés y vietnamita. Los builds se comparten directo en Reddit y X.",
+   "pt": "O site agora também está em chinês tradicional, tailandês e vietnamita. Builds podem ser compartilhados direto no Reddit e no X.",
+   "ru": "Сайт теперь есть на традиционном китайском, тайском и вьетнамском. Билдами можно делиться прямо в Reddit и X.",
+   "ja": "繁体字中国語・タイ語・ベトナム語に対応。ビルドをReddit・Xに直接共有できます。",
+   "ko": "번체 중국어, 태국어, 베트남어 지원. 빌드를 Reddit과 X에 바로 공유할 수 있습니다.",
+   "zh": "网站新增繁体中文、泰语和越南语。配装可直接分享到 Reddit 和 X。",
+   "zh-tw": "網站新增繁體中文、泰語和越南語。配裝可直接分享到 Reddit 和 X。",
+   "th": "เว็บมีภาษาจีนตัวเต็ม ไทย และเวียดนามแล้ว แชร์บิลด์ไปที่ Reddit และ X ได้โดยตรง",
+   "vi": "Trang đã có tiếng Trung phồn thể, tiếng Thái và tiếng Việt. Có thể chia sẻ build thẳng lên Reddit và X."
+  }
+ ],
+ [
+  "2026-12-10",
+  {
+   "en": "Build of the week on the home page. Comparisons can now be shared with a link, and every weapon page has a compare button.",
+   "fr": "Build de la semaine sur l'accueil. Les comparaisons se partagent par lien, et chaque page d'arme a un bouton pour comparer.",
+   "de": "Build der Woche auf der Startseite. Vergleiche lassen sich per Link teilen, jede Waffenseite hat einen Vergleichsknopf.",
+   "es": "Build de la semana en la portada. Las comparaciones se comparten con un enlace y cada arma tiene un botón para comparar.",
+   "pt": "Build da semana na página inicial. Comparações podem ser compartilhadas por link e cada arma tem um botão de comparar.",
+   "ru": "Билд недели на главной. Сравнение можно отправить ссылкой, на странице каждого оружия есть кнопка сравнения.",
+   "ja": "トップに「今週のビルド」を追加。比較をリンクで共有でき、各武器ページに比較ボタンを追加。",
+   "ko": "메인에 '이번 주 빌드' 추가. 비교를 링크로 공유할 수 있고, 무기마다 비교 버튼이 생겼습니다.",
+   "zh": "首页新增“本周配装”。对比结果可用链接分享，每个武器页都有对比按钮。",
+   "zh-tw": "首頁新增“本週配裝”。對比結果可用連結分享，每個武器頁都有對比按鈕。"
+  }
+ ],
+ [
+  "2026-12-04",
+  {
+   "en": "New best builds page: one ready-made loadout for every weapon type.",
+   "fr": "Nouvelle page des meilleurs builds : un loadout prêt à l'emploi pour chaque type d'arme.",
+   "de": "Neue Seite mit den besten Builds: ein fertiges Loadout pro Waffentyp.",
+   "es": "Nueva página de mejores builds: un loadout listo para cada tipo de arma.",
+   "pt": "Nova página de melhores builds: um loadout pronto para cada tipo de arma.",
+   "ru": "Новая страница лучших билдов: готовая сборка для каждого типа оружия.",
+   "ja": "最強ビルドまとめページを追加。武器タイプごとにすぐ使える装備を掲載。",
+   "ko": "최고의 빌드 페이지 추가: 무기 유형마다 바로 쓰는 빌드.",
+   "zh": "新增最强配装合集：每种武器类型一套现成配装。",
+   "zh-tw": "新增最強配裝合集：每種武器型別一套現成配裝。"
+  }
+ ],
+ [
+  "2026-11-19",
+  {
+   "en": "Every weapon page now explains how to get it and how to play it.",
+   "fr": "Chaque page d'arme explique maintenant comment l'obtenir et comment la jouer.",
+   "de": "Jede Waffenseite erklärt jetzt, wie man sie bekommt und spielt.",
+   "es": "Cada arma explica ahora cómo conseguirla y cómo jugarla.",
+   "pt": "Cada arma agora explica como obter e como jogar.",
+   "ru": "На странице каждого оружия теперь есть, как его получить и как им играть.",
+   "ja": "全武器ページに入手方法と立ち回りを追加。",
+   "ko": "모든 무기 페이지에 획득 방법과 운용법을 추가했습니다.",
+   "zh": "每个武器页都加入了获取方式和玩法说明。",
+   "zh-tw": "每個武器頁都加入了獲取方式和玩法說明。"
+  }
+ ],
+ [
+  "2026-11-11",
+  {
+   "en": "Tier list, early/mid/late game loadouts and where to find every weapon. The planner remembers your last loadout.",
+   "fr": "Tier list, loadouts début/milieu/fin de jeu et emplacement de chaque arme. Le planner retient ton dernier loadout.",
+   "de": "Tier List, Loadouts für Anfang/Mitte/Ende und Fundorte aller Waffen. Der Planner merkt sich dein letztes Loadout.",
+   "es": "Tier list, loadouts de inicio/mitad/final y ubicación de cada arma. El planificador recuerda tu último loadout.",
+   "pt": "Tier list, loadouts de início/meio/fim e onde achar cada arma. O planner lembra seu último loadout.",
+   "ru": "Тир-лист, сборки для начала/середины/финала и где найти каждое оружие. Планировщик запоминает последнюю сборку.",
+   "ja": "ティアリスト、序盤・中盤・終盤の装備、全武器の入手場所を追加。最後の装備を記憶します。",
+   "ko": "티어 리스트, 초반/중반/후반 빌드, 모든 무기 획득처 추가. 마지막 빌드를 기억합니다.",
+   "zh": "新增强度榜、前中后期配装和全武器获取地点。配装器会记住你上次的配装。",
+   "zh-tw": "新增強度榜、前中後期配裝和全武器獲取地點。配裝器會記住你上次的配裝。"
+  }
+ ],
+ [
+  "2026-11-10",
+  {
+   "en": "Every weapon has its image.",
+   "fr": "Toutes les armes ont leur image.",
+   "de": "Alle Waffen haben jetzt ein Bild.",
+   "es": "Todas las armas tienen su imagen.",
+   "pt": "Todas as armas têm imagem.",
+   "ru": "У всего оружия есть изображения.",
+   "ja": "全武器に画像を追加。",
+   "ko": "모든 무기에 이미지를 추가했습니다.",
+   "zh": "所有武器都有了图片。",
+   "zh-tw": "所有武器都有了圖片。"
+  }
+ ]
 ]

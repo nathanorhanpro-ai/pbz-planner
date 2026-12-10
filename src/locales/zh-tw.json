@@ -1,0 +1,306 @@
+{
+ "lang": {
+  "code": "zh-tw",
+  "locale": "zh-TW",
+  "name": "繁體中文"
+ },
+ "site": {
+  "brand": "Build Planner",
+  "fan": "粉絲站",
+  "gameVersion": "遊戲版本",
+  "dataFrom": "資料更新於"
+ },
+ "kinds": {
+  "blade": "刀",
+  "edge": "魅影兵器"
+ },
+ "kindsPlural": {
+  "blade": "刀",
+  "edge": "魅影兵器"
+ },
+ "types": {
+  "One-Handed": "單手",
+  "Dual-Wield": "雙持",
+  "Two-Handed": "雙手",
+  "Artifice": "機巧",
+  "Destructive": "破壞",
+  "Martial": "武技",
+  "Ranged": "遠端",
+  "Summoning": "召喚"
+ },
+ "stats": {
+  "damage": "傷害",
+  "guardBreak": "破防",
+  "status": "異常狀態"
+ },
+ "extra": {
+  "summonHealth": "召喚物生命",
+  "summonDamage": "召喚物傷害",
+  "hpRecovery": "生命回覆",
+  "shaChiRecovery": "煞氣回覆"
+ },
+ "levels": {
+  "base": "1級",
+  "max": "滿級"
+ },
+ "slots": {
+  "b1": "主武器",
+  "b2": "副武器",
+  "e1": "魅影兵器 1",
+  "e2": "魅影兵器 2"
+ },
+ "rarity": {
+  "Common": "普通",
+  "Rare": "稀有",
+  "Epic": "史詩"
+ },
+ "trust": {
+  "verified": "遊戲內已驗證",
+  "agree": "{n} 個來源交叉驗證",
+  "single": "僅一個來源",
+  "conflict": "來源不一致",
+  "missing": "暫無資料"
+ },
+ "ui": {
+  "arsenalKicker": "ARSENAL",
+  "arsenalTitle": "挑選你的武器",
+  "all": "全部",
+  "prev": "上一把",
+  "next": "下一把",
+  "noImage": "暫無該武器圖片",
+  "railLabel": "本類武器",
+  "badgeGuard": "破防",
+  "badgeStatus": "異常狀態",
+  "badgeMain": "主武器",
+  "badgeSecondary": "副武器",
+  "levelLabel": "強化等級",
+  "showSources": "檢視來源",
+  "hideSources": "隱藏來源",
+  "sourcesAt1": "1級時：",
+  "equipIn": "裝備為{slot}",
+  "alreadyIn": "已是{slot}",
+  "equipped": "已裝備",
+  "noStats": "暫無資料。",
+  "loadoutKicker": "LOADOUT",
+  "loadoutTitle": "你的配裝",
+  "totBladeDmg": "主武器傷害",
+  "totEdgeDmg": "魅影兵器傷害",
+  "totGuard": "破防",
+  "totStatus": "異常狀態",
+  "share": "分享此配裝",
+  "recommended": "推薦配裝",
+  "copied": "連結已複製",
+  "allWeapons": "全部武器",
+  "allWeaponsKicker": "INDEX",
+  "openInPlanner": "在配裝器中開啟",
+  "statsTitle": "屬性",
+  "howTo": "使用方法",
+  "pairs": "推薦搭配",
+  "sameType": "其他{type}武器",
+  "sources": "資料來源",
+  "home": "配裝器",
+  "rankLine": "{stat}：{n} 把{kinds}中排第 {k}",
+  "ranksTitle": "排名",
+  "compareKicker": "對比",
+  "compareTitle": "對比兩把武器",
+  "compareBtn": "對比",
+  "better": "更強",
+  "vs": "vs",
+  "report": "報告錯誤數值",
+  "support": "☕ 支援本站",
+  "buyGame": "🎮 更便宜購買 Phantom Blade Zero",
+  "affiliate": "聯盟連結",
+  "similarTitle": "同類遊戲",
+  "seePrice": "檢視價格",
+  "presetsTitle": "按遊戲階段的配裝",
+  "presetsHint": "該階段可獲得的武器。點選載入。",
+  "whereToFind": "獲取地點",
+  "search": "搜尋武器",
+  "noResult": "未找到武器。",
+  "tier": "{t} 級",
+  "vsLink": "對比 {a} 和 {b}",
+  "weekH": "本週配裝",
+  "weekNote": "每週一更新。",
+  "updH": "網站更新",
+  "shareText": "我的 Phantom Blade Zero 配裝：{list}"
+ },
+ "pitch": {
+  "summon": "可召喚援手或直接為你提供支援。{extra}。",
+  "unknown": "暫無資料。如果你有這把武器，歡迎幫我們補充。",
+  "dmgHigh": "同類中傷害最高之一。",
+  "dmgMid": "傷害紮實，不偏不倚。",
+  "dmgLow": "基礎傷害較低，強項在別處。",
+  "gbHigh": "破防利器：專克盾牌。",
+  "gbMid": "破防能力尚可。",
+  "gbLow": "面對格擋的敵人較吃力。",
+  "stHigh": "異常狀態積累很快，適合持久戰。",
+  "stLow": "持續攻擊可附加異常狀態。"
+ },
+ "advice": {
+  "noGuard": "沒有一把主武器能破防。換掉一把，否則盾牌會讓你寸步難行。",
+  "guard1": "{names} 可以破防。敵人一格擋就換上它。",
+  "guardN": "{names} 都可以破防。敵人一格擋就換上它們。",
+  "sameStyle": "兩把主武器同為{type}。換一種風格，戰鬥中才能切換節奏。",
+  "twoStyles": "兩種主武器風格（{types}）。根據敵人切換。",
+  "edgeGuard": "破防最強的魅影兵器之一。留著懲罰 Boss。",
+  "noStatus": "沒有異常狀態。持久戰吃力時可以加一把。",
+  "unsure": "{names} 的資料尚未確認。總數僅供參考。"
+ },
+ "footer": {
+  "sources": "資料在 pbz.gg、Fextralife、ofzenandcomputing 和 thegameswiki 之間交叉驗證。“交叉驗證”指多個來源給出完全相同的數值。發現錯誤？告訴我們，我們會修正。",
+  "disclaimer": "非官方粉絲站，與 S-GAME 無關。《影之刃零》及其名稱和美術素材歸 S-GAME 所有。",
+  "legal": "法律宣告與隱私"
+ },
+ "meta": {
+  "plannerTitle": "{game} 配裝器：武器、屬性與配裝",
+  "plannerDesc": "對比 {game} 所有武器和魅影兵器在 1 級與滿級的屬性，搭配並分享你的配裝。",
+  "weaponTitle": "{game} {name}配裝、獲取地點與屬性{tier}",
+  "weaponDesc": "{game} {name} 獲取方法：{how}{type}{kind}，傷害 {damage}，技能與推薦配裝。"
+ },
+ "notFound": {
+  "title": "頁面未找到",
+  "text": "此頁面不存在或已移動。",
+  "back": "返回配裝器"
+ },
+ "stages": {
+  "early": "前期",
+  "mid": "中期",
+  "late": "後期"
+ },
+ "focus": {
+  "start": "開局",
+  "power": "傷害",
+  "status": "狀態"
+ },
+ "pg": {
+  "buildH1": "{stage}配裝",
+  "buildTitle": "{game} 最強{h1}：推薦裝備與獲取地點",
+  "buildDesc": "{game}{h1}：只使用該階段能獲得的武器，附獲取地點，一鍵在配裝器中開啟。",
+  "buildIntro": "這些配裝只使用劇情到該階段可獲得的武器（{zones}）。它們依據屬性和獲取地點挑選，並非玩家使用資料。如果你有更好的搭配，請告訴我們。",
+  "available": "該階段可獲得的全部武器",
+  "otherStages": "其他階段",
+  "locH1": "全部武器獲取地點",
+  "locTitle": "{game} 全部武器獲取地點：按區域整理所有刀劍與Phantom Edge",
+  "locDesc": "{game}所有刀劍與Phantom Edge的獲取地點，按劇情順序分割槽域整理。",
+  "locIntro": "區域按劇情順序排列。",
+  "unknown": "獲取地點未確認",
+  "start": "初始武器",
+  "guides": "指南",
+  "lower": "0",
+  "tierH1": "武器強度榜",
+  "tierTitle": "{game} 武器強度榜（{date}）：全武器 S 到 C 排名",
+  "tierDesc": "{game} 全部武器按滿級傷害從 S 到 C 分級，並標註可獲取的遊戲階段。",
+  "tierIntro": "排名依據滿級傷害，刀劍與幻刃分開排列。未考慮速度、距離和玩法風格，僅供參考。數值相同的武器同級。",
+  "tierUnranked": "未分級：這些武器沒有可比較的傷害數值。",
+  "tempered": "淬鍊武器",
+  "temperOf": "淬鍊 {name} 獲得",
+  "typeName": "{type}{kinds}",
+  "typeTitle": "{game} {name}：全部 {n} 把排名、屬性與獲取地點",
+  "typeDesc": "{game} 全部 {n} 把{name}：1 級與滿級傷害、破防、異常狀態及獲取地點。",
+  "typeIntro": "該型別全部 {n} 把武器，按滿級傷害排序。",
+  "byType": "按武器型別",
+  "hubH1": "{game} 最強配裝合集",
+  "hubTitle": "{game} 最強配裝合集（{date}）：按進度與武器型別推薦",
+  "hubDesc": "{game} 推薦配裝：前期、中期、後期的裝備，以及每種武器型別各一套配裝。只用當時能拿到的武器，可一鍵在配裝器中開啟。",
+  "hubIntro": "下面每套配裝都只用遊戲該階段能拿到的武器。按傷害、破防和狀態數值挑選，而不是玩家使用資料。可在配裝器中開啟並調整。",
+  "hubStages": "按遊戲進度的配裝",
+  "hubTypes": "每種武器型別的最佳配裝",
+  "hubTypeH": "{type}：以{name}為核心的配裝",
+  "hubSee": "完整攻略",
+  "commH1": "社群配裝",
+  "commTitle": "{game} 社群配裝：玩家分享的配裝",
+  "commDesc": "玩家在 Reddit 和 X 上分享的 Phantom Blade Zero 配裝，可一鍵在配裝器中開啟。",
+  "commIntro": "玩家分享的配裝。想上榜？在配裝器裡用 Reddit 或 X 按鈕分享吧。",
+  "commBy": "分享者：{by}"
+ },
+ "nav": {
+  "label": "導航",
+  "builds": "配裝",
+  "tier": "強度榜",
+  "locations": "獲取地點",
+  "types": "武器型別",
+  "allBuilds": "全部配裝"
+ },
+ "faq": {
+  "title": "常見問題",
+  "items": [
+   [
+    "{game} 最強的武器是什麼？",
+    "按滿級傷害，最強的刀劍是 {blade}，最強的幻刃是 {edge}。該排名未考慮速度和玩法風格。"
+   ],
+   [
+    "前期用什麼配裝？",
+    "{w1}、{w2}、{w3} 和 {w4} 都能在前幾個區域獲得，組合起來很穩。"
+   ],
+   [
+    "{game} 一共有多少武器？",
+    "規劃器收錄了 {nb} 把刀劍和 {ne} 把幻刃，共 {n} 把。"
+   ],
+   [
+    "資料來自哪裡？",
+    "資料在多個公開來源之間交叉驗證。{n} 把武器中有 {ok} 把得到至少兩個來源確認，其餘會在頁面上標註。"
+   ]
+  ]
+ },
+ "det": {
+  "obtainH": "獲取方式",
+  "playH": "玩法",
+  "boss": "在{area}擊敗{boss}後獲得。",
+  "spot": " 地標：{spot}。",
+  "story": " 主線劇情首領，不會錯過。",
+  "missable": " 注意：可能錯過。",
+  "quest1": " 相關任務：{quest}。",
+  "rack": "在{area}的武器架上拾取，無需戰鬥。",
+  "after": "在{area}與{boss}戰鬥後立即拾取，離開區域前記得拿。",
+  "npc": "在{area}由{npc}給予。",
+  "repair": "在{area}由{npc}修復。",
+  "treasures": " 需先歸還{n}件寶物。",
+  "quest": "{area}任務「{quest}」的獎勵。",
+  "start": "初始武器：第1章起就在背包中。",
+  "prologue": "初始武器：序章中獲得。",
+  "temper": "在{area}找{npc}對{from}進行鑄魂（Soul Temper）獲得。",
+  "mats": "材料：{mats}。",
+  "unknown": "我們的來源尚未確認獲取方式。知道的話請反饋。",
+  "upgrade": "可在Forge（Mandate Outpost，Weeping Creek Valley）升級至30級。",
+  "temperInto": "可鑄魂為{name}。",
+  "lv30": "30級數值（Fextralife）：傷害{d}，破防{g}。",
+  "surge": "Power Surge：{name}。",
+  "unblockable": " 無法格擋。",
+  "status": "異常狀態：{name}。",
+  "unique": "專屬技能：{name}。",
+  "profile": "在{kinds}中的定位：傷害{d}，破防{g}。",
+  "dmgLv": [
+   "較高",
+   "中等",
+   "較低"
+  ],
+  "gbLv": [
+   "較高",
+   "中等",
+   "較低"
+  ],
+  "skillsH": "按等級解鎖的技能",
+  "colLevel": "等級",
+  "colSkill": "技能",
+  "skillsNote": "技能名稱為遊戲英文版寫法。",
+  "noSkills": "此武器暫無強化技能資料。"
+ },
+ "bb": {
+  "h": "{name} 最佳配裝",
+  "intro": "以 {name} 為核心的完整配裝，只使用遊戲此階段（{stage}）已經能拿到的武器。",
+  "main": "配裝的核心。",
+  "dmg": "此時能拿到的同類武器中傷害最高。",
+  "gb": "破防最強，風格不同，用來擊破防禦。",
+  "alt": "風格不同，敵人抗性高時可以切換。",
+  "open": "在配裝器中開啟此配裝"
+ },
+ "wfaq": {
+  "q1": "{game} 中如何獲得 {name}？",
+  "q2": "{game} 中 {name} 強嗎？",
+  "q3": "{name} 的最佳配裝是什麼？",
+  "q4": "{name} 滿級屬性是多少？",
+  "a2": "在按滿級傷害排序的{kinds}梯隊榜中，{name} 位於 {tier} 級。{pitch}",
+  "a3": "搭配 {mate}，{other}選擇 {o1} 和 {o2}。它們在遊戲「{stage}」階段前都能拿到。",
+  "a4": "滿級：{max}。1 級：{base}。"
+ }
+}

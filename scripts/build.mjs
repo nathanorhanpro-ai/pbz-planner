@@ -21,7 +21,7 @@ const ANALYTICS = process.env.CF_PAGES
   : `<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>\n<script defer src="/_vercel/insights/script.js"></script>\n`;
 // AdSense : le script affiche aussi le message de consentement configuré dans AdSense (Confidentialité et messages).
 const ADS = process.env.CF_PAGES && SITE.adsense ? `<meta name="google-adsense-account" content="${SITE.adsense}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}" crossorigin="anonymous"></script>\n` : "";
-const ORDER = ["en", "fr", "zh", "ja", "ko", "de", "es", "pt", "ru"];
+const ORDER = ["en", "fr", "zh", "zh-tw", "ja", "ko", "de", "es", "pt", "ru", "th", "vi"];
 const LANGS = Object.fromEntries(ORDER.filter((c) => existsSync(join(root, `src/locales/${c}.json`))).map((c) => [c, JSON.parse(read(`src/locales/${c}.json`))]));
 const PREFIX = Object.fromEntries(Object.keys(LANGS).map((c) => [c, c === "en" ? "" : `${c}/`]));
 new Function(LOGIC)();
@@ -65,10 +65,10 @@ function ogTags(title, desc, img, rel, lang) {
 function jsonLd(o) { return SITE.siteUrl ? `<script type="application/ld+json">${json(o)}</script>` : ""; }
 const absUrl = (lang, rel) => `${(SITE.siteUrl || "").replace(/\/$/, "")}/${PREFIX[lang]}${rel.replace(/index\.html$/, "")}`;
 
-function headTags(rel, lang) {
+function headTags(rel, lang, only) {
   if (!SITE.siteUrl) return "";
   const url = (c) => `${SITE.siteUrl.replace(/\/$/, "")}/${PREFIX[c]}${rel.replace(/index\.html$/, "")}`;
-  return [`<link rel="canonical" href="${url(lang)}">`, ...Object.keys(LANGS).map((c) => `<link rel="alternate" hreflang="${LANGS[c].lang.locale}" href="${url(c)}">`),
+  return [`<link rel="canonical" href="${url(lang)}">`, ...Object.keys(LANGS).filter((c) => !only || only.includes(c)).map((c) => `<link rel="alternate" hreflang="${LANGS[c].lang.locale}" href="${url(c)}">`),
     `<link rel="alternate" hreflang="x-default" href="${url("en")}">`].join("\n");
 }
 
@@ -445,16 +445,17 @@ ${g.kinds.map(kindSec).join("\n")}
     const WLCSS = read("src/wolong2.css"), WL = JSON.parse(read("data/wolong2/demo-2026-09.json")), WT = JSON.parse(read("src/locales-wolong2.json"));
     const VK = Object.keys(WL.virtues), rel = "wo-long-2/index.html";
     for (const [lang, T] of Object.entries(LANGS)) {
-      const W = WT[lang] || WT.en, P = PREFIX[lang], path = `${P}${rel}`, base = depthBase(path);
+      if (!WT[lang]) continue;
+      const W = WT[lang], P = PREFIX[lang], path = `${P}${rel}`, base = depthBase(path);
       const date = new Intl.DateTimeFormat(T.lang.locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(WL.release + "T12:00:00Z"));
       const v = { date, platforms: WL.platforms.join(", ") };
       const faq = W.faq.map(([q, a]) => [fill(q, v), fill(a, v)]);
-      const hd = `<title>${esc(W.title)}</title>\n<meta name="description" content="${esc(W.desc)}">\n${headTags(rel, lang)}\n` +
+      const hd = `<title>${esc(W.title)}</title>\n<meta name="description" content="${esc(W.desc)}">\n${headTags(rel, lang, Object.keys(WT))}\n` +
         (SITE.siteUrl ? [`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="InkBuilds">`, `<meta property="og:title" content="${esc(W.title)}">`, `<meta property="og:description" content="${esc(W.desc)}">`, `<meta property="og:url" content="${absUrl(lang, rel)}">`, `<meta name="twitter:card" content="summary">`].join("\n") + "\n" : "") +
         jsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) + "\n" +
         jsonLd({ "@context": "https://schema.org", "@type": "WebApplication", name: "Wo Long 2 Build Planner", url: absUrl(lang, rel), applicationCategory: "GameApplication", operatingSystem: "Any", inLanguage: T.lang.locale, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description: W.desc }) + "\n" +
         `<style>\n${WLCSS.replaceAll("%BASE%", base)}</style>\n`;
-      const langs = Object.values(LANGS).map((L) => `<a href="${base}${PREFIX[L.lang.code]}${rel}" hreflang="${L.lang.code}"${L.lang.code === lang ? ' aria-current="true"' : ""}>${L.lang.name}</a>`).join("");
+      const langs = Object.values(LANGS).filter((L) => WT[L.lang.code]).map((L) => `<a href="${base}${PREFIX[L.lang.code]}${rel}" hreflang="${L.lang.code}"${L.lang.code === lang ? ' aria-current="true"' : ""}>${L.lang.name}</a>`).join("");
       const GLY = { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" }, BG = { Qinglong: "龍", Baihu: "虎", Xuanwu: "龜" };
       const WG = { "Straight Sabre": "劍", Spear: "槍", Glaive: "戟", Hammer: "錘", Staff: "棍", "Jointed Flails": "鞭" };
       const cycle = WL.cycle.map((k) => W.virtues[k]).join(" → ") + " → " + W.virtues[WL.cycle[0]];

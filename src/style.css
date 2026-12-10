@@ -350,3 +350,4 @@ footer a { color: var(--gold); }
 .social { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
 .social a { padding: 8px 12px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
 .social a:hover { color: var(--ink); border-color: var(--muted); }
+:lang(th) * { letter-spacing: 0 !important; }
