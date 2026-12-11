@@ -505,7 +505,7 @@ ${sec("start", "", W.archH, "", `  <div class="wl-style">
   </div>
 `)}
 ${sec("weapons", "", W.wpH, "", `<div class="arsenal">
-  <ul class="wlist">${WL.weapons.map((w, i) => `<li><button type="button" data-grp="w" data-i="${i}" aria-pressed="${i === 0}">${esc(w.type)}${w.new ? ` <em>${esc(W.newTag)}</em>` : ""}</button></li>`).join("")}</ul>
+  <ul class="wlist">${WL.weapons.map((w, i) => `<li><button type="button" data-grp="w" data-i="${i}" aria-pressed="${i === 0}"><span class="gly" aria-hidden="true">${WG[w.type] || "兵"}</span><span class="wn">${esc(w.type)}</span>${w.new ? `<em>${esc(W.newTag)}</em>` : ""}</button></li>`).join("")}</ul>
   <div class="detail"><h3 id="w-name">${esc(WL.weapons[0].type)}</h3><span class="tag" id="w-tag">${esc(wtag(WL.weapons[0]))}</span><ol class="arts" id="w-arts">${WL.weapons[0].arts.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
 </div>`)}
 ${sec("spells", "", W.spH, "", `<div class="seals">${VK.map((k, i) => `<button type="button" class="ph-${k}" data-grp="s" data-i="${i}" aria-pressed="${i === 0}"><span class="gly">${GLY[k]}</span>${esc(W.virtues[k])}</button>`).join("")}</div>
