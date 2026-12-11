@@ -22,20 +22,28 @@ body {
     radial-gradient(ellipse 80% 40% at 30% 72%, rgba(40, 58, 52, .30), transparent 70%),
     radial-gradient(ellipse 50% 30% at 80% 95%, rgba(90, 30, 12, .16), transparent 70%),
     var(--night);
-  background-attachment: fixed;
-}
-/* braises : quelques points qui montent lentement, désactivés si l'utilisateur limite les animations */
-body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 82%, #e0703a, transparent), radial-gradient(1px 1px at 27% 64%, #d2602a, transparent),
-    radial-gradient(1.5px 1.5px at 44% 90%, #e07a3e, transparent), radial-gradient(1px 1px at 61% 74%, #c9561f, transparent),
-    radial-gradient(1.5px 1.5px at 78% 86%, #e0703a, transparent), radial-gradient(1px 1px at 90% 58%, #d2602a, transparent),
-    radial-gradient(1px 1px at 6% 40%, #c9561f, transparent), radial-gradient(1.5px 1.5px at 70% 30%, #e07a3e, transparent);
-  background-size: 100% 100%; animation: rise 28s linear infinite;
-}
-@keyframes rise { from { transform: translateY(0); opacity: .55; } to { transform: translateY(-60vh); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+  }
+/* fumée qui dérive lentement + braises (canvas, voir le script de la page) */
+.smoke, #embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+#embers { width: 100%; height: 100%; }
+.smoke { overflow: hidden; }
+.smoke i { position: absolute; width: 90vmax; height: 60vmax; border-radius: 50%; filter: blur(40px); opacity: .5;
+  background: radial-gradient(closest-side, rgba(52, 74, 66, .55), rgba(40, 58, 52, .2) 55%, transparent); animation: drift 48s ease-in-out infinite alternate; }
+.smoke i:nth-child(1) { left: -30vmax; top: -20vmax; }
+.smoke i:nth-child(2) { right: -35vmax; top: 25vh; animation-duration: 62s; animation-delay: -20s; }
+.smoke i:nth-child(3) { left: 0; bottom: -35vmax; animation-duration: 56s; animation-delay: -35s; background: radial-gradient(closest-side, rgba(96, 34, 14, .32), transparent); }
+@keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12vw, -4vh) scale(1.12); } 100% { transform: translate(-6vw, 6vh) scale(.95); } }
+/* apparition au défilement */
+.rv { opacity: 0; transform: translateY(50px); transition: opacity 1s ease, transform 1s ease; }
+.rv.in { opacity: 1; transform: none; }
+/* ouverture : le titre se resserre en apparaissant */
+.wl-hero h1 { animation: intro 1.6s ease-out both; }
+.wl-when { animation: fade 1.2s .6s ease-out both; }
+.wl-hero .wrap::after { animation: line 1.4s .9s ease-out both; }
+@keyframes intro { from { opacity: 0; letter-spacing: .5em; filter: blur(6px); } to { opacity: 1; letter-spacing: .16em; filter: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .smoke i, .wl-hero h1, .wl-when, .wl-hero .wrap::after { animation: none; } .rv { opacity: 1; transform: none; transition: none; } }
 header, main, footer { position: relative; z-index: 1; }
 a { color: var(--sand); text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--text); line-height: 1.1; margin: 0; }
@@ -139,7 +147,13 @@ button { font: inherit; color: inherit; }
 .wlist .gly { position: absolute; inset: 0 0 26% 0; display: grid; place-items: center; font-size: clamp(46px, 7vw, 96px); color: rgba(233, 228, 220, .16); transition: color .2s; }
 .wlist .wn { position: relative; font-size: clamp(15px, 1.6vw, 21px); text-align: center; line-height: 1.15; }
 .wlist em { position: absolute; top: 10px; left: 10px; font: 10px var(--sans); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #f2e2d2; background: var(--blood); padding: 2px 6px; }
-.wlist button:hover .gly { color: rgba(233, 228, 220, .3); }
+.wlist button, .beasts > div { transition: transform .5s, filter .5s; }
+.wlist .gly, .beasts .gly { transition: color .5s, transform .8s; }
+.wlist .wn { transition: transform .5s, color .5s; }
+.wlist button:hover .gly { color: rgba(233, 228, 220, .32); transform: scale(1.08); }
+.wlist button:hover .wn { transform: translateY(-6px); color: var(--text); }
+.wlist:hover button:not(:hover) { filter: brightness(.6); }
+.beasts > div:hover .gly { transform: scale(1.08); }
 .wlist button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--ember); color: var(--text); }
 .wlist button[aria-pressed="true"] .gly { color: rgba(208, 98, 42, .55); }
 .detail h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: .08em; text-transform: uppercase; color: var(--sand); }

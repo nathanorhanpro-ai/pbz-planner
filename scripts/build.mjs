@@ -475,6 +475,7 @@ ${g.kinds.map(kindSec).join("\n")}
   <a class="wl-brand" href="${base}${P}${rel}"><span class="seal" aria-hidden="true">臥龍</span><span>Wo Long 2 Build Planner<small>${esc(W.kicker)} · ${esc(T.site.fan)}</small></span></a>
   <details class="wl-langs"><summary>${lang.toUpperCase()} ▾</summary><div>${langs}</div></details>
 </div></header>
+<div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="embers" aria-hidden="true"></canvas>
 <main>
 <section class="wl-hero"><div class="wrap">
   <h1>${esc(W.h1)}</h1>
@@ -514,6 +515,33 @@ ${sec("beasts", "", W.bH, "", `<div class="beasts">${WL.beasts.map((b) => `<div 
 ${sec("faq", "", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}<details><summary>${esc(W.nwH)}</summary><ul>${W.nw.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></div>
 `)}
 </main>
+<script>(() => {
+  // Effets visuels (code maison) : braises qui montent, apparition des blocs au défilement.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll(".wl-sec > .wrap > h2, .wl-sec .scroll, .wl-sec .wheel, .wlist li, .beasts > div, .seals, .faq");
+  els.forEach((e, i) => { e.classList.add("rv"); e.style.transitionDelay = (e.matches(".wlist li, .beasts > div") ? (i % 6) * 0.08 : 0) + "s"; });
+  if (still || !("IntersectionObserver" in window)) els.forEach((e) => e.classList.add("in"));
+  else { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -12% 0px" }); els.forEach((e) => io.observe(e)); }
+  const c = document.getElementById("embers"); if (still || !c.getContext) return;
+  const g = c.getContext("2d"); let W, H, P = [];
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  const spawn = (y) => ({ x: Math.random() * W, y: y ?? H + 10, r: 0.6 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.7, vx: (Math.random() - 0.5) * 0.3, ph: Math.random() * 6.3, life: 0.5 + Math.random() * 0.5 });
+  size(); addEventListener("resize", size);
+  const N = innerWidth < 600 ? 34 : 70; for (let i = 0; i < N; i++) P.push(spawn(Math.random() * H));
+  let run = true; document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) requestAnimationFrame(tick); });
+  function tick(t) {
+    if (!run) return; g.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y -= p.vy; p.x += p.vx + Math.sin(t / 1400 + p.ph) * 0.25;
+      if (p.y < -10) Object.assign(p, spawn());
+      const a = p.life * (0.45 + 0.55 * Math.abs(Math.sin(t / 600 + p.ph))) * Math.min(1, p.y / (H * 0.25));
+      g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = "rgba(232," + (100 + (p.r * 20 | 0)) + ",40," + a.toFixed(3) + ")";
+      g.shadowColor = "rgba(230,90,30,.9)"; g.shadowBlur = 6 * p.r; g.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();</script>
 <footer class="wl-foot"><div class="wrap"><p>${esc(W.note)} ${esc(W.launchNote)}</p><p>${esc(W.sources)} : ${esc(WL.sources)}</p><p>${esc(W.disclaimer)}</p><p><a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a></p></div></footer>
 <script>(() => {
   const C = ${json(cfg)}, V = Object.fromEntries(C.vk.map((k) => [k, 0])), $ = (id) => document.getElementById(id);
