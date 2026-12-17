@@ -149,7 +149,8 @@
  "footer": {
   "sources": "Số liệu được đối chiếu giữa pbz.gg, Fextralife, ofzenandcomputing và thegameswiki. “Khớp” nghĩa là nhiều nguồn cho cùng giá trị. Thấy số sai? Báo cho chúng tôi để sửa.",
   "disclaimer": "Trang của fan, không chính thức, không liên kết với S-GAME. Phantom Blade Zero, tên gọi và hình ảnh thuộc về S-GAME.",
-  "legal": "Thông tin pháp lý & quyền riêng tư"
+  "legal": "Thông tin pháp lý & quyền riêng tư",
+  "about": "Giới thiệu & liên hệ"
  },
  "meta": {
   "plannerTitle": "{game} Build Planner: vũ khí, chỉ số và loadout",

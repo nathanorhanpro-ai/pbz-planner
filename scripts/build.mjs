@@ -95,6 +95,17 @@ function header(T, base, rel, plannerHref, g, navRel = rel) {
 const reportHref = (name) => !SITE.reportUrl ? "" : SITE.reportHandle ? `${SITE.reportUrl}?${new URLSearchParams({ text: `${SITE.reportHandle} Wrong stats${name ? `: ${name}` : ""} - ` })}` : SITE.reportUrl; // sans reportHandle : simple lien (post Reddit)
 const LEGAL = { en: read("src/legal/en.html"), fr: read("src/legal/fr.html") };
 const legalPath = (lang) => (LEGAL[lang] ? PREFIX[lang] : "") + "legal/index.html";
+const ABOUT = { en: read("src/about/en.html"), fr: read("src/about/fr.html") };
+const aboutPath = (lang) => (ABOUT[lang] ? PREFIX[lang] : "") + "about/index.html";
+const aboutLink = (T, base) => `<a href="${base}${aboutPath(T.lang.code)}">${esc(T.footer.about || LANGS.en.footer.about)}</a>`;
+// Moyens de contact publics (pas d'adresse perso) : e-mail du site si rempli, sinon X et le fil Reddit.
+const contactHtml = (lang) => {
+  const fr = lang === "fr", items = [];
+  if (SITE.contact) items.push(`<a href="${SITE.contact.includes("@") && !SITE.contact.startsWith("http") ? "mailto:" : ""}${esc(SITE.contact)}">${esc(SITE.contact.replace(/^mailto:/, ""))}</a>`);
+  if (SITE.xUrl) items.push(`<a href="${esc(SITE.xUrl)}" rel="noopener" target="_blank">X (${esc(SITE.xUrl.replace(/^https:\/\/(x|twitter)\.com\//, "@"))})</a>`);
+  if (SITE.reportUrl) items.push(`<a href="${esc(SITE.reportUrl)}" rel="noopener" target="_blank">${fr ? "le fil Reddit du site" : "the site’s Reddit thread"}</a>`);
+  return `<p>${fr ? "Une question, une correction ou une demande de retrait ? Écris-moi : " : "A question, a correction or a removal request? Reach me here: "}${items.join(" · ")}.</p>`;
+};
 // Bandeau affilié : jeux du même genre, liens de recherche Instant Gaming avec le code d'affiliation.
 const promoBlock = (T) => {
   if (!SITE.affiliate || !SITE.affiliateGames?.length) return "";
@@ -110,11 +121,11 @@ const igBanner = (T) => {
   const lang = IG_LANGS.includes(T.lang.code) ? T.lang.code : "en";
   return `<div class="ig-wrap"><small class="aff">${esc(T.ui.affiliate)}</small><div class="ig-banner"></div></div><script>window.igBannerConfig = { lang: ${JSON.stringify(lang)}, igr: ${JSON.stringify(igr)}, banners: ["ig-banner"] };</script><script>(() => { const w = document.currentScript.previousElementSibling.previousElementSibling, go = () => { const s = document.createElement("script"); s.src = "https://www.instant-gaming.com/api/banner/partner/loader.js"; document.body.appendChild(s); }; if (!("IntersectionObserver" in window)) return go(); const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: "300px" }); o.observe(w); })();</script>`;
 };
-const footer = (T, base = "") => `<footer class="band"><div class="inner"><p>${esc(T.footer.sources)}</p><p>${esc(T.footer.disclaimer)}</p><p><a href="${base}${legalPath(T.lang.code)}">${esc(T.footer.legal)}</a>${SITE.reportUrl ? ` · <a href="${esc(reportHref("", T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}${SITE.support ? ` · <a href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : ""}${SITE.affiliate ? ` · <a href="${esc(SITE.affiliate)}" rel="sponsored noopener" target="_blank">${esc(T.ui.buyGame)}</a> <small>(${esc(T.ui.affiliate)})</small>` : ""}</p></div></footer>`;
+const footer = (T, base = "") => `<footer class="band"><div class="inner"><p>${esc(T.footer.sources)}</p><p>${esc(T.footer.disclaimer)}</p><p>${aboutLink(T, base)} · <a href="${base}${legalPath(T.lang.code)}">${esc(T.footer.legal)}</a>${SITE.reportUrl ? ` · <a href="${esc(reportHref("", T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}${SITE.support ? ` · <a href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : ""}${SITE.affiliate ? ` · <a href="${esc(SITE.affiliate)}" rel="sponsored noopener" target="_blank">${esc(T.ui.buyGame)}</a> <small>(${esc(T.ui.affiliate)})</small>` : ""}</p></div></footer>`;
 const legalBody = (lang, updated) => LEGAL[lang]
   .replaceAll("{{UPDATED}}", esc(updated)).replaceAll("{{HOST_NAME}}", esc(SITE.host.name))
   .replaceAll("{{HOST_ADDRESS}}", esc(SITE.host.address)).replaceAll("{{HOST_URL}}", esc(SITE.host.url))
-  .replaceAll("{{CONTACT}}", SITE.contact ? `<p>Contact : <a href="${SITE.contact.includes("@") && !SITE.contact.startsWith("http") ? "mailto:" : ""}${esc(SITE.contact)}">${esc(SITE.contact.replace(/^mailto:/, ""))}</a></p>` : "");
+  .replaceAll("{{CONTACT}}", contactHtml(lang));
 
 // Rang S à C par famille, d'après les dégâts au niveau max (les égalités partagent le rang). Sans dégâts : pas de rang.
 const TIER_CUTS = [["S", .15], ["A", .4], ["B", .75], ["C", 1]];
@@ -542,7 +553,7 @@ ${sec("faq", "", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><
   }
   requestAnimationFrame(tick);
 })();</script>
-<footer class="wl-foot"><div class="wrap"><p>${esc(W.note)} ${esc(W.launchNote)}</p><p>${esc(W.sources)} : ${esc(WL.sources)}</p><p>${esc(W.disclaimer)}</p><p><a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a></p></div></footer>
+<footer class="wl-foot"><div class="wrap"><p>${esc(W.note)} ${esc(W.launchNote)}</p><p>${esc(W.sources)} : ${esc(WL.sources)}</p><p>${esc(W.disclaimer)}</p><p>${aboutLink(T, base)} · <a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a></p></div></footer>
 <script>(() => {
   const C = ${json(cfg)}, V = Object.fromEntries(C.vk.map((k) => [k, 0])), $ = (id) => document.getElementById(id);
   const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(document.documentElement.lang);
@@ -579,6 +590,15 @@ ${sec("faq", "", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><
     const T = LANGS[lang], path = legalPath(lang), base = depthBase(path);
     const hd = `<title>${esc(T.footer.legal)} · Phantom Blade Zero Build Planner</title>\n<meta name="robots" content="noindex">\n${FONTS(base)}`;
     files[path] = page(T.lang.locale, hd, sub0(g, header(T, base, "index.html", `${base}${PREFIX[lang]}index.html`, g, "legal")) + `<main class="band"><div class="inner legal">${legalBody(lang, g.updated)}</div></main>` + footer(T, base));
+  }
+  for (const lang of Object.keys(ABOUT)) {
+    const T = LANGS[lang], path = aboutPath(lang), base = depthBase(path);
+    const title = lang === "fr" ? "À propos · Phantom Blade Zero Build Planner" : "About · Phantom Blade Zero Build Planner";
+    const desc = lang === "fr" ? "Qui fait ce site de fan, d’où viennent les stats des armes de Phantom Blade Zero, comment sont faits la tier list et les builds, et comment nous contacter." : "Who makes this fan site, where the Phantom Blade Zero weapon stats come from, how the tier list and builds are made, and how to get in touch.";
+    const alt = Object.keys(ABOUT).map((c) => SITE.siteUrl ? `<link rel="alternate" hreflang="${c}" href="${SITE.siteUrl.replace(/\/$/, "")}/${aboutPath(c).replace(/index\.html$/, "")}">` : "").join("\n");
+    const hd = `<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n${SITE.siteUrl ? `<link rel="canonical" href="${SITE.siteUrl.replace(/\/$/, "")}/${path.replace(/index\.html$/, "")}">\n` : ""}${alt}\n${FONTS(base)}`;
+    const body = ABOUT[lang].replaceAll("{{CONTACT}}", contactHtml(lang)).replaceAll("{{LEGAL}}", `${base}${legalPath(lang)}`);
+    files[path] = page(T.lang.locale, hd, sub0(g, header(T, base, "index.html", `${base}${PREFIX[lang]}index.html`, g, "about")) + `<main class="band"><div class="inner legal">${body}</div></main>` + footer(T, base));
   }
   { const T = LANGS.en, F = LANGS.fr;
     files["404.html"] = page("en", `<title>${esc(T.notFound.title)} · Phantom Blade Zero Build Planner</title>\n<meta name="robots" content="noindex">\n${FONTS("/")}`,

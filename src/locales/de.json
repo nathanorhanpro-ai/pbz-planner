@@ -149,7 +149,8 @@
  "footer": {
   "sources": "Die Werte werden zwischen pbz.gg, Fextralife, ofzenandcomputing und thegameswiki abgeglichen. „Bestätigt“ heißt, dass mehrere Quellen genau dieselben Werte nennen. Fehler gefunden? Melde ihn, wir korrigieren.",
   "disclaimer": "Inoffizielle Fanseite ohne Verbindung zu S-GAME. Phantom Blade Zero, seine Namen und Grafiken gehören S-GAME.",
-  "legal": "Impressum & Datenschutz"
+  "legal": "Impressum & Datenschutz",
+  "about": "Über die Seite & Kontakt"
  },
  "meta": {
   "plannerTitle": "{game} Build Planner: Waffen, Werte und Loadouts",

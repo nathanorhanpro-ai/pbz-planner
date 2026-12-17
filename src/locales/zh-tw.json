@@ -149,7 +149,8 @@
  "footer": {
   "sources": "資料在 pbz.gg、Fextralife、ofzenandcomputing 和 thegameswiki 之間交叉驗證。“交叉驗證”指多個來源給出完全相同的數值。發現錯誤？告訴我們，我們會修正。",
   "disclaimer": "非官方粉絲站，與 S-GAME 無關。《影之刃零》及其名稱和美術素材歸 S-GAME 所有。",
-  "legal": "法律宣告與隱私"
+  "legal": "法律宣告與隱私",
+  "about": "關於與聯絡"
  },
  "meta": {
   "plannerTitle": "{game} 配裝器：武器、屬性與配裝",

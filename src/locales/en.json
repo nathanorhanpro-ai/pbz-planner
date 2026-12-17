@@ -149,7 +149,8 @@
  "footer": {
   "sources": "Numbers are cross-checked between pbz.gg, Fextralife, ofzenandcomputing and thegameswiki. “Cross-checked” means several sources give exactly the same values. Spotted a wrong value? Report it and we’ll fix it.",
   "disclaimer": "Unofficial fan site, not affiliated with S-GAME. Phantom Blade Zero, its names and its artwork belong to S-GAME.",
-  "legal": "Legal notice & privacy"
+  "legal": "Legal notice & privacy",
+  "about": "About & contact"
  },
  "meta": {
   "plannerTitle": "{game} Build Planner: weapons, stats and loadouts",

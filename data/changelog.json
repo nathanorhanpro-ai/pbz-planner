@@ -1,5 +1,22 @@
 [
  [
+  "2026-12-17",
+  {
+   "en": "New About page: who makes the site, where the stats come from, how the tier list and builds are made, and how to reach us.",
+   "fr": "Nouvelle page À propos : qui fait le site, d’où viennent les stats, comment sont faits la tier list et les builds, et comment nous joindre.",
+   "de": "Neue Seite „Über die Seite“: wer sie macht, woher die Werte stammen, wie Tier-Liste und Builds entstehen und wie man uns erreicht.",
+   "es": "Nueva página Acerca de: quién hace el sitio, de dónde salen las estadísticas, cómo se hacen la tier list y los builds, y cómo contactarnos.",
+   "pt": "Nova página Sobre: quem faz o site, de onde vêm os números, como a tier list e os builds são feitos e como falar com a gente.",
+   "ru": "Новая страница «О сайте»: кто его делает, откуда берутся характеристики, как составлены тир-лист и билды и как с нами связаться.",
+   "ja": "「このサイトについて」ページを追加：運営者、数値の出典、ティアリストとビルドの決め方、連絡先。",
+   "ko": "소개 페이지 추가: 운영자, 수치 출처, 티어 리스트와 빌드 기준, 연락 방법.",
+   "zh": "新增“关于”页面：谁在做这个网站、数据来源、梯队榜和配装的规则，以及联系方式。",
+   "zh-tw": "新增「關於」頁面：誰在做這個網站、數據來源、梯隊榜和配裝的規則，以及聯絡方式。",
+   "th": "เพิ่มหน้าเกี่ยวกับเว็บ: ใครทำเว็บนี้ ข้อมูลสถิติมาจากไหน ทำเทียร์ลิสต์และบิลด์อย่างไร และติดต่อเราได้ทางไหน",
+   "vi": "Thêm trang Giới thiệu: ai làm trang, chỉ số lấy từ đâu, tier list và build được lập thế nào, và cách liên hệ."
+  }
+ ],
+ [
   "2026-12-10",
   {
    "en": "The site is now also in Traditional Chinese, Thai and Vietnamese. Builds can be shared straight to Reddit and X.",

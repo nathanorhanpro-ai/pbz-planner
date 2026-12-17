@@ -149,7 +149,8 @@
  "footer": {
   "sources": "数値は pbz.gg、Fextralife、ofzenandcomputing、thegameswiki で照合しています。「照合済み」は複数のソースがまったく同じ値を示していることを意味します。間違いを見つけたら教えてください。",
   "disclaimer": "非公式ファンサイトです。S-GAME とは関係ありません。『Phantom Blade Zero』の名称とアートワークは S-GAME に帰属します。",
-  "legal": "法的情報とプライバシー"
+  "legal": "法的情報とプライバシー",
+  "about": "このサイトについて・お問い合わせ"
  },
  "meta": {
   "plannerTitle": "{game} ビルドプランナー：武器・ステータス・装備",
