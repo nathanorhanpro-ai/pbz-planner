@@ -122,7 +122,9 @@
   "weekH": "Build của tuần",
   "weekNote": "Đổi mới mỗi thứ Hai.",
   "updH": "Cập nhật của trang",
-  "shareText": "Build Phantom Blade Zero của tôi: {list}"
+  "shareText": "Build Phantom Blade Zero của tôi: {list}",
+  "patched": "Thay đổi trong bản vá {v}",
+  "patches": "Ghi chú bản vá"
  },
  "pitch": {
   "summon": "Triệu hồi trợ thủ hoặc hỗ trợ bạn trực tiếp. {extra}.",

@@ -2,6 +2,7 @@
 // Usage : node scripts/build.mjs
 //   dist/<jeu>/            site complet prêt à déployer (avec sitemap.xml et robots.txt)
 //   dist/preview/          même site, avec index.html en fragment pour l'aperçu Artifact
+import { wolongBody } from "./wolong2.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,7 +23,10 @@ const ANALYTICS = process.env.CF_PAGES
 // AdSense : le script affiche aussi le message de consentement configuré dans AdSense (Confidentialité et messages).
 const ADS = process.env.CF_PAGES && SITE.adsense ? `<meta name="google-adsense-account" content="${SITE.adsense}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense}" crossorigin="anonymous"></script>\n` : "";
 const ORDER = ["en", "fr", "zh", "zh-tw", "ja", "ko", "de", "es", "pt", "ru", "th", "vi"];
+// Typographie française : espace insécable avant ? ! : ; » et après «, sinon le signe part seul à la ligne sur mobile.
+const frNb = (o) => typeof o === "string" ? o.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : Array.isArray(o) ? o.map(frNb) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, frNb(v)])) : o;
 const LANGS = Object.fromEntries(ORDER.filter((c) => existsSync(join(root, `src/locales/${c}.json`))).map((c) => [c, JSON.parse(read(`src/locales/${c}.json`))]));
+if (LANGS.fr) LANGS.fr = frNb(LANGS.fr);
 const PREFIX = Object.fromEntries(Object.keys(LANGS).map((c) => [c, c === "en" ? "" : `${c}/`]));
 new Function(LOGIC)();
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -88,7 +92,7 @@ function header(T, base, rel, plannerHref, g, navRel = rel) {
   return `<header class="top band"><div class="inner">
   <span class="brand"><a href="${plannerHref}">Phantom Blade Zero <b>·</b> ${T.site.brand}</a></span>
   <details class="langs"><summary>${T.lang.code.toUpperCase()}</summary><div class="langs-menu">${links}</div></details>
-  <small class="meta-line">${T.site.gameVersion} {{VERSION}} · ${T.site.dataFrom} {{UPDATED}} · ${T.site.fan}</small>
+  <small class="meta-line">${patchLink(T, base, `${T.site.gameVersion} {{VERSION}}`)} · ${T.site.dataFrom} {{UPDATED}} · ${T.site.fan}</small>
   ${g ? navHtml(g, T, base, navRel) : ""}
 </div></header>`;
 }
@@ -97,6 +101,10 @@ const LEGAL = { en: read("src/legal/en.html"), fr: read("src/legal/fr.html") };
 const legalPath = (lang) => (LEGAL[lang] ? PREFIX[lang] : "") + "legal/index.html";
 const ABOUT = { en: read("src/about/en.html"), fr: read("src/about/fr.html") };
 const aboutPath = (lang) => (ABOUT[lang] ? PREFIX[lang] : "") + "about/index.html";
+// Patchs du jeu : page en anglais et en français (les autres langues renvoient vers l'anglais), et rappel sur chaque arme touchée.
+const PATCHES = JSON.parse(read("data/patches.json")), PL = ["en", "fr"];
+const patchPath = (lang) => (PL.includes(lang) ? PREFIX[lang] : "") + "patches/index.html";
+const patchLink = (T, base, txt) => `<a href="${base}${patchPath(T.lang.code)}">${esc(txt || T.ui.patches)}</a>`;
 const aboutLink = (T, base) => `<a href="${base}${aboutPath(T.lang.code)}">${esc(T.footer.about || LANGS.en.footer.about)}</a>`;
 // Moyens de contact publics (pas d'adresse perso) : e-mail du site si rempli, sinon X et le fil Reddit.
 const contactHtml = (lang) => {
@@ -121,7 +129,7 @@ const igBanner = (T) => {
   const lang = IG_LANGS.includes(T.lang.code) ? T.lang.code : "en";
   return `<div class="ig-wrap"><small class="aff">${esc(T.ui.affiliate)}</small><div class="ig-banner"></div></div><script>window.igBannerConfig = { lang: ${JSON.stringify(lang)}, igr: ${JSON.stringify(igr)}, banners: ["ig-banner"] };</script><script>(() => { const w = document.currentScript.previousElementSibling.previousElementSibling, go = () => { const s = document.createElement("script"); s.src = "https://www.instant-gaming.com/api/banner/partner/loader.js"; document.body.appendChild(s); }; if (!("IntersectionObserver" in window)) return go(); const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: "300px" }); o.observe(w); })();</script>`;
 };
-const footer = (T, base = "") => `<footer class="band"><div class="inner"><p>${esc(T.footer.sources)}</p><p>${esc(T.footer.disclaimer)}</p><p>${aboutLink(T, base)} · <a href="${base}${legalPath(T.lang.code)}">${esc(T.footer.legal)}</a>${SITE.reportUrl ? ` · <a href="${esc(reportHref("", T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}${SITE.support ? ` · <a href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : ""}${SITE.affiliate ? ` · <a href="${esc(SITE.affiliate)}" rel="sponsored noopener" target="_blank">${esc(T.ui.buyGame)}</a> <small>(${esc(T.ui.affiliate)})</small>` : ""}</p></div></footer>`;
+const footer = (T, base = "") => `<footer class="band"><div class="inner"><p>${esc(T.footer.sources)}</p><p>${esc(T.footer.disclaimer)}</p><p>${patchLink(T, base)} · ${aboutLink(T, base)} · <a href="${base}${legalPath(T.lang.code)}">${esc(T.footer.legal)}</a>${SITE.reportUrl ? ` · <a href="${esc(reportHref("", T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}${SITE.support ? ` · <a href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : ""}${SITE.affiliate ? ` · <a href="${esc(SITE.affiliate)}" rel="sponsored noopener" target="_blank">${esc(T.ui.buyGame)}</a> <small>(${esc(T.ui.affiliate)})</small>` : ""}</p></div></footer>`;
 const legalBody = (lang, updated) => LEGAL[lang]
   .replaceAll("{{UPDATED}}", esc(updated)).replaceAll("{{HOST_NAME}}", esc(SITE.host.name))
   .replaceAll("{{HOST_ADDRESS}}", esc(SITE.host.address)).replaceAll("{{HOST_URL}}", esc(SITE.host.url))
@@ -276,7 +284,7 @@ function weaponPage(g, T, L, it, base) {
     <p class="pitch">${esc(L.pitch(it, "base"))}</p>${it.zone ? `\n    <p class="where"><b>${esc(T.ui.whereToFind)} :</b> <a href="${base}${P}locations/index.html#${it.zone.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${esc(it.zone)}</a> · <a href="${base}${P}builds/${it.stage}/index.html">${esc(T.stages[it.stage])}</a></p>` : ""}${it.temperOf ? `\n    <p class="where"><b>${esc(T.ui.whereToFind)} :</b> <a href="${base}${P}weapons/${it.temperOf}/index.html">${esc(fill(T.pg.temperOf, { name: g.items.find((x) => x.id === it.temperOf).name }))}</a></p>` : ""}
     ${(() => { const v = (o) => o.stats.max.damage ?? -1, r = g.items.filter((o) => o.id !== it.id && o.kind === it.kind && !o.extra && v(o) > 0).sort((a, b) => (b.type === it.type) - (a.type === it.type) || v(b) - v(a))[0]; return r ? `<p class="vs-link"><a href="${process.env.CF_PAGES ? planner.replace(/index\.html$/, "") : planner}?vs=${it.id},${r.id}">${esc(fill(T.ui.vsLink, { a: it.name, b: r.name }))} →</a></p>` : ""; })()}
     ${rows ? `<table class="stat-table"><thead><tr><th>${esc(T.ui.statsTitle)}</th><th class="r">${esc(T.levels.base)}</th><th class="r">${esc(T.levels.max)}</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="trust">${esc(T.ui.noStats)}</p>`}
-    <p class="trust ${st}"><b>${esc(L.trust(it))}</b>${src ? ` · ${esc(T.ui.sourcesAt1)}${esc(src)}` : ""}</p>
+    ${PATCHES.filter((x) => x.weapons[it.id]).map((x) => `<p class="patched">${patchLink(T, base, fill(T.ui.patched, { v: x.v }))}${PL.includes(T.lang.code) ? ` ${esc(x.weapons[it.id][T.lang.code])}` : ""}</p>`).join("")}<p class="trust ${st}"><b>${esc(L.trust(it))}</b>${src ? ` · ${esc(T.ui.sourcesAt1)}${esc(src)}` : ""}</p>
     <div class="equip"><a class="btn" href="${planner}#W-${it.id}">${esc(T.ui.openInPlanner)}</a>${SITE.reportUrl ? `<a class="btn ghost" href="${esc(reportHref(it.name, T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}</div>
   </div>
 </div></section>
@@ -453,8 +461,9 @@ ${g.kinds.map(kindSec).join("\n")}
   }
   // Wo Long 2 : page d'avant-sortie (données de la démo Alpha), une par langue, sous /wo-long-2/.
   {
-    const WLCSS = read("src/wolong2.css"), WL = JSON.parse(read("data/wolong2/demo-2026-09.json")), WT = JSON.parse(read("src/locales-wolong2.json"));
-    const VK = Object.keys(WL.virtues), rel = "wo-long-2/index.html";
+    const WLCSS = read("src/wolong2.css"), WLJS = read("src/wolong2.js"), WL = JSON.parse(read("data/wolong2/demo-2026-09.json")), WT = JSON.parse(read("src/locales-wolong2.json"));
+    WT.fr = frNb(WT.fr);
+    const rel = "wo-long-2/index.html";
     for (const [lang, T] of Object.entries(LANGS)) {
       if (!WT[lang]) continue;
       const W = WT[lang], P = PREFIX[lang], path = `${P}${rel}`, base = depthBase(path);
@@ -462,126 +471,13 @@ ${g.kinds.map(kindSec).join("\n")}
       const v = { date, platforms: WL.platforms.join(", ") };
       const faq = W.faq.map(([q, a]) => [fill(q, v), fill(a, v)]);
       const hd = `<title>${esc(W.title)}</title>\n<meta name="description" content="${esc(W.desc)}">\n${headTags(rel, lang, Object.keys(WT))}\n` +
-        (SITE.siteUrl ? [`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="InkBuilds">`, `<meta property="og:title" content="${esc(W.title)}">`, `<meta property="og:description" content="${esc(W.desc)}">`, `<meta property="og:url" content="${absUrl(lang, rel)}">`, `<meta name="twitter:card" content="summary">`].join("\n") + "\n" : "") +
+        (SITE.siteUrl ? [`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="InkBuilds">`, `<meta property="og:title" content="${esc(W.title)}">`, `<meta property="og:description" content="${esc(W.desc)}">`, `<meta property="og:url" content="${absUrl(lang, rel)}">`, `<meta property="og:image" content="${SITE.siteUrl.replace(/\/$/, "")}/assets/og/wo-long-2.jpg">`, `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`, `<meta name="twitter:card" content="summary_large_image">`].join("\n") + "\n" : "") +
         jsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) + "\n" +
         jsonLd({ "@context": "https://schema.org", "@type": "WebApplication", name: "Wo Long 2 Build Planner", url: absUrl(lang, rel), applicationCategory: "GameApplication", operatingSystem: "Any", inLanguage: T.lang.locale, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description: W.desc }) + "\n" +
         `<style>\n${WLCSS.replaceAll("%BASE%", base)}</style>\n`;
       const langs = Object.values(LANGS).filter((L) => WT[L.lang.code]).map((L) => `<a href="${base}${PREFIX[L.lang.code]}${rel}" hreflang="${L.lang.code}"${L.lang.code === lang ? ' aria-current="true"' : ""}>${L.lang.name}</a>`).join("");
-      const GLY = { wood: "木", fire: "火", earth: "土", metal: "金", water: "水" }, BG = { Qinglong: "龍", Baihu: "虎", Xuanwu: "龜" };
-      const WG = { "Straight Sabre": "劍", Spear: "槍", Glaive: "戟", Hammer: "錘", Staff: "棍", "Jointed Flails": "鞭" };
-      const cycle = WL.cycle.map((k) => W.virtues[k]).join(" → ") + " → " + W.virtues[WL.cycle[0]];
-      const days = Math.max(0, Math.ceil((new Date(WL.release + "T00:00:00Z") - new Date(WL.updated + "T12:00:00Z")) / 864e5));
-      const A = WL.archetypes.map((a) => ({ id: a.id, name: W.arch[a.id][0], line: W.arch[a.id][1], v: VK.map((k) => a.v[k]), weapon: a.weapon, spells: a.spells, beast: a.beast }));
-      const a0 = A[0], PIPS = 10;
-      const pips = (vals) => VK.map((k, i) => `<div class="ph-${k}"><span class="gly">${GLY[k]}</span><span>${esc(W.virtues[k])}</span><i>${Array.from({ length: PIPS }, (_, j) => `<b${j < vals[i] ? ' class="on"' : ""}></b>`).join("")}</i><span class="num">${vals[i]}</span></div>`).join("");
-      // Roue des cinq phases : nœuds sur un cercle dans l'ordre du cycle du jeu, flèches en arcs entre eux.
-      const R = 38, ang = (i) => -90 + (360 * i) / WL.cycle.length, pt = (a, r = R) => [50 + r * Math.cos((a * Math.PI) / 180), 50 + r * Math.sin((a * Math.PI) / 180)].map((x) => +x.toFixed(2));
-      const arcs = WL.cycle.map((_, i) => { const [x1, y1] = pt(ang(i) + 17), [x2, y2] = pt(ang(i + 1) - 17); return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" marker-end="url(#ah)"/>`; }).join("");
-      const nodes = WL.cycle.map((k, i) => { const [x, y] = pt(ang(i)), ai = A.findIndex((a) => a.id === k); return `<button type="button" class="node ph-${k}" style="left:${x}%;top:${y}%" data-a="${ai}" aria-pressed="${ai === 0}" aria-label="${esc(A[ai].name)}"><span class="gly">${GLY[k]}</span><small>${esc(W.virtues[k])}</small></button>`; }).join("");
-      const cfg = { vk: VK, fx: Object.fromEntries(VK.map((k) => [k, WL.virtues[k].effects])), lab: W.fx, copied: W.copied, empty: W.empty, A, pips: PIPS, vn: VK.map((k) => W.virtues[k]), gly: VK.map((k) => GLY[k]),
-        W: WL.weapons.map((w) => ({ type: w.type, g: WG[w.type] || "", demo: w.demo, arts: w.arts, n: fill(W.artsN, { n: w.arts.length }) })), S: VK.map((k) => WL.spells[k]), demoW: W.demoW };
-      const sec = (id, n, h, sub, inner) => `<section class="wl-sec" id="${id}"><div class="wrap"><h2>${esc(h)}</h2>${sub ? `<p class="sec-sub">${esc(sub)}</p>` : ""}${inner}</div></section>`;
-      const wtag = (w) => fill(W.artsN, { n: w.arts.length }) + (w.demo.length ? " · " + W.demoW + " : " + w.demo.join(", ") : "");
-      const body = `<header class="wl-head"><div class="wrap">
-  <a class="wl-brand" href="${base}${P}${rel}"><span class="seal" aria-hidden="true">臥龍</span><span>Wo Long 2 Build Planner<small>${esc(W.kicker)} · ${esc(T.site.fan)}</small></span></a>
-  <details class="wl-langs"><summary>${lang.toUpperCase()} ▾</summary><div>${langs}</div></details>
-</div></header>
-<div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="embers" aria-hidden="true"></canvas>
-<main>
-<section class="wl-hero"><div class="wrap">
-  <h1>${esc(W.h1)}</h1>
-  <p class="wl-when">${esc(fill(W.outOn, v))} · ${esc(fill(W.inDays, { n: days }))}</p>
-</div></section>
-${sec("virtues", "", W.plH, "", `<div class="scroll"><div class="plan">
-  <div>${VK.map((k) => `<div class="vrow ph-${k}"><span class="gly">${GLY[k]}</span><h3>${esc(W.virtues[k])}<small>${esc(W.vdesc[k])}</small></h3><span class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="− ${esc(W.virtues[k])}">−</button><output id="v-${k}" class="num">0</output><button type="button" data-k="${k}" data-d="1" aria-label="+ ${esc(W.virtues[k])}">+</button></span><span class="line"><i id="b-${k}" style="width:0%"></i></span></div>`).join("")}</div>
-  <div class="bonus"><h3>${esc(W.bonus)}</h3><div id="vsum"></div></div>
-  </div>
-  <div class="plan-foot"><span>${esc(W.points)} : <b id="v-total" class="num">0</b></span><button class="link-btn" type="button" id="v-share">${esc(W.share)}</button><button class="link-btn" type="button" id="v-reset">${esc(W.reset)}</button></div>
-</div>`)}
-${sec("start", "", W.archH, "", `  <div class="wl-style">
-    <div>
-      <div class="wheel ph-${a0.id}" id="wheel">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#6b5f4b"/></marker></defs>
-          <circle cx="50" cy="50" r="${R}" fill="none" stroke="#2a241c" stroke-width=".4"/><g fill="none" stroke="#6b5f4b" stroke-width=".6">${arcs}</g></svg>
-        ${nodes}
-        <div class="core"><span class="gly" id="a-gly">${GLY[a0.id]}</span></div>
-      </div>
-    </div>
-    <article class="scroll ph-${a0.id}" id="a-card">
-      <h2 class="arch-name" id="a-name">${esc(a0.name)}</h2>
-      <p class="arch-line" id="a-line">${esc(a0.line)}</p>
-      <div class="pips" id="a-pips">${pips(a0.v)}</div>
-      <p class="arch-kit"><b id="a-wp">${esc(a0.weapon)}</b> · <span id="a-bt">${esc(a0.beast)}</span><br><span id="a-sp">${esc(a0.spells.join(" · "))}</span></p>
-      <button class="btn-ink" type="button" id="a-load">${esc(W.load)}</button>
-    </article>
-  </div>
-`)}
-${sec("weapons", "", W.wpH, "", `<div class="arsenal">
-  <ul class="wlist">${WL.weapons.map((w, i) => `<li><button type="button" data-grp="w" data-i="${i}" aria-pressed="${i === 0}"><span class="gly" aria-hidden="true">${WG[w.type] || "兵"}</span><span class="wn">${esc(w.type)}</span>${w.new ? `<em>${esc(W.newTag)}</em>` : ""}</button></li>`).join("")}</ul>
-  <div class="detail"><h3 id="w-name">${esc(WL.weapons[0].type)}</h3><span class="tag" id="w-tag">${esc(wtag(WL.weapons[0]))}</span><ol class="arts" id="w-arts">${WL.weapons[0].arts.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
-</div>`)}
-${sec("spells", "", W.spH, "", `<div class="seals">${VK.map((k, i) => `<button type="button" class="ph-${k}" data-grp="s" data-i="${i}" aria-pressed="${i === 0}"><span class="gly">${GLY[k]}</span>${esc(W.virtues[k])}</button>`).join("")}</div>
-<div class="detail"><ol class="arts" id="s-list">${WL.spells[VK[0]].map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`)}
-${sec("beasts", "", W.bH, "", `<div class="beasts">${WL.beasts.map((b) => `<div class="ph-${b.phase}"><span class="gly">${BG[b.name] || GLY[b.phase]}</span><h3>${esc(b.name)}</h3><p>${esc(W.virtues[b.phase])} · ${esc(fill(W.boosts, { insight: b.insight }))}</p></div>`).join("")}</div>`)}
-${sec("faq", "", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}<details><summary>${esc(W.nwH)}</summary><ul>${W.nw.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details></div>
-`)}
-</main>
-<script>(() => {
-  // Effets visuels (code maison) : braises qui montent, apparition des blocs au défilement.
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const els = document.querySelectorAll(".wl-sec > .wrap > h2, .wl-sec .scroll, .wl-sec .wheel, .wlist li, .beasts > div, .seals, .faq");
-  els.forEach((e, i) => { e.classList.add("rv"); e.style.transitionDelay = (e.matches(".wlist li, .beasts > div") ? (i % 6) * 0.08 : 0) + "s"; });
-  if (still || !("IntersectionObserver" in window)) els.forEach((e) => e.classList.add("in"));
-  else { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -12% 0px" }); els.forEach((e) => io.observe(e)); }
-  const c = document.getElementById("embers"); if (still || !c.getContext) return;
-  const g = c.getContext("2d"); let W, H, P = [];
-  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
-  const spawn = (y) => ({ x: Math.random() * W, y: y ?? H + 10, r: 0.6 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.7, vx: (Math.random() - 0.5) * 0.3, ph: Math.random() * 6.3, life: 0.5 + Math.random() * 0.5 });
-  size(); addEventListener("resize", size);
-  const N = innerWidth < 600 ? 34 : 70; for (let i = 0; i < N; i++) P.push(spawn(Math.random() * H));
-  let run = true; document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) requestAnimationFrame(tick); });
-  function tick(t) {
-    if (!run) return; g.clearRect(0, 0, W, H);
-    for (const p of P) {
-      p.y -= p.vy; p.x += p.vx + Math.sin(t / 1400 + p.ph) * 0.25;
-      if (p.y < -10) Object.assign(p, spawn());
-      const a = p.life * (0.45 + 0.55 * Math.abs(Math.sin(t / 600 + p.ph))) * Math.min(1, p.y / (H * 0.25));
-      g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fillStyle = "rgba(232," + (100 + (p.r * 20 | 0)) + ",40," + a.toFixed(3) + ")";
-      g.shadowColor = "rgba(230,90,30,.9)"; g.shadowBlur = 6 * p.r; g.fill();
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();</script>
-<footer class="wl-foot"><div class="wrap"><p>${esc(W.note)} ${esc(W.launchNote)}</p><p>${esc(W.sources)} : ${esc(WL.sources)}</p><p>${esc(W.disclaimer)}</p><p>${aboutLink(T, base)} · <a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a></p></div></footer>
-<script>(() => {
-  const C = ${json(cfg)}, V = Object.fromEntries(C.vk.map((k) => [k, 0])), $ = (id) => document.getElementById(id);
-  const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(document.documentElement.lang);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const draw = () => {
-    let tot = 0, rows = ""; const mx = Math.max(10, ...C.vk.map((k) => V[k]));
-    for (const k of C.vk) { $("v-" + k).textContent = V[k]; $("b-" + k).style.width = (100 * V[k] / mx) + "%"; tot += V[k]; for (const [s, per, u] of C.fx[k]) { const x = per * V[k]; if (x) rows += '<div class="row"><span>' + esc(C.lab[s]) + '</span><span class="dots"></span><span class="num">' + (x > 0 ? "+" : "") + fmt(x) + u + '</span></div>'; } }
-    const top = C.vk.reduce((a, k) => (V[k] > V[a] ? k : a), C.vk[0]);
-    $("vsum").innerHTML = rows || '<p class="empty">' + esc(C.empty) + '</p>'; $("v-total").textContent = tot;
-    history.replaceState(null, "", tot ? "#V-" + C.vk.map((k) => V[k]).join("-") : location.pathname);
-  };
-  const m = location.hash.match(/^#V-([\\d-]+)$/); if (m) m[1].split("-").forEach((n, i) => { if (C.vk[i]) V[C.vk[i]] = Math.min(99, +n || 0); });
-  document.querySelectorAll(".step button").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k; V[k] = Math.max(0, Math.min(99, V[k] + +b.dataset.d)); draw(); }));
-  $("v-reset").addEventListener("click", () => { for (const k of C.vk) V[k] = 0; draw(); });
-  $("v-share").addEventListener("click", (e) => { try { navigator.clipboard.writeText(location.href); e.target.textContent = C.copied; } catch (_) {} });
-  let ai = 0;
-  const pick = (i) => { ai = i; const a = C.A[i], k = a.id, vi = C.vk.indexOf(k);
-    $("wheel").className = "wheel ph-" + k; $("a-card").className = "scroll ph-" + k; $("a-gly").textContent = C.gly[vi];
-    $("a-name").textContent = a.name; $("a-line").textContent = a.line; $("a-wp").textContent = a.weapon; $("a-bt").textContent = a.beast; $("a-sp").textContent = a.spells.join(" · ");
-    $("a-pips").innerHTML = C.vk.map((v, j) => '<div class="ph-' + v + '"><span class="gly">' + C.gly[j] + '</span><span>' + esc(C.vn[j]) + '</span><i>' + Array.from({ length: C.pips }, (_, p) => p < a.v[j] ? '<b class="on"></b>' : "<b></b>").join("") + '</i><span class="num">' + a.v[j] + '</span></div>').join("");
-    document.querySelectorAll(".wheel .node").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.a === i)); };
-  document.querySelectorAll(".wheel .node").forEach((b) => b.addEventListener("click", () => pick(+b.dataset.a)));
-  const show = { w: (i) => { const w = C.W[i]; $("w-name").textContent = w.type; $("w-tag").textContent = w.n + (w.demo.length ? " · " + C.demoW + " : " + w.demo.join(", ") : ""); $("w-arts").innerHTML = w.arts.map((x) => "<li>" + esc(x) + "</li>").join(""); },
-    s: (i) => { $("s-list").innerHTML = C.S[i].map((x) => "<li>" + esc(x) + "</li>").join(""); } };
-  document.querySelectorAll("[data-grp]").forEach((b) => b.addEventListener("click", () => { const g = b.dataset.grp; show[g](+b.dataset.i); document.querySelectorAll('[data-grp="' + g + '"]').forEach((x) => x.setAttribute("aria-pressed", x === b)); }));
-  $("a-load").addEventListener("click", () => { C.A[ai].v.forEach((n, i) => (V[C.vk[i]] = n)); draw(); $("virtues").scrollIntoView({ behavior: "smooth" }); });
-  draw();
-})();</script>`;
+      const foot = `${aboutLink(T, base)} · <a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a>`;
+      const body = wolongBody({ WL, W, T, lang, base, home: `${base}${P}${rel}`, langs, faq: { date, list: faq }, js: WLJS, foot, esc, fill, json });
       files[path] = page(T.lang.locale, hd, body);
     }
   }
@@ -590,6 +486,18 @@ ${sec("faq", "", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><
     const T = LANGS[lang], path = legalPath(lang), base = depthBase(path);
     const hd = `<title>${esc(T.footer.legal)} · Phantom Blade Zero Build Planner</title>\n<meta name="robots" content="noindex">\n${FONTS(base)}`;
     files[path] = page(T.lang.locale, hd, sub0(g, header(T, base, "index.html", `${base}${PREFIX[lang]}index.html`, g, "legal")) + `<main class="band"><div class="inner legal">${legalBody(lang, g.updated)}</div></main>` + footer(T, base));
+  }
+  for (const lang of PL) {
+    const T = LANGS[lang], fr = lang === "fr", path = patchPath(lang), base = depthBase(path), nb = fr ? frNb : (x) => x;
+    const u = (c) => `${SITE.siteUrl.replace(/\/$/, "")}/${patchPath(c).replace(/index\.html$/, "")}`, last = PATCHES[0];
+    const X = fr ? { t: `Notes de patch Phantom Blade Zero (${last.v}) : les armes qui changent`, d: `Ce que chaque mise à jour de Phantom Blade Zero change pour tes armes : Soft Snake Sword, War Wagon, Bastion et le reste du patch ${last.v}.`, h: "Patchs de Phantom Blade Zero", i: "Ce que chaque mise à jour change pour tes armes, avec le plus récent en premier. Aucun des deux patchs n'a publié de nouveaux chiffres de dégâts : le planner garde donc ses stats actuelles.", w: "Armes touchées", o: "Le reste", n: "Aucun changement de stats ou de compétences d'arme annoncé.", s: "Notes complètes sur Steam" }
+      : { t: `Phantom Blade Zero Patch Notes (${last.v}): Weapon Changes`, d: `What each Phantom Blade Zero update changes for your weapons: Soft Snake Sword, War Wagon, Bastion and the rest of patch ${last.v}.`, h: "Phantom Blade Zero patches", i: "What each update changes for your weapons, newest first. Neither patch published new damage numbers, so the planner keeps its current stats.", w: "Weapons affected", o: "Everything else", n: "No weapon stat or skill changes announced.", s: "Full notes on Steam" };
+    const hd = `<title>${esc(X.t)}</title>\n<meta name="description" content="${esc(X.d)}">\n${SITE.siteUrl ? `<link rel="canonical" href="${u(lang)}">\n${PL.map((c) => `<link rel="alternate" hreflang="${c}" href="${u(c)}">`).join("\n")}\n<link rel="alternate" hreflang="x-default" href="${u("en")}">\n` : ""}${ogTags(X.t, X.d, "planner.jpg", "patches/index.html", lang)}\n${FONTS(base)}`;
+    const by = Object.fromEntries(g.items.map((i) => [i.id, i])), day = (d) => new Intl.DateTimeFormat(T.lang.locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(d + "T12:00:00Z"));
+    const body = `<section class="band ghead"><div class="inner"><h1>${esc(X.h)}</h1><p>${esc(nb(X.i))}</p></div></section>` + PATCHES.map((x) => `<section class="wsec band patch" id="v${x.v}"><div class="inner"><h2>${esc(x.v)} <small><time datetime="${x.date}">${day(x.date)}</time></small></h2>
+<h3>${esc(X.w)}</h3>${Object.keys(x.weapons).length ? `<ul class="patch-w">${Object.entries(x.weapons).map(([id, t]) => `<li><a href="${base}${PREFIX[lang]}weapons/${id}/index.html"><img src="${base}assets/thumbs/${by[id].image}" alt="" loading="lazy">${esc(by[id].name)}</a><p>${esc(nb(t[lang]))}</p></li>`).join("")}</ul>` : `<p>${esc(X.n)}</p>`}
+<h3>${esc(X.o)}</h3><ul class="advice">${x.rest[lang].map((l) => `<li>${esc(nb(l))}</li>`).join("")}</ul><p class="guide-links"><a href="${esc(x.src)}" rel="noopener" target="_blank">${esc(X.s)}</a></p></div></section>`).join("\n");
+    files[path] = page(T.lang.locale, hd, sub0(g, header(T, base, "index.html", `${base}${PREFIX[lang]}index.html`, g, "patches")) + `<main>${body}</main>` + footer(T, base));
   }
   for (const lang of Object.keys(ABOUT)) {
     const T = LANGS[lang], path = aboutPath(lang), base = depthBase(path);
@@ -613,7 +521,7 @@ ${sec("faq", "", W.faqH, "", `<div class="faq">${faq.map(([q, a]) => `<details><
   if (existsSync(join(root, "static"))) cpSync(join(root, "static"), out, { recursive: true });
   if (SITE.siteUrl) {
     const u = SITE.siteUrl.replace(/\/$/, "");
-    writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(files).filter((p) => p !== "404.html" && !p.includes("legal/")).map((p) => `  <url><loc>${u}/${p.replace(/index\.html$/, "")}</loc><lastmod>${g.updated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+    writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(files).filter((p) => p !== "404.html" && !p.includes("legal/")).map((p) => `  <url><loc>${u}/${p.replace(/index\.html$/, "")}</loc><lastmod>${CHANGELOG[0][0]}</lastmod></url>`).join("\n")}\n</urlset>\n`);
     writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${u}/sitemap.xml\n`);
   }
   // Aperçu : même arborescence, mais la page d'accueil en fragment

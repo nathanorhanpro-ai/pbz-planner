@@ -122,7 +122,9 @@
   "weekH": "本周配装",
   "weekNote": "每周一更新。",
   "updH": "网站更新",
-  "shareText": "我的 Phantom Blade Zero 配装：{list}"
+  "shareText": "我的 Phantom Blade Zero 配装：{list}",
+  "patched": "在补丁 {v} 中改动",
+  "patches": "补丁说明"
  },
  "pitch": {
   "summon": "可召唤援手或直接为你提供支援。{extra}。",

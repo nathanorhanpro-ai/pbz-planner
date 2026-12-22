@@ -122,7 +122,9 @@
   "weekH": "บิลด์ประจำสัปดาห์",
   "weekNote": "เปลี่ยนใหม่ทุกวันจันทร์",
   "updH": "อัปเดตของเว็บ",
-  "shareText": "บิลด์ Phantom Blade Zero ของฉัน: {list}"
+  "shareText": "บิลด์ Phantom Blade Zero ของฉัน: {list}",
+  "patched": "เปลี่ยนแปลงในแพตช์ {v}",
+  "patches": "บันทึกแพตช์"
  },
  "pitch": {
   "summon": "อัญเชิญตัวช่วยหรือเสริมพลังให้คุณโดยตรง {extra}",

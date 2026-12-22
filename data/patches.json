@@ -1,0 +1,16 @@
+[
+ {"v":"1.0304629","date":"2026-11-28","src":"https://store.steampowered.com/news/app/4115450/view/698782503191709241",
+  "weapons":{
+   "soft-snake-sword":{"en":"Controls and effects reworked. Holding Execute now performs Sword Blossom Shield.","fr":"Contrôles et effets retravaillés. Maintenir Exécution lance maintenant Sword Blossom Shield."},
+   "war-wagon":{"en":"Earthshaking Slam was hitting several times and stacking its damage. It now deals damage once per use, so that attack is weaker than at launch.","fr":"Earthshaking Slam touchait plusieurs fois et cumulait ses dégâts. Elle ne touche plus qu'une fois par utilisation : cette attaque est donc moins forte qu'au lancement."},
+   "sanguine-reach":{"en":"The stagger damage of its Fatal Execution skill with two-handed weapons was corrected.","fr":"Les dégâts de déséquilibre de sa compétence Fatal Execution avec les armes à deux mains ont été corrigés."},
+   "bastion":{"en":"Fixed: it now restores Sha-Chi correctly once upgraded to level 25.","fr":"Corrigé : il rend bien le Sha-Chi une fois amélioré au niveau 25."}},
+  "rest":{
+   "en":["The invulnerability window of the Guard Stance sidestep is longer.","Accessory Dance Fan: its damage bonus no longer carries over to every skill.","Accessory Nuo Mask: the Remnant Spark discount only works with Summon Phantom Edges, no longer with Artifice ones.","New Combat Assist settings, with automatic strong camera assist, and better target lock.","The Undying Heroic Spirit quest can be finished even after the time limit.","Less memory used in cutscenes and snowy areas."],
+   "fr":["La fenêtre d'invulnérabilité du pas de côté en Guard Stance est plus longue.","Accessoire Dance Fan : son bonus de dégâts ne s'étend plus à toutes les compétences.","Accessoire Nuo Mask : la réduction de Remnant Spark ne marche plus qu'avec les Phantom Edges d'Invocation, plus avec ceux d'Artifice.","Nouveaux réglages d'aide au combat, avec une aide caméra forte automatique, et meilleur verrouillage des cibles.","La quête Undying Heroic Spirit peut être terminée même après la limite de temps.","Moins de mémoire utilisée dans les cinématiques et les zones enneigées."]}},
+ {"v":"1.0302256","date":"2026-11-04","src":"https://store.steampowered.com/news/app/4115450/view/698779962638863174",
+  "weapons":{},
+  "rest":{
+   "en":["Hua, Deadly Betrothed uses her grab attacks less often on Wayfarer and Pathbreaker.","Weapon hits feel better, and weapon descriptions were rewritten.","Two new sliders for hit sounds.","Interact / Talk can be remapped.","PC: shaders compile faster at startup, and Bluetooth controllers stutter less."],
+   "fr":["Hua, Deadly Betrothed utilise moins souvent ses saisies en Wayfarer et Pathbreaker.","Les coups d'arme ont un meilleur ressenti et les descriptions d'armes ont été réécrites.","Deux nouveaux réglages pour le son des coups.","La touche Interagir / Parler peut être changée.","PC : les shaders se compilent plus vite au démarrage et les manettes Bluetooth saccadent moins."]}}
+]

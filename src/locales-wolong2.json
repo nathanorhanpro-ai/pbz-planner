@@ -4,13 +4,7 @@
   "desc": "Plan your Wo Long 2: Wings of Ember build before launch (March 4, 2027): Virtue point planner, all 6 weapon types with their Martial Arts, 35 Wizardry spells by phase and Divine Beasts.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Before launch · Alpha Demo data",
-  "intro": "Wo Long 2: Wings of Ember comes out on {date}. Until then, plan your Virtues, pick a weapon type and see every Martial Art and Wizardry spell shown so far. The full planner with every weapon and its stats goes live at launch.",
-  "release": "Release: {date} on {platforms}.",
-  "days": "days to launch",
   "out": "Out now",
-  "plH": "Virtue planner",
-  "plIntro": "Spend your Virtue points and see what each one gives. Values per point are from the Alpha Demo and may change at launch.",
-  "level": "Level",
   "points": "Virtue points",
   "reset": "Reset",
   "share": "Copy build link",
@@ -40,16 +34,10 @@
    "atkGain": "Spirit gain (attacks)",
    "defGain": "Spirit gain (deflects)"
   },
-  "unlocks": "Spells of this phase",
-  "wpH": "Weapon types and Martial Arts",
-  "wpIntro": "The Alpha Demo had 6 weapon types. Martial Arts are learned with skill orbs and assigned per weapon type, so you can change them at any time.",
   "newTag": "New",
   "demoW": "Demo weapon",
   "artsN": "{n} Martial Arts",
-  "spH": "Wizardry spells by phase",
-  "spIntro": "35 spells across 5 phases. Each needs a Virtue level, a Morale Rank and Spirit. Phase cycle: {cycle}.",
   "bH": "Divine Beasts",
-  "bIntro": "Equip a Primary Beast (passive bonuses and summon) and a Secondary Beast (element of your attacks while resonating). You can swap them at any Battle Flag.",
   "boosts": "Boosts {insight}",
   "nwH": "What changes from Wo Long: Fallen Dynasty",
   "nw": [
@@ -63,15 +51,15 @@
   "faq": [
    [
     "When does Wo Long 2 come out?",
-    "Wo Long 2: Wings of Ember launches on {date} on {platforms}."
+    "Wo Long 2: Wings of Ember launches on {date} on {platforms}. It is also on Xbox Game Pass at launch."
    ],
    [
     "How many weapon types are in Wo Long 2?",
-    "The Alpha Demo had 6: Straight Sabre, Spear, Glaive, Hammer, Staff and the new Jointed Flails. More are expected in the full game."
+    "Six: Straight Sabre, Spear, Glaive, Hammer, Staff and the new Jointed Flails. All six were playable in the Alpha Demo."
    ],
    [
     "Is there a Wo Long 2 build planner?",
-    "Yes, this page. The Virtue planner works now; every weapon with its stats will be added at launch."
+    "Yes, this page. Combine Virtues, a weapon type, Martial Arts, spells and Divine Beasts, then share the link or the image. Weapon stats come at launch."
    ],
    [
     "Can you respec in Wo Long 2?",
@@ -79,28 +67,16 @@
    ]
   ],
   "launchNote": "At launch we add every weapon with its stats and scaling, a loadout planner and best builds.",
-  "pbz": "Phantom Blade Zero planner",
-  "also": "Also on InkBuilds: Wo Long 2 build planner",
   "sources": "Sources",
   "disclaimer": "Unofficial fan site, not affiliated with KOEI TECMO or Team NINJA. Wo Long and its names belong to KOEI TECMO GAMES.",
-  "lede": "Plan your Virtues now. Every weapon and its stats land on launch day.",
   "tabV": "Virtues",
   "tabW": "Weapons",
   "tabS": "Spells",
   "tabB": "Divine Beasts",
-  "tabF": "Questions",
   "empty": "Add points to see your bonuses.",
   "note": "Alpha Demo values, may change at launch.",
   "outOn": "Out {date}",
-  "archH": "Starter builds",
-  "archIntro": "Not sure where to start? Pick a style, load it in the planner, then tweak it. Ideas built from the Alpha Demo, not a proven meta.",
   "load": "Load this build",
-  "beast": "Beast",
-  "cd": [
-   "days",
-   "hours",
-   "min"
-  ],
   "arch": {
    "fire": [
     "Fire Duelist",
@@ -123,27 +99,33 @@
     "Poison everything and let it tick, with the new flails."
    ]
   },
-  "k1": "Style",
-  "k2": "Planner",
-  "k3": "Arsenal",
-  "k4": "Wizardry",
-  "pickStyle": "Pick a style",
   "inDays": "in {n} days",
   "bonus": "Your bonuses",
-  "wheelCap": "Click a phase. Arrows follow the game's phase cycle."
+  "startFrom": "Start from",
+  "eachPoint": "Each point gives",
+  "primary": "Primary",
+  "secondary": "Secondary",
+  "yourBuild": "Your build",
+  "capNote": "Slot limits aren't confirmed yet, so the sheet stops at 4 arts and 4 spells.",
+  "saveImg": "Save as image",
+  "beats": "{a} beats {b}",
+  "seeBuild": "See build",
+  "arts": "Martial Arts",
+  "sinceH": "What changes after the demo",
+  "since": [
+   "Martial Arts and Wizardry spells hit harder.",
+   "Insight timing is more forgiving, and a successful Insight gives back more Spirit.",
+   "You can switch weapons and cast some spells in the air.",
+   "Strong Attacks and Martial Arts cut the enemy's maximum Spirit faster.",
+   "An on-screen guide shows which phase beats which."
+  ]
  },
  "fr": {
   "title": "Wo Long 2 Build Planner : vertus, armes, sorts et arts martiaux",
   "desc": "Prépare ton build Wo Long 2: Wings of Ember avant la sortie (4 mars 2027) : planner de vertus, les 6 types d'armes et leurs arts martiaux, 35 sorts de sorcellerie par phase et bêtes divines.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Avant la sortie · données de la démo Alpha",
-  "intro": "Wo Long 2: Wings of Ember sort le {date}. D'ici là, répartis tes vertus, choisis un type d'arme et découvre tous les arts martiaux et sorts montrés jusqu'ici. Le planner complet avec chaque arme et ses stats arrive à la sortie.",
-  "release": "Sortie : {date} sur {platforms}.",
-  "days": "jours avant la sortie",
   "out": "Disponible",
-  "plH": "Planner de vertus",
-  "plIntro": "Répartis tes points de vertu et vois ce que chacun apporte. Les valeurs par point viennent de la démo Alpha et peuvent changer à la sortie.",
-  "level": "Niveau",
   "points": "Points de vertu",
   "reset": "Réinitialiser",
   "share": "Copier le lien du build",
@@ -173,16 +155,10 @@
    "atkGain": "Gain d'esprit (attaques)",
    "defGain": "Gain d'esprit (déviations)"
   },
-  "unlocks": "Sorts de cette phase",
-  "wpH": "Types d'armes et arts martiaux",
-  "wpIntro": "La démo Alpha avait 6 types d'armes. Les arts martiaux s'apprennent avec des orbes de compétence et s'assignent par type d'arme : tu peux les changer à tout moment.",
   "newTag": "Nouveau",
   "demoW": "Arme de la démo",
   "artsN": "{n} arts martiaux",
-  "spH": "Sorts de sorcellerie par phase",
-  "spIntro": "35 sorts répartis en 5 phases. Chacun demande un niveau de vertu, un rang de moral et de l'esprit. Cycle des phases : {cycle}.",
   "bH": "Bêtes divines",
-  "bIntro": "Équipe une bête principale (bonus passifs et invocation) et une bête secondaire (élément de tes attaques pendant la résonance). Tu peux les changer à chaque drapeau de bataille.",
   "boosts": "Renforce {insight}",
   "nwH": "Ce qui change par rapport à Wo Long: Fallen Dynasty",
   "nw": [
@@ -196,15 +172,15 @@
   "faq": [
    [
     "Quand sort Wo Long 2 ?",
-    "Wo Long 2: Wings of Ember sort le {date} sur {platforms}."
+    "Wo Long 2: Wings of Ember sort le {date} sur {platforms}. Il est aussi dans le Xbox Game Pass dès la sortie."
    ],
    [
     "Combien de types d'armes dans Wo Long 2 ?",
-    "La démo Alpha en avait 6 : Straight Sabre, Spear, Glaive, Hammer, Staff et le nouveau Jointed Flails. D'autres sont attendus dans le jeu complet."
+    "Six : Straight Sabre, Spear, Glaive, Hammer, Staff et les nouveaux Jointed Flails. Tous étaient jouables dans la démo Alpha."
    ],
    [
     "Existe-t-il un build planner pour Wo Long 2 ?",
-    "Oui, cette page. Le planner de vertus fonctionne déjà ; chaque arme et ses stats seront ajoutées à la sortie."
+    "Oui, cette page. Combine vertus, type d'arme, arts martiaux, sorts et bêtes divines, puis partage le lien ou l'image. Les stats des armes arrivent à la sortie."
    ],
    [
     "Peut-on redistribuer ses points dans Wo Long 2 ?",
@@ -212,28 +188,16 @@
    ]
   ],
   "launchNote": "À la sortie, on ajoute chaque arme avec ses stats et ses affinités, un planner de loadout et les meilleurs builds.",
-  "pbz": "Planner Phantom Blade Zero",
-  "also": "Aussi sur InkBuilds : build planner Wo Long 2",
   "sources": "Sources",
   "disclaimer": "Site de fan non officiel, sans lien avec KOEI TECMO ni Team NINJA. Wo Long et ses noms appartiennent à KOEI TECMO GAMES.",
-  "lede": "Prépare tes vertus dès maintenant. Toutes les armes et leurs stats arrivent le jour de la sortie.",
   "tabV": "Vertus",
   "tabW": "Armes",
   "tabS": "Sorts",
   "tabB": "Bêtes divines",
-  "tabF": "Questions",
   "empty": "Ajoute des points pour voir tes bonus.",
   "note": "Valeurs de la démo Alpha, elles peuvent changer à la sortie.",
   "outOn": "Sortie le {date}",
-  "archH": "Builds de départ",
-  "archIntro": "Tu ne sais pas par où commencer ? Choisis un style, charge-le dans le planner et ajuste-le. Des idées tirées de la démo Alpha, pas une méta prouvée.",
   "load": "Charger ce build",
-  "beast": "Bête",
-  "cd": [
-   "jours",
-   "heures",
-   "min"
-  ],
   "arch": {
    "fire": [
     "Duelliste du Feu",
@@ -256,27 +220,33 @@
     "Empoisonne tout et laisse agir, avec les nouveaux fléaux."
    ]
   },
-  "k1": "Style",
-  "k2": "Planner",
-  "k3": "Arsenal",
-  "k4": "Sorcellerie",
-  "pickStyle": "Choisis un style",
   "inDays": "dans {n} jours",
   "bonus": "Tes bonus",
-  "wheelCap": "Clique sur une phase. Les flèches suivent le cycle des phases du jeu."
+  "startFrom": "Partir de",
+  "eachPoint": "Chaque point donne",
+  "primary": "Principale",
+  "secondary": "Secondaire",
+  "yourBuild": "Ton build",
+  "capNote": "Le nombre d'emplacements n'est pas encore confirmé : la fiche s'arrête à 4 arts et 4 sorts.",
+  "saveImg": "Enregistrer l'image",
+  "beats": "{a} bat {b}",
+  "seeBuild": "Voir le build",
+  "arts": "Arts martiaux",
+  "sinceH": "Ce qui change après la démo",
+  "since": [
+   "Les arts martiaux et les sorts frappent plus fort.",
+   "Le timing d'Insight est plus souple, et un Insight réussi rend plus d'esprit.",
+   "On peut changer d'arme et lancer certains sorts en l'air.",
+   "Les attaques puissantes et les arts martiaux réduisent plus vite l'esprit maximum de l'ennemi.",
+   "Un guide à l'écran montre quelle phase bat quelle autre."
+  ]
  },
  "de": {
   "title": "Wo Long 2 Build Planner: Tugenden, Waffen, Zauber und Kampfkünste",
   "desc": "Plane deinen Wo Long 2: Wings of Ember Build vor dem Start (4. März 2027): Tugend-Planner, alle 6 Waffentypen mit Kampfkünsten, 35 Zauber nach Phase und göttliche Bestien.",
   "h1": "Wo Long 2 Build Planner",
   "kicker": "Vor dem Start · Daten der Alpha-Demo",
-  "intro": "Wo Long 2: Wings of Ember erscheint am {date}. Bis dahin kannst du deine Tugenden verteilen, einen Waffentyp wählen und alle bisher gezeigten Kampfkünste und Zauber ansehen. Der volle Planner mit allen Waffen und Werten kommt zum Start.",
-  "release": "Release: {date} für {platforms}.",
-  "days": "Tage bis zum Start",
   "out": "Jetzt erhältlich",
-  "plH": "Tugend-Planner",
-  "plIntro": "Verteile deine Tugendpunkte und sieh, was jeder bringt. Die Werte pro Punkt stammen aus der Alpha-Demo und können sich ändern.",
-  "level": "Stufe",
   "points": "Tugendpunkte",
   "reset": "Zurücksetzen",
   "share": "Build-Link kopieren",
@@ -306,16 +276,10 @@
    "atkGain": "Geistgewinn (Angriffe)",
    "defGain": "Geistgewinn (Abwehr)"
   },
-  "unlocks": "Zauber dieser Phase",
-  "wpH": "Waffentypen und Kampfkünste",
-  "wpIntro": "Die Alpha-Demo hatte 6 Waffentypen. Kampfkünste lernt man mit Fertigkeitskugeln und weist sie pro Waffentyp zu, jederzeit änderbar.",
   "newTag": "Neu",
   "demoW": "Demo-Waffe",
   "artsN": "{n} Kampfkünste",
-  "spH": "Zauber nach Phase",
-  "spIntro": "35 Zauber in 5 Phasen. Jeder braucht eine Tugendstufe, einen Moralrang und Geist. Phasenzyklus: {cycle}.",
   "bH": "Göttliche Bestien",
-  "bIntro": "Rüste eine Haupt-Bestie (passive Boni und Beschwörung) und eine Neben-Bestie (Element deiner Angriffe bei Resonanz) aus. Wechsel an jeder Kampfflagge möglich.",
   "boosts": "Verstärkt {insight}",
   "nwH": "Was sich gegenüber Wo Long: Fallen Dynasty ändert",
   "nw": [
@@ -329,15 +293,15 @@
   "faq": [
    [
     "Wann erscheint Wo Long 2?",
-    "Wo Long 2: Wings of Ember erscheint am {date} für {platforms}."
+    "Wo Long 2: Wings of Ember erscheint am {date} für {platforms}. Zum Start ist es auch im Xbox Game Pass."
    ],
    [
     "Wie viele Waffentypen gibt es in Wo Long 2?",
-    "Die Alpha-Demo hatte 6: Straight Sabre, Spear, Glaive, Hammer, Staff und die neuen Jointed Flails. Im vollen Spiel werden mehr erwartet."
+    "Sechs: Straight Sabre, Spear, Glaive, Hammer, Staff und die neuen Jointed Flails. Alle sechs waren in der Alpha-Demo spielbar."
    ],
    [
     "Gibt es einen Build Planner für Wo Long 2?",
-    "Ja, diese Seite. Der Tugend-Planner funktioniert jetzt; alle Waffen mit Werten kommen zum Start."
+    "Ja, diese Seite. Kombiniere Tugenden, Waffentyp, Kampfkünste, Zauber und göttliche Bestien und teile den Link oder das Bild. Waffenwerte kommen zum Start."
    ],
    [
     "Kann man in Wo Long 2 umskillen?",
@@ -345,28 +309,16 @@
    ]
   ],
   "launchNote": "Zum Start ergänzen wir alle Waffen mit Werten und Skalierung, einen Loadout-Planner und die besten Builds.",
-  "pbz": "Phantom Blade Zero Planner",
-  "also": "Auch auf InkBuilds: Wo Long 2 Build Planner",
   "sources": "Quellen",
   "disclaimer": "Inoffizielle Fanseite, nicht mit KOEI TECMO oder Team NINJA verbunden. Wo Long und seine Namen gehören KOEI TECMO GAMES.",
-  "lede": "Plane jetzt deine Tugenden. Alle Waffen mit Werten kommen am Release-Tag.",
   "tabV": "Tugenden",
   "tabW": "Waffen",
   "tabS": "Zauber",
   "tabB": "Göttliche Bestien",
-  "tabF": "Fragen",
   "empty": "Verteile Punkte, um deine Boni zu sehen.",
   "note": "Werte aus der Alpha-Demo, können sich ändern.",
   "outOn": "Erscheint am {date}",
-  "archH": "Start-Builds",
-  "archIntro": "Unsicher, wo du anfangen sollst? Wähle einen Stil, lade ihn in den Planner und passe ihn an. Ideen aus der Alpha-Demo, keine bewiesene Meta.",
   "load": "Build laden",
-  "beast": "Bestie",
-  "cd": [
-   "Tage",
-   "Std.",
-   "Min."
-  ],
   "arch": {
    "fire": [
     "Feuer-Duellant",
@@ -389,27 +341,33 @@
     "Alles vergiften und wirken lassen, mit den neuen Flegeln."
    ]
   },
-  "k1": "Stil",
-  "k2": "Planner",
-  "k3": "Arsenal",
-  "k4": "Zauberei",
-  "pickStyle": "Wähle einen Stil",
   "inDays": "in {n} Tagen",
   "bonus": "Deine Boni",
-  "wheelCap": "Wähle eine Phase. Die Pfeile folgen dem Phasenzyklus des Spiels."
+  "startFrom": "Starten mit",
+  "eachPoint": "Jeder Punkt gibt",
+  "primary": "Primär",
+  "secondary": "Sekundär",
+  "yourBuild": "Dein Build",
+  "capNote": "Die Zahl der Slots ist noch nicht bestätigt, daher endet der Bogen bei 4 Künsten und 4 Zaubern.",
+  "saveImg": "Als Bild speichern",
+  "beats": "{a} schlägt {b}",
+  "seeBuild": "Build ansehen",
+  "arts": "Kampfkünste",
+  "sinceH": "Was sich nach der Demo ändert",
+  "since": [
+   "Kampfkünste und Zauber treffen härter.",
+   "Das Insight-Timing verzeiht mehr, und ein geglückter Insight gibt mehr Geist zurück.",
+   "In der Luft kann man die Waffe wechseln und manche Zauber wirken.",
+   "Starke Angriffe und Kampfkünste senken den maximalen Geist des Gegners schneller.",
+   "Eine Anzeige im Spiel zeigt, welche Phase welche schlägt."
+  ]
  },
  "es": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, hechizos y artes marciales",
   "desc": "Planifica tu build de Wo Long 2: Wings of Ember antes del lanzamiento (4 de marzo de 2027): planificador de virtudes, los 6 tipos de armas con sus artes marciales, 35 hechizos por fase y bestias divinas.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Antes del lanzamiento · datos de la demo Alpha",
-  "intro": "Wo Long 2: Wings of Ember sale el {date}. Mientras tanto, reparte tus virtudes, elige un tipo de arma y mira todas las artes marciales y hechizos mostrados hasta ahora. El planificador completo con cada arma y sus estadísticas llega con el lanzamiento.",
-  "release": "Lanzamiento: {date} en {platforms}.",
-  "days": "días para el lanzamiento",
   "out": "Ya disponible",
-  "plH": "Planificador de virtudes",
-  "plIntro": "Reparte tus puntos de virtud y mira qué da cada uno. Los valores por punto son de la demo Alpha y pueden cambiar.",
-  "level": "Nivel",
   "points": "Puntos de virtud",
   "reset": "Reiniciar",
   "share": "Copiar enlace del build",
@@ -439,16 +397,10 @@
    "atkGain": "Ganancia de espíritu (ataques)",
    "defGain": "Ganancia de espíritu (desvíos)"
   },
-  "unlocks": "Hechizos de esta fase",
-  "wpH": "Tipos de armas y artes marciales",
-  "wpIntro": "La demo Alpha tenía 6 tipos de armas. Las artes marciales se aprenden con orbes de habilidad y se asignan por tipo de arma, y puedes cambiarlas cuando quieras.",
   "newTag": "Nuevo",
   "demoW": "Arma de la demo",
   "artsN": "{n} artes marciales",
-  "spH": "Hechizos por fase",
-  "spIntro": "35 hechizos en 5 fases. Cada uno pide un nivel de virtud, un rango de moral y espíritu. Ciclo de fases: {cycle}.",
   "bH": "Bestias divinas",
-  "bIntro": "Equipa una bestia principal (bonos pasivos e invocación) y una secundaria (elemento de tus ataques en resonancia). Se cambian en cualquier bandera de batalla.",
   "boosts": "Mejora {insight}",
   "nwH": "Qué cambia respecto a Wo Long: Fallen Dynasty",
   "nw": [
@@ -462,15 +414,15 @@
   "faq": [
    [
     "¿Cuándo sale Wo Long 2?",
-    "Wo Long 2: Wings of Ember sale el {date} en {platforms}."
+    "Wo Long 2: Wings of Ember sale el {date} en {platforms}. También estará en Xbox Game Pass desde el lanzamiento."
    ],
    [
     "¿Cuántos tipos de armas hay en Wo Long 2?",
-    "La demo Alpha tenía 6: Straight Sabre, Spear, Glaive, Hammer, Staff y los nuevos Jointed Flails. Se esperan más en el juego completo."
+    "Seis: Straight Sabre, Spear, Glaive, Hammer, Staff y los nuevos Jointed Flails. Los seis se podían jugar en la demo Alpha."
    ],
    [
     "¿Hay un build planner de Wo Long 2?",
-    "Sí, esta página. El planificador de virtudes ya funciona; cada arma con sus estadísticas llegará con el lanzamiento."
+    "Sí, esta página. Combina virtudes, tipo de arma, artes marciales, hechizos y bestias divinas, y comparte el enlace o la imagen. Las estadísticas de las armas llegan con el lanzamiento."
    ],
    [
     "¿Se pueden redistribuir puntos en Wo Long 2?",
@@ -478,28 +430,16 @@
    ]
   ],
   "launchNote": "En el lanzamiento añadiremos cada arma con estadísticas y escalado, un planificador de equipo y los mejores builds.",
-  "pbz": "Planner de Phantom Blade Zero",
-  "also": "También en InkBuilds: build planner de Wo Long 2",
   "sources": "Fuentes",
   "disclaimer": "Sitio de fans no oficial, sin relación con KOEI TECMO ni Team NINJA. Wo Long y sus nombres pertenecen a KOEI TECMO GAMES.",
-  "lede": "Planifica tus virtudes ya. Todas las armas y sus estadísticas llegan el día del lanzamiento.",
   "tabV": "Virtudes",
   "tabW": "Armas",
   "tabS": "Hechizos",
   "tabB": "Bestias divinas",
-  "tabF": "Preguntas",
   "empty": "Añade puntos para ver tus bonos.",
   "note": "Valores de la demo Alpha, pueden cambiar.",
   "outOn": "Sale el {date}",
-  "archH": "Builds iniciales",
-  "archIntro": "¿No sabes por dónde empezar? Elige un estilo, cárgalo en el planificador y ajústalo. Ideas sacadas de la demo Alpha, no una meta probada.",
   "load": "Cargar este build",
-  "beast": "Bestia",
-  "cd": [
-   "días",
-   "horas",
-   "min"
-  ],
   "arch": {
    "fire": [
     "Duelista de Fuego",
@@ -522,27 +462,33 @@
     "Envenena todo y deja que actúe, con los nuevos mayales."
    ]
   },
-  "k1": "Estilo",
-  "k2": "Planner",
-  "k3": "Arsenal",
-  "k4": "Hechicería",
-  "pickStyle": "Elige un estilo",
   "inDays": "en {n} días",
   "bonus": "Tus bonificaciones",
-  "wheelCap": "Pulsa una fase. Las flechas siguen el ciclo de fases del juego."
+  "startFrom": "Empezar con",
+  "eachPoint": "Cada punto da",
+  "primary": "Principal",
+  "secondary": "Secundaria",
+  "yourBuild": "Tu build",
+  "capNote": "El número de espacios aún no está confirmado: la ficha se detiene en 4 artes y 4 hechizos.",
+  "saveImg": "Guardar imagen",
+  "beats": "{a} vence a {b}",
+  "seeBuild": "Ver build",
+  "arts": "Artes marciales",
+  "sinceH": "Qué cambia tras la demo",
+  "since": [
+   "Las artes marciales y los hechizos golpean más fuerte.",
+   "El margen de Insight es más amplio y un Insight acertado devuelve más espíritu.",
+   "Se puede cambiar de arma y lanzar algunos hechizos en el aire.",
+   "Los ataques fuertes y las artes marciales reducen antes el espíritu máximo del enemigo.",
+   "Una guía en pantalla muestra qué fase vence a cuál."
+  ]
  },
  "pt": {
   "title": "Wo Long 2 Build Planner: virtudes, armas, magias e artes marciais",
   "desc": "Planeje sua build de Wo Long 2: Wings of Ember antes do lançamento (4 de março de 2027): planejador de virtudes, os 6 tipos de armas com artes marciais, 35 magias por fase e bestas divinas.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Antes do lançamento · dados da demo Alpha",
-  "intro": "Wo Long 2: Wings of Ember chega em {date}. Até lá, distribua suas virtudes, escolha um tipo de arma e veja todas as artes marciais e magias mostradas até agora. O planner completo com cada arma e seus atributos chega no lançamento.",
-  "release": "Lançamento: {date} em {platforms}.",
-  "days": "dias para o lançamento",
   "out": "Disponível",
-  "plH": "Planejador de virtudes",
-  "plIntro": "Distribua seus pontos de virtude e veja o que cada um dá. Os valores por ponto são da demo Alpha e podem mudar.",
-  "level": "Nível",
   "points": "Pontos de virtude",
   "reset": "Zerar",
   "share": "Copiar link da build",
@@ -572,16 +518,10 @@
    "atkGain": "Ganho de espírito (ataques)",
    "defGain": "Ganho de espírito (desvios)"
   },
-  "unlocks": "Magias desta fase",
-  "wpH": "Tipos de armas e artes marciais",
-  "wpIntro": "A demo Alpha tinha 6 tipos de armas. As artes marciais são aprendidas com orbes de habilidade e atribuídas por tipo de arma, e dá para trocar a qualquer momento.",
   "newTag": "Novo",
   "demoW": "Arma da demo",
   "artsN": "{n} artes marciais",
-  "spH": "Magias por fase",
-  "spIntro": "35 magias em 5 fases. Cada uma pede um nível de virtude, um rank de moral e espírito. Ciclo das fases: {cycle}.",
   "bH": "Bestas divinas",
-  "bIntro": "Equipe uma besta principal (bônus passivos e invocação) e uma secundária (elemento dos seus ataques em ressonância). Troque em qualquer bandeira de batalha.",
   "boosts": "Fortalece {insight}",
   "nwH": "O que muda em relação a Wo Long: Fallen Dynasty",
   "nw": [
@@ -595,15 +535,15 @@
   "faq": [
    [
     "Quando sai Wo Long 2?",
-    "Wo Long 2: Wings of Ember chega em {date} para {platforms}."
+    "Wo Long 2: Wings of Ember chega em {date} para {platforms}. Também estará no Xbox Game Pass no lançamento."
    ],
    [
     "Quantos tipos de armas há em Wo Long 2?",
-    "A demo Alpha tinha 6: Straight Sabre, Spear, Glaive, Hammer, Staff e os novos Jointed Flails. Mais são esperados no jogo completo."
+    "Seis: Straight Sabre, Spear, Glaive, Hammer, Staff e os novos Jointed Flails. Todos estavam na demo Alpha."
    ],
    [
     "Existe um build planner de Wo Long 2?",
-    "Sim, esta página. O planejador de virtudes já funciona; cada arma com atributos entra no lançamento."
+    "Sim, esta página. Combine virtudes, tipo de arma, artes marciais, magias e bestas divinas e compartilhe o link ou a imagem. Os atributos das armas chegam no lançamento."
    ],
    [
     "Dá para redistribuir pontos em Wo Long 2?",
@@ -611,28 +551,16 @@
    ]
   ],
   "launchNote": "No lançamento adicionaremos cada arma com atributos e escalonamento, um planner de equipamento e as melhores builds.",
-  "pbz": "Planner de Phantom Blade Zero",
-  "also": "Também no InkBuilds: build planner de Wo Long 2",
   "sources": "Fontes",
   "disclaimer": "Site de fãs não oficial, sem ligação com a KOEI TECMO ou a Team NINJA. Wo Long e seus nomes pertencem à KOEI TECMO GAMES.",
-  "lede": "Planeje suas virtudes agora. Todas as armas e atributos chegam no dia do lançamento.",
   "tabV": "Virtudes",
   "tabW": "Armas",
   "tabS": "Magias",
   "tabB": "Bestas divinas",
-  "tabF": "Perguntas",
   "empty": "Adicione pontos para ver seus bônus.",
   "note": "Valores da demo Alpha, podem mudar.",
   "outOn": "Chega em {date}",
-  "archH": "Builds iniciais",
-  "archIntro": "Não sabe por onde começar? Escolha um estilo, carregue no planner e ajuste. Ideias tiradas da demo Alpha, não uma meta comprovada.",
   "load": "Carregar esta build",
-  "beast": "Besta",
-  "cd": [
-   "dias",
-   "horas",
-   "min"
-  ],
   "arch": {
    "fire": [
     "Duelista do Fogo",
@@ -655,27 +583,33 @@
     "Envenene tudo e deixe agir, com os novos manguais."
    ]
   },
-  "k1": "Estilo",
-  "k2": "Planner",
-  "k3": "Arsenal",
-  "k4": "Feitiçaria",
-  "pickStyle": "Escolha um estilo",
   "inDays": "em {n} dias",
   "bonus": "Seus bônus",
-  "wheelCap": "Clique numa fase. As setas seguem o ciclo de fases do jogo."
+  "startFrom": "Começar com",
+  "eachPoint": "Cada ponto dá",
+  "primary": "Principal",
+  "secondary": "Secundária",
+  "yourBuild": "Sua build",
+  "capNote": "O número de espaços ainda não foi confirmado: a ficha para em 4 artes e 4 magias.",
+  "saveImg": "Salvar imagem",
+  "beats": "{a} vence {b}",
+  "seeBuild": "Ver build",
+  "arts": "Artes marciais",
+  "sinceH": "O que muda depois da demo",
+  "since": [
+   "Artes marciais e magias batem mais forte.",
+   "O tempo do Insight ficou mais folgado, e um Insight certo devolve mais espírito.",
+   "Dá para trocar de arma e lançar algumas magias no ar.",
+   "Ataques fortes e artes marciais reduzem mais rápido o espírito máximo do inimigo.",
+   "Um guia na tela mostra qual fase vence qual."
+  ]
  },
  "ru": {
   "title": "Планировщик билдов Wo Long 2: добродетели, оружие, заклинания и боевые искусства",
   "desc": "Спланируй билд Wo Long 2: Wings of Ember до релиза (4 марта 2027): планировщик добродетелей, все 6 типов оружия с боевыми искусствами, 35 заклинаний по фазам и божественные звери.",
   "h1": "Планировщик билдов Wo Long 2",
   "kicker": "До релиза · данные альфа-демо",
-  "intro": "Wo Long 2: Wings of Ember выходит {date}. А пока распредели добродетели, выбери тип оружия и посмотри все показанные боевые искусства и заклинания. Полный планировщик со всем оружием и характеристиками появится к релизу.",
-  "release": "Релиз: {date} на {platforms}.",
-  "days": "дней до релиза",
   "out": "Уже вышла",
-  "plH": "Планировщик добродетелей",
-  "plIntro": "Распредели очки добродетелей и посмотри, что даёт каждое. Значения за очко взяты из альфа-демо и могут измениться.",
-  "level": "Уровень",
   "points": "Очки добродетелей",
   "reset": "Сбросить",
   "share": "Скопировать ссылку на билд",
@@ -705,16 +639,10 @@
    "atkGain": "Получение духа (атаки)",
    "defGain": "Получение духа (отражения)"
   },
-  "unlocks": "Заклинания этой фазы",
-  "wpH": "Типы оружия и боевые искусства",
-  "wpIntro": "В альфа-демо было 6 типов оружия. Боевые искусства изучаются за сферы навыков и назначаются на тип оружия, менять их можно в любой момент.",
   "newTag": "Новое",
   "demoW": "Оружие из демо",
   "artsN": "Боевых искусств: {n}",
-  "spH": "Заклинания по фазам",
-  "spIntro": "35 заклинаний в 5 фазах. Каждое требует уровень добродетели, ранг боевого духа и дух. Цикл фаз: {cycle}.",
   "bH": "Божественные звери",
-  "bIntro": "Экипируй основного зверя (пассивные бонусы и призыв) и вспомогательного (стихия атак во время резонанса). Менять можно у любого боевого флага.",
   "boosts": "Усиливает {insight}",
   "nwH": "Что изменилось по сравнению с Wo Long: Fallen Dynasty",
   "nw": [
@@ -728,15 +656,15 @@
   "faq": [
    [
     "Когда выходит Wo Long 2?",
-    "Wo Long 2: Wings of Ember выходит {date} на {platforms}."
+    "Wo Long 2: Wings of Ember выходит {date} на {platforms}. В день релиза игра появится и в Xbox Game Pass."
    ],
    [
     "Сколько типов оружия в Wo Long 2?",
-    "В альфа-демо было 6: Straight Sabre, Spear, Glaive, Hammer, Staff и новые Jointed Flails. В полной игре ожидается больше."
+    "Шесть: Straight Sabre, Spear, Glaive, Hammer, Staff и новые Jointed Flails. Все шесть были в альфа-демо."
    ],
    [
     "Есть ли планировщик билдов для Wo Long 2?",
-    "Да, эта страница. Планировщик добродетелей уже работает; всё оружие с характеристиками добавим к релизу."
+    "Да, эта страница. Собери добродетели, тип оружия, боевые искусства, заклинания и зверей, затем поделись ссылкой или картинкой. Характеристики оружия добавим к релизу."
    ],
    [
     "Можно ли перераспределить очки в Wo Long 2?",
@@ -744,28 +672,16 @@
    ]
   ],
   "launchNote": "К релизу добавим всё оружие с характеристиками и масштабированием, планировщик снаряжения и лучшие билды.",
-  "pbz": "Планировщик Phantom Blade Zero",
-  "also": "Ещё на InkBuilds: планировщик билдов Wo Long 2",
   "sources": "Источники",
   "disclaimer": "Неофициальный фанатский сайт, не связан с KOEI TECMO и Team NINJA. Wo Long и его названия принадлежат KOEI TECMO GAMES.",
-  "lede": "Распредели добродетели уже сейчас. Всё оружие с характеристиками появится в день релиза.",
   "tabV": "Добродетели",
   "tabW": "Оружие",
   "tabS": "Заклинания",
   "tabB": "Звери",
-  "tabF": "Вопросы",
   "empty": "Добавь очки, чтобы увидеть бонусы.",
   "note": "Значения из альфа-демо, могут измениться.",
   "outOn": "Выход {date}",
-  "archH": "Стартовые билды",
-  "archIntro": "Не знаешь, с чего начать? Выбери стиль, загрузи в планировщик и настрой. Идеи по альфа-демо, а не проверенная мета.",
   "load": "Загрузить билд",
-  "beast": "Зверь",
-  "cd": [
-   "дн.",
-   "ч",
-   "мин"
-  ],
   "arch": {
    "fire": [
     "Дуэлянт Огня",
@@ -788,27 +704,33 @@
     "Отрави всех и жди, с новыми цепами."
    ]
   },
-  "k1": "Стиль",
-  "k2": "Планировщик",
-  "k3": "Арсенал",
-  "k4": "Магия",
-  "pickStyle": "Выбери стиль",
   "inDays": "через {n} дн.",
   "bonus": "Твои бонусы",
-  "wheelCap": "Нажми на фазу. Стрелки показывают цикл фаз в игре."
+  "startFrom": "Начать с",
+  "eachPoint": "Каждое очко даёт",
+  "primary": "Основной",
+  "secondary": "Второй",
+  "yourBuild": "Твой билд",
+  "capNote": "Число ячеек пока не подтверждено, поэтому в билд входит до 4 искусств и 4 заклинаний.",
+  "saveImg": "Сохранить картинку",
+  "beats": "{a} побеждает {b}",
+  "seeBuild": "К билду",
+  "arts": "Боевые искусства",
+  "sinceH": "Что изменится после демо",
+  "since": [
+   "Боевые искусства и заклинания бьют сильнее.",
+   "Окно Insight шире, а удачный Insight возвращает больше духа.",
+   "В воздухе можно менять оружие и применять часть заклинаний.",
+   "Сильные атаки и боевые искусства быстрее снижают максимум духа врага.",
+   "Подсказка на экране покажет, какая фаза какую побеждает."
+  ]
  },
  "ja": {
-  "title": "ウォーロン2 ビルドプランナー：徳・武器・奇術・武技",
-  "desc": "Wo Long 2: Wings of Ember の発売（2027年3月4日）前にビルドを計画：徳の振り分けプランナー、6種の武器タイプと武技、フェーズ別の奇術35種、神獣。",
+  "title": "ウォーロン2 ビルドプランナー：徳・武器・仙術・武技",
+  "desc": "Wo Long 2: Wings of Ember の発売（2027年3月4日）前にビルドを計画：徳の振り分けプランナー、6種の武器タイプと武技、フェーズ別の仙術35種、神獣。",
   "h1": "Wo Long 2 ビルドプランナー",
   "kicker": "発売前・アルファ体験版のデータ",
-  "intro": "Wo Long 2: Wings of Ember は{date}発売。それまで徳を振り分け、武器タイプを選び、これまでに公開された武技と奇術をチェックしよう。全武器とステータス付きの完全版プランナーは発売時に公開します。",
-  "release": "発売日：{date}（{platforms}）",
-  "days": "発売まで（日）",
   "out": "発売中",
-  "plH": "徳プランナー",
-  "plIntro": "徳のポイントを振り分けて、それぞれの効果を確認。1ポイントあたりの値はアルファ体験版のもので、製品版で変わる可能性があります。",
-  "level": "レベル",
   "points": "徳ポイント",
   "reset": "リセット",
   "share": "ビルドのリンクをコピー",
@@ -821,10 +743,10 @@
    "water": "水"
   },
   "vdesc": {
-   "wood": "体力と木の奇術",
-   "fire": "武技と火の奇術",
+   "wood": "体力と木の仙術",
+   "fire": "武技と火の仙術",
    "earth": "装備重量と気勢の維持",
-   "metal": "効果時間と金の奇術",
+   "metal": "効果時間と金の仙術",
    "water": "攻撃・化勁での気勢獲得"
   },
   "fx": {
@@ -838,16 +760,10 @@
    "atkGain": "気勢獲得（攻撃）",
    "defGain": "気勢獲得（化勁）"
   },
-  "unlocks": "このフェーズの奇術",
-  "wpH": "武器タイプと武技",
-  "wpIntro": "アルファ体験版の武器タイプは6種。武技はスキルオーブで習得し、武器タイプごとにいつでも付け替えられます。",
   "newTag": "新",
   "demoW": "体験版の武器",
   "artsN": "武技 {n}種",
-  "spH": "フェーズ別の奇術",
-  "spIntro": "5つのフェーズに35種の奇術。それぞれ徳のレベル、士気ランク、気勢が必要です。相克：{cycle}。",
   "bH": "神獣",
-  "bIntro": "メイン神獣（パッシブ効果と召喚）とサブ神獣（共鳴中の攻撃属性）を装備。戦旗でいつでも入れ替えられます。",
   "boosts": "{insight}を強化",
   "nwH": "前作 Wo Long: Fallen Dynasty からの変更点",
   "nw": [
@@ -861,15 +777,15 @@
   "faq": [
    [
     "Wo Long 2 の発売日は？",
-    "Wo Long 2: Wings of Ember は{date}発売（{platforms}）。"
+    "Wo Long 2: Wings of Ember は{date}発売（{platforms}）。発売日から Xbox Game Pass にも対応します。"
    ],
    [
     "武器タイプはいくつ？",
-    "アルファ体験版では6種：Straight Sabre、Spear、Glaive、Hammer、Staff、新登場の Jointed Flails。製品版ではさらに増える見込みです。"
+    "6種です：Straight Sabre、Spear、Glaive、Hammer、Staff、新登場の Jointed Flails。すべてアルファ体験版で使えました。"
    ],
    [
     "Wo Long 2 のビルドプランナーはある？",
-    "このページです。徳プランナーは今すぐ使え、全武器とステータスは発売時に追加します。"
+    "このページです。徳、武器タイプ、武技、仙術、神獣を組み合わせ、リンクか画像で共有できます。武器のステータスは発売時に追加します。"
    ],
    [
     "振り直しはできる？",
@@ -877,28 +793,16 @@
    ]
   ],
   "launchNote": "発売時には、全武器のステータスと補正、装備プランナー、おすすめビルドを追加します。",
-  "pbz": "Phantom Blade Zero プランナー",
-  "also": "InkBuilds でも：Wo Long 2 ビルドプランナー",
   "sources": "出典",
   "disclaimer": "非公式ファンサイトです。コーエーテクモゲームス、Team NINJA とは関係ありません。Wo Long とその名称はコーエーテクモゲームスに帰属します。",
-  "lede": "今すぐ徳を振り分けよう。全武器とステータスは発売日に公開。",
   "tabV": "徳",
   "tabW": "武器",
-  "tabS": "奇術",
+  "tabS": "仙術",
   "tabB": "神獣",
-  "tabF": "よくある質問",
   "empty": "ポイントを振ると効果が表示されます。",
   "note": "アルファ体験版の数値です。製品版で変わる可能性があります。",
   "outOn": "{date}発売",
-  "archH": "おすすめ初期ビルド",
-  "archIntro": "どこから始めるか迷ったら、スタイルを選んでプランナーに読み込み、調整しよう。アルファ体験版を元にしたアイデアで、確立したメタではありません。",
   "load": "このビルドを読み込む",
-  "beast": "神獣",
-  "cd": [
-   "日",
-   "時間",
-   "分"
-  ],
   "arch": {
    "fire": [
     "火の剣客",
@@ -921,27 +825,33 @@
     "新武器の連節棍で毒を撒く。"
    ]
   },
-  "k1": "スタイル",
-  "k2": "プランナー",
-  "k3": "武器",
-  "k4": "奇術",
-  "pickStyle": "スタイルを選ぶ",
   "inDays": "あと{n}日",
   "bonus": "ボーナス",
-  "wheelCap": "フェーズを選んでください。矢印はゲーム内の五行の循環です。"
+  "startFrom": "ここから始める",
+  "eachPoint": "1ポイントごとの効果",
+  "primary": "メイン",
+  "secondary": "サブ",
+  "yourBuild": "あなたのビルド",
+  "capNote": "装備枠の数は未発表のため、武技と仙術はそれぞれ4つまでにしています。",
+  "saveImg": "画像を保存",
+  "beats": "{a}は{b}に勝つ",
+  "seeBuild": "ビルドを見る",
+  "arts": "武技",
+  "sinceH": "体験版からの変更点",
+  "since": [
+   "武技と仙術の威力が上がる。",
+   "Insight の受付が緩くなり、成功時の氣勢回復が増える。",
+   "空中で武器を切り替え、一部の仙術を使える。",
+   "強攻撃と武技が敵の氣勢上限をより早く削る。",
+   "五行の相性を示すガイドを画面に表示できる。"
+  ]
  },
  "ko": {
   "title": "와룡 2 빌드 플래너: 덕, 무기, 주술, 무예",
   "desc": "Wo Long 2: Wings of Ember 출시(2027년 3월 4일) 전에 빌드를 계획하세요: 덕 포인트 플래너, 6가지 무기 유형과 무예, 국면별 주술 35종, 신수.",
   "h1": "Wo Long 2 빌드 플래너",
   "kicker": "출시 전 · 알파 데모 데이터",
-  "intro": "Wo Long 2: Wings of Ember는 {date}에 출시됩니다. 그 전까지 덕을 분배하고, 무기 유형을 고르고, 지금까지 공개된 무예와 주술을 확인하세요. 모든 무기와 능력치가 담긴 전체 플래너는 출시와 함께 공개합니다.",
-  "release": "출시: {date} ({platforms})",
-  "days": "출시까지 남은 일수",
   "out": "출시됨",
-  "plH": "덕 플래너",
-  "plIntro": "덕 포인트를 분배하고 각 효과를 확인하세요. 포인트당 수치는 알파 데모 기준이며 출시 때 바뀔 수 있습니다.",
-  "level": "레벨",
   "points": "덕 포인트",
   "reset": "초기화",
   "share": "빌드 링크 복사",
@@ -971,16 +881,10 @@
    "atkGain": "기세 획득(공격)",
    "defGain": "기세 획득(튕겨내기)"
   },
-  "unlocks": "이 국면의 주술",
-  "wpH": "무기 유형과 무예",
-  "wpIntro": "알파 데모에는 6가지 무기 유형이 있었습니다. 무예는 스킬 오브로 배우고 무기 유형별로 언제든 바꿀 수 있습니다.",
   "newTag": "신규",
   "demoW": "데모 무기",
   "artsN": "무예 {n}종",
-  "spH": "국면별 주술",
-  "spIntro": "5개 국면에 주술 35종. 각각 덕 레벨, 사기 랭크, 기세가 필요합니다. 상극 순환: {cycle}.",
   "bH": "신수",
-  "bIntro": "주 신수(패시브 보너스와 소환)와 보조 신수(공명 중 공격 속성)를 장착하세요. 전투 깃발에서 언제든 교체할 수 있습니다.",
   "boosts": "{insight} 강화",
   "nwH": "와룡: 폴른 다이너스티와 달라진 점",
   "nw": [
@@ -994,15 +898,15 @@
   "faq": [
    [
     "와룡 2는 언제 출시되나요?",
-    "Wo Long 2: Wings of Ember는 {date}에 {platforms}로 출시됩니다."
+    "Wo Long 2: Wings of Ember는 {date}에 {platforms}로 출시됩니다. 출시일부터 Xbox Game Pass에서도 할 수 있습니다."
    ],
    [
     "무기 유형은 몇 가지인가요?",
-    "알파 데모에는 6가지: Straight Sabre, Spear, Glaive, Hammer, Staff, 신규 Jointed Flails. 정식판에는 더 늘어날 예정입니다."
+    "6가지입니다: Straight Sabre, Spear, Glaive, Hammer, Staff, 신규 Jointed Flails. 모두 알파 데모에서 쓸 수 있었습니다."
    ],
    [
     "와룡 2 빌드 플래너가 있나요?",
-    "네, 이 페이지입니다. 덕 플래너는 지금 사용할 수 있고, 모든 무기와 능력치는 출시 때 추가됩니다."
+    "네, 이 페이지입니다. 덕, 무기 유형, 무예, 주술, 신수를 조합해 링크나 이미지로 공유하세요. 무기 능력치는 출시 때 추가됩니다."
    ],
    [
     "포인트 재분배가 되나요?",
@@ -1010,28 +914,16 @@
    ]
   ],
   "launchNote": "출시 때 모든 무기의 능력치와 보정, 장비 플래너, 추천 빌드를 추가합니다.",
-  "pbz": "팬텀 블레이드 제로 플래너",
-  "also": "InkBuilds에서도: 와룡 2 빌드 플래너",
   "sources": "출처",
   "disclaimer": "비공식 팬 사이트이며 KOEI TECMO, Team NINJA와 관련이 없습니다. Wo Long과 그 명칭은 KOEI TECMO GAMES에 있습니다.",
-  "lede": "지금 덕을 분배해 보세요. 모든 무기와 능력치는 출시일에 공개됩니다.",
   "tabV": "덕",
   "tabW": "무기",
   "tabS": "주술",
   "tabB": "신수",
-  "tabF": "질문",
   "empty": "포인트를 넣으면 보너스가 표시됩니다.",
   "note": "알파 데모 수치이며 출시 때 바뀔 수 있습니다.",
   "outOn": "{date} 출시",
-  "archH": "추천 시작 빌드",
-  "archIntro": "어디서 시작할지 모르겠다면 스타일을 고르고 플래너에 불러와 조정하세요. 알파 데모 기반 아이디어이며 검증된 메타는 아닙니다.",
   "load": "이 빌드 불러오기",
-  "beast": "신수",
-  "cd": [
-   "일",
-   "시간",
-   "분"
-  ],
   "arch": {
    "fire": [
     "화의 검객",
@@ -1054,27 +946,33 @@
     "새 무기 연절곤으로 모든 적에게 독을."
    ]
   },
-  "k1": "스타일",
-  "k2": "플래너",
-  "k3": "무기",
-  "k4": "주술",
-  "pickStyle": "스타일 선택",
   "inDays": "{n}일 남음",
   "bonus": "보너스",
-  "wheelCap": "속성을 눌러 보세요. 화살표는 게임의 오행 순환입니다."
+  "startFrom": "시작점",
+  "eachPoint": "포인트당 효과",
+  "primary": "주",
+  "secondary": "보조",
+  "yourBuild": "내 빌드",
+  "capNote": "슬롯 수가 아직 공개되지 않아 무예와 주술을 각각 4개까지만 담습니다.",
+  "saveImg": "이미지 저장",
+  "beats": "{a} → {b} 상극",
+  "seeBuild": "빌드 보기",
+  "arts": "무예",
+  "sinceH": "데모 이후 바뀌는 점",
+  "since": [
+   "무예와 주술이 더 강해집니다.",
+   "Insight 판정이 넉넉해지고, 성공하면 기세를 더 많이 회복합니다.",
+   "공중에서 무기를 바꾸고 일부 주술을 쓸 수 있습니다.",
+   "강공격과 무예가 적의 최대 기세를 더 빨리 깎습니다.",
+   "오행 상성을 보여 주는 화면 안내가 추가됩니다."
+  ]
  },
  "zh": {
   "title": "卧龙2 配装模拟器：五德、武器、奇术与武技",
   "desc": "在发售（2027年3月4日）前规划你的 Wo Long 2: Wings of Ember 配装：五德加点模拟器、6种武器类型及武技、按五行分类的35个奇术、神兽。",
   "h1": "Wo Long 2 配装模拟器",
   "kicker": "发售前 · Alpha 试玩版数据",
-  "intro": "Wo Long 2: Wings of Ember 将于{date}发售。在那之前，你可以分配五德、选择武器类型，并查看目前公开的全部武技和奇术。包含所有武器和数值的完整配装器将在发售时上线。",
-  "release": "发售：{date}，平台：{platforms}。",
-  "days": "距发售天数",
   "out": "已发售",
-  "plH": "五德加点",
-  "plIntro": "分配五德点数，查看每一点的效果。每点数值来自 Alpha 试玩版，正式版可能调整。",
-  "level": "等级",
   "points": "五德点数",
   "reset": "重置",
   "share": "复制配装链接",
@@ -1104,16 +1002,10 @@
    "atkGain": "气势获取（攻击）",
    "defGain": "气势获取（化劲）"
   },
-  "unlocks": "该五行的奇术",
-  "wpH": "武器类型与武技",
-  "wpIntro": "Alpha 试玩版有6种武器类型。武技通过技能宝珠习得，并按武器类型设置，可随时更换。",
   "newTag": "新",
   "demoW": "试玩版武器",
   "artsN": "{n} 个武技",
-  "spH": "按五行分类的奇术",
-  "spIntro": "5个五行共35个奇术。每个都需要五德等级、士气等级和气势。相克循环：{cycle}。",
   "bH": "神兽",
-  "bIntro": "装备主神兽（被动加成与召唤）和副神兽（共鸣时攻击的属性）。可在任意战旗处更换。",
   "boosts": "强化{insight}",
   "nwH": "相比《卧龙：苍天陨落》的变化",
   "nw": [
@@ -1127,15 +1019,15 @@
   "faq": [
    [
     "卧龙2什么时候发售？",
-    "Wo Long 2: Wings of Ember 将于{date}登陆{platforms}。"
+    "Wo Long 2: Wings of Ember 将于{date}登陆{platforms}。发售当天也会加入 Xbox Game Pass。"
    ],
    [
     "卧龙2有多少种武器？",
-    "Alpha 试玩版有6种：Straight Sabre、Spear、Glaive、Hammer、Staff 以及新武器 Jointed Flails。正式版预计会更多。"
+    "6种：Straight Sabre、Spear、Glaive、Hammer、Staff 以及新武器 Jointed Flails，Alpha 试玩版中全部可用。"
    ],
    [
     "有卧龙2配装模拟器吗？",
-    "有，就是本页。五德加点现在就能用，所有武器和数值会在发售时加入。"
+    "有，就是本页。组合五德、武器类型、武技、奇术和神兽，然后分享链接或图片。武器数值会在发售时加入。"
    ],
    [
     "卧龙2可以洗点吗？",
@@ -1143,28 +1035,16 @@
    ]
   ],
   "launchNote": "发售时我们会加入所有武器的数值与成长、配装模拟和推荐配装。",
-  "pbz": "Phantom Blade Zero 配装器",
-  "also": "InkBuilds 新增：卧龙2 配装模拟器",
   "sources": "来源",
   "disclaimer": "非官方粉丝网站，与 KOEI TECMO、Team NINJA 无关。Wo Long 及相关名称归 KOEI TECMO GAMES 所有。",
-  "lede": "现在就来分配五德。所有武器和数值将在发售当天上线。",
   "tabV": "五德",
   "tabW": "武器",
   "tabS": "奇术",
   "tabB": "神兽",
-  "tabF": "常见问题",
   "empty": "加点后即可看到加成。",
   "note": "数值来自 Alpha 试玩版，正式版可能调整。",
   "outOn": "{date}发售",
-  "archH": "入门配装",
-  "archIntro": "不知道从哪开始？选一种风格，载入配装器再微调。基于 Alpha 试玩版的思路，并非已验证的版本答案。",
   "load": "载入此配装",
-  "beast": "神兽",
-  "cd": [
-   "天",
-   "小时",
-   "分"
-  ],
   "arch": {
    "fire": [
     "火之剑客",
@@ -1187,27 +1067,33 @@
     "用新武器连节棍让敌人中毒。"
    ]
   },
-  "k1": "风格",
-  "k2": "配装",
-  "k3": "武器",
-  "k4": "奇术",
-  "pickStyle": "选择风格",
   "inDays": "还有 {n} 天",
   "bonus": "你的加成",
-  "wheelCap": "点击一个五行。箭头为游戏中的五行循环。"
+  "startFrom": "从这里开始",
+  "eachPoint": "每点效果",
+  "primary": "主",
+  "secondary": "副",
+  "yourBuild": "你的配装",
+  "capNote": "栏位数量尚未公布，因此武技和奇术各最多选4个。",
+  "saveImg": "保存图片",
+  "beats": "{a}克{b}",
+  "seeBuild": "查看配装",
+  "arts": "武技",
+  "sinceH": "试玩版之后的改动",
+  "since": [
+   "武技和奇术威力提高。",
+   "Insight 判定更宽松，成功后恢复更多气势。",
+   "可以在空中切换武器并施放部分奇术。",
+   "重攻击和武技能更快削减敌人的气势上限。",
+   "画面上会显示五行相克的提示。"
+  ]
  },
  "zh-tw": {
   "title": "臥龍2 配裝模擬器：五德、武器、奇術與武技",
   "desc": "在發售（2027年3月4日）前規劃你的 Wo Long 2: Wings of Ember 配裝：五德加點模擬器、6種武器型別及武技、按五行分類的35個奇術、神獸。",
   "h1": "Wo Long 2 配裝模擬器",
   "kicker": "發售前 · Alpha 試玩版資料",
-  "intro": "Wo Long 2: Wings of Ember 將於{date}發售。在那之前，你可以分配五德、選擇武器型別，並檢視目前公開的全部武技和奇術。包含所有武器和數值的完整配裝器將在發售時上線。",
-  "release": "發售：{date}，平臺：{platforms}。",
-  "days": "距發售天數",
   "out": "已發售",
-  "plH": "五德加點",
-  "plIntro": "分配五德點數，檢視每一點的效果。每點數值來自 Alpha 試玩版，正式版可能調整。",
-  "level": "等級",
   "points": "五德點數",
   "reset": "重置",
   "share": "複製配裝連結",
@@ -1237,16 +1123,10 @@
    "atkGain": "氣勢獲取（攻擊）",
    "defGain": "氣勢獲取（化勁）"
   },
-  "unlocks": "該五行的奇術",
-  "wpH": "武器型別與武技",
-  "wpIntro": "Alpha 試玩版有6種武器型別。武技通過技能寶珠習得，並按武器型別設定，可隨時更換。",
   "newTag": "新",
   "demoW": "試玩版武器",
   "artsN": "{n} 個武技",
-  "spH": "按五行分類的奇術",
-  "spIntro": "5個五行共35個奇術。每個都需要五德等級、士氣等級和氣勢。相剋迴圈：{cycle}。",
   "bH": "神獸",
-  "bIntro": "裝備主神獸（被動加成與召喚）和副神獸（共鳴時攻擊的屬性）。可在任意戰旗處更換。",
   "boosts": "強化{insight}",
   "nwH": "相比《臥龍：蒼天隕落》的變化",
   "nw": [
@@ -1260,15 +1140,15 @@
   "faq": [
    [
     "臥龍2什麼時候發售？",
-    "Wo Long 2: Wings of Ember 將於{date}登陸{platforms}。"
+    "Wo Long 2: Wings of Ember 將於{date}登陸{platforms}。發售當天也會加入 Xbox Game Pass。"
    ],
    [
     "臥龍2有多少種武器？",
-    "Alpha 試玩版有6種：Straight Sabre、Spear、Glaive、Hammer、Staff 以及新武器 Jointed Flails。正式版預計會更多。"
+    "6種：Straight Sabre、Spear、Glaive、Hammer、Staff 以及新武器 Jointed Flails，Alpha 試玩版中全部可用。"
    ],
    [
     "有臥龍2配裝模擬器嗎？",
-    "有，就是本頁。五德加點現在就能用，所有武器和數值會在發售時加入。"
+    "有，就是本頁。組合五德、武器類型、武技、奇術和神獸，然後分享連結或圖片。武器數值會在發售時加入。"
    ],
    [
     "臥龍2可以洗點嗎？",
@@ -1276,28 +1156,16 @@
    ]
   ],
   "launchNote": "發售時我們會加入所有武器的數值與成長、配裝模擬和推薦配裝。",
-  "pbz": "Phantom Blade Zero 配裝器",
-  "also": "InkBuilds 新增：臥龍2 配裝模擬器",
   "sources": "來源",
   "disclaimer": "非官方粉絲網站，與 KOEI TECMO、Team NINJA 無關。Wo Long 及相關名稱歸 KOEI TECMO GAMES 所有。",
-  "lede": "現在就來分配五德。所有武器和數值將在發售當天上線。",
   "tabV": "五德",
   "tabW": "武器",
   "tabS": "奇術",
   "tabB": "神獸",
-  "tabF": "常見問題",
   "empty": "加點後即可看到加成。",
   "note": "數值來自 Alpha 試玩版，正式版可能調整。",
   "outOn": "{date}發售",
-  "archH": "入門配裝",
-  "archIntro": "不知道從哪開始？選一種風格，載入配裝器再微調。基於 Alpha 試玩版的思路，並非已驗證的版本答案。",
   "load": "載入此配裝",
-  "beast": "神獸",
-  "cd": [
-   "天",
-   "小時",
-   "分"
-  ],
   "arch": {
    "fire": [
     "火之劍客",
@@ -1320,13 +1188,25 @@
     "用新武器連節棍讓敵人中毒。"
    ]
   },
-  "k1": "風格",
-  "k2": "配裝",
-  "k3": "武器",
-  "k4": "奇術",
-  "pickStyle": "選擇風格",
   "inDays": "還有 {n} 天",
   "bonus": "你的加成",
-  "wheelCap": "點選一個五行。箭頭為遊戲中的五行迴圈。"
+  "startFrom": "從這裡開始",
+  "eachPoint": "每點效果",
+  "primary": "主",
+  "secondary": "副",
+  "yourBuild": "你的配裝",
+  "capNote": "欄位數量尚未公布，因此武技和奇術各最多選4個。",
+  "saveImg": "儲存圖片",
+  "beats": "{a}剋{b}",
+  "seeBuild": "查看配裝",
+  "arts": "武技",
+  "sinceH": "試玩版之後的改動",
+  "since": [
+   "武技和奇術威力提高。",
+   "Insight 判定更寬鬆，成功後恢復更多氣勢。",
+   "可以在空中切換武器並施放部分奇術。",
+   "重攻擊和武技能更快削減敵人的氣勢上限。",
+   "畫面上會顯示五行相剋的提示。"
+  ]
  }
 }

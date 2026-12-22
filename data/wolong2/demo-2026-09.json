@@ -3,17 +3,38 @@
  "name": "Wo Long 2: Wings of Ember",
  "short": "Wo Long 2",
  "release": "2027-03-04",
- "updated": "2026-12-04",
+ "updated": "2026-12-22",
  "dev": "Team NINJA / KOEI TECMO",
  "platforms": [
-  "PC (Steam)",
+  "PC (Steam, Microsoft Store)",
   "PS5",
   "Xbox Series X|S",
   "Nintendo Switch 2"
  ],
  "steam": "https://store.steampowered.com/app/4507990/Wo_Long_2_Wings_of_Ember/",
  "official": "https://teamninja-studio.com/wolong2/us/",
- "sources": "Team NINJA official site and Alpha Demo feedback report (2026-10-23), PlayStation Blog (2026-09-15), Fextralife Wo Long 2 wiki (Alpha Demo pages, 2026-09). Per-level values come from the Alpha Demo and may change at launch.",
+ "sources": [
+  [
+   "Team NINJA",
+   "https://teamninja-studio.com/wolong2/us/"
+  ],
+  [
+   "Gematsu, 2026-10-22",
+   "https://www.gematsu.com/2026/10/wo-long-2-wings-of-ember-alpha-demo-survey-results-announced"
+  ],
+  [
+   "Gematsu, 2026-09",
+   "https://www.gematsu.com/2026/09/wo-long-2-wings-of-ember-launches-march-4-2027-alpha-demo-now-available"
+  ],
+  [
+   "PlayStation Blog, 2026-09-15",
+   ""
+  ],
+  [
+   "Fextralife Wo Long 2 wiki, 2026-09",
+   ""
+  ]
+ ],
  "virtues": {
   "wood": {
    "phase": "Wood",

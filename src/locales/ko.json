@@ -122,7 +122,9 @@
   "weekH": "이번 주 빌드",
   "weekNote": "매주 월요일 새 빌드.",
   "updH": "사이트 업데이트",
-  "shareText": "내 Phantom Blade Zero 빌드: {list}"
+  "shareText": "내 Phantom Blade Zero 빌드: {list}",
+  "patched": "패치 {v}에서 변경됨",
+  "patches": "패치 노트"
  },
  "pitch": {
   "summon": "지원군을 부르거나 직접 지원합니다. {extra}.",

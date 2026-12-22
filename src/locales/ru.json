@@ -122,7 +122,9 @@
   "weekH": "Билд недели",
   "weekNote": "Новый билд каждый понедельник.",
   "updH": "Обновления сайта",
-  "shareText": "Мой билд Phantom Blade Zero: {list}"
+  "shareText": "Мой билд Phantom Blade Zero: {list}",
+  "patched": "Изменено в патче {v}",
+  "patches": "Список изменений"
  },
  "pitch": {
   "summon": "Призывает помощь или поддерживает тебя напрямую. {extra}.",

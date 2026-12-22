@@ -122,7 +122,9 @@
   "weekH": "今週のビルド",
   "weekNote": "毎週月曜に更新。",
   "updH": "サイト更新履歴",
-  "shareText": "Phantom Blade Zeroの私のビルド：{list}"
+  "shareText": "Phantom Blade Zeroの私のビルド：{list}",
+  "patched": "パッチ {v} で変更",
+  "patches": "パッチノート"
  },
  "pitch": {
   "summon": "援軍を呼ぶ、または直接あなたを支援する。{extra}。",

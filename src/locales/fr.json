@@ -122,7 +122,9 @@
   "weekH": "Build de la semaine",
   "weekNote": "Un nouveau build chaque lundi.",
   "updH": "Mises à jour du site",
-  "shareText": "Mon build Phantom Blade Zero : {list}"
+  "shareText": "Mon build Phantom Blade Zero : {list}",
+  "patched": "Modifiée par le patch {v}",
+  "patches": "Notes de patch"
  },
  "pitch": {
   "summon": "Invoque de l'aide ou te soutient directement. {extra}.",
