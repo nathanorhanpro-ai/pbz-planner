@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 // Génère le site statique : planner + une page par arme, en anglais (racine) et en français (/fr/).
 // Usage : node scripts/build.mjs
 //   dist/<jeu>/            site complet prêt à déployer (avec sitemap.xml et robots.txt)
 //   dist/preview/          même site, avec index.html en fragment pour l'aperçu Artifact
+import { DUELS, DUEL_LANGS, duelRel, duelsOf, duelPage, duelName } from "./compare.mjs";
 import { wolongBody } from "./wolong2.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -198,7 +200,7 @@ function detailsHtml(g, T, L, it, base) {
   const into = g.items.filter((o) => o.temperOf === it.id);
   if (into.length) lis.push(F(E(D.temperInto), { name: into.map((o) => link(o.id)).join(", ") }));
   const fx = FX30[it.id];
-  if (it.stats.max.damage == null && fx && fx.level === 30 && fx.damage != null) lis.push(F(E(D.lv30), { d: L.fmt(fx.damage), g: fx.guardBreak != null ? L.fmt(fx.guardBreak) : "?" }));
+  if ((it.stats.max.damage == null || it.maxCalc) && fx && fx.level === 30 && fx.damage != null) lis.push(F(E(D.lv30), { d: L.fmt(fx.damage), g: fx.guardBreak != null ? L.fmt(fx.guardBreak) : "?" }));
   if (ob.t !== "unknown") lis.push(E(D.upgrade));
   const play = [];
   const pool = L.pool(it.kind), lv = (s) => { const xs = pool.filter((o) => o.stats.max[s] != null).sort((a, b) => b.stats.max[s] - a.stats.max[s]); const k = xs.findIndex((o) => o.id === it.id); return k < 0 ? null : k < xs.length / 3 ? 0 : k < (2 * xs.length) / 3 ? 1 : 2; };
@@ -245,6 +247,11 @@ function weaponFaq(g, T, L, it) {
   }
   const st = (lvl) => g.stats.filter((s) => it.stats[lvl][s] != null).map((s) => `${T.stats[s].toLowerCase()} ${L.fmt(it.stats[lvl][s])}`).join(", ");
   if (st("max") && st("base")) qa.push([fill(W.q4, v), fill(W.a4, { max: st("max"), base: st("base") })]);
+  // Trempe : la question est posée sur l'arme obtenue et sur l'arme de départ.
+  for (const t of g.items.filter((o) => o.id === it.id || o.temperOf === it.id)) {
+    const ob = DETAILS[t.id]?.obtain, from = ob?.t === "temper" && g.items.find((o) => o.id === ob.frm);
+    if (from && W.q5) qa.push([fill(W.q5, { from: from.name }), fill(W.a5, { from: from.name, name: t.name, npc: ob.npc, area: ob.area, mats: ob.mats?.length ? fill(W.m5, { mats: ob.mats.join(", ") }) : "" })]);
+  }
   const ok = qa.filter(([q, a]) => q && a);
   return {
     html: `<section class="wsec band"><div class="inner"><h2>${esc(T.faq.title)}</h2><div class="faq">${ok.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`,
@@ -280,11 +287,11 @@ function weaponPage(g, T, L, it, base) {
   <div class="showcase">${img(it) || `<span class="noimg">${esc(T.ui.noImage)}</span>`}</div>
   <div class="sheet">
     <div class="meta"><span>${esc(T.kinds[it.kind])}</span><span>${esc(T.types[it.type])}</span>${it.rarity ? `<span class="rar-${it.rarity}">${esc(T.rarity[it.rarity])}</span>` : ""}${tier ? `<a class="tier-chip tg-${tier.toLowerCase()}" href="${base}${P}tier-list/index.html#${it.kind}">${esc(fill(T.ui.tier, { t: tier }))}</a>` : ""}</div>
-    <h1 style="font-size:clamp(32px,5vw,52px)">${esc(it.name)}</h1>
+    <h1 style="font-size:clamp(32px,5vw,52px)">${esc(it.name)}</h1>${it.aka ? `\n    <p class="aka">${esc(fill(T.ui.aka, { n: it.aka }))}</p>` : ""}
     <p class="pitch">${esc(L.pitch(it, "base"))}</p>${it.zone ? `\n    <p class="where"><b>${esc(T.ui.whereToFind)} :</b> <a href="${base}${P}locations/index.html#${it.zone.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${esc(it.zone)}</a> · <a href="${base}${P}builds/${it.stage}/index.html">${esc(T.stages[it.stage])}</a></p>` : ""}${it.temperOf ? `\n    <p class="where"><b>${esc(T.ui.whereToFind)} :</b> <a href="${base}${P}weapons/${it.temperOf}/index.html">${esc(fill(T.pg.temperOf, { name: g.items.find((x) => x.id === it.temperOf).name }))}</a></p>` : ""}
-    ${(() => { const v = (o) => o.stats.max.damage ?? -1, r = g.items.filter((o) => o.id !== it.id && o.kind === it.kind && !o.extra && v(o) > 0).sort((a, b) => (b.type === it.type) - (a.type === it.type) || v(b) - v(a))[0]; return r ? `<p class="vs-link"><a href="${process.env.CF_PAGES ? planner.replace(/index\.html$/, "") : planner}?vs=${it.id},${r.id}">${esc(fill(T.ui.vsLink, { a: it.name, b: r.name }))} →</a></p>` : ""; })()}
+    ${(() => { const v = (o) => o.stats.max.damage ?? -1, r = g.items.filter((o) => o.id !== it.id && o.kind === it.kind && !o.extra && v(o) > 0).sort((a, b) => (b.type === it.type) - (a.type === it.type) || v(b) - v(a))[0]; const duels = DUEL_LANGS.includes(T.lang.code) ? duelsOf(it.id) : []; return duels.length ? `<p class="vs-link">${duels.map((d) => `<a href="${base}${P}${duelRel(d)}">${esc(duelName(T, L, d))}</a>`).join(" · ")}</p>` : r ? `<p class="vs-link"><a href="${planner}#vs=${it.id},${r.id}">${esc(fill(T.ui.vsLink, { a: it.name, b: r.name }))} →</a></p>` : ""; })()}
     ${rows ? `<table class="stat-table"><thead><tr><th>${esc(T.ui.statsTitle)}</th><th class="r">${esc(T.levels.base)}</th><th class="r">${esc(T.levels.max)}</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="trust">${esc(T.ui.noStats)}</p>`}
-    ${PATCHES.filter((x) => x.weapons[it.id]).map((x) => `<p class="patched">${patchLink(T, base, fill(T.ui.patched, { v: x.v }))}${PL.includes(T.lang.code) ? ` ${esc(x.weapons[it.id][T.lang.code])}` : ""}</p>`).join("")}<p class="trust ${st}"><b>${esc(L.trust(it))}</b>${src ? ` · ${esc(T.ui.sourcesAt1)}${esc(src)}` : ""}</p>
+    ${PATCHES.filter((x) => x.weapons[it.id]).map((x) => `<p class="patched">${patchLink(T, base, fill(T.ui.patched, { v: x.v }))}${PL.includes(T.lang.code) ? ` ${esc(x.weapons[it.id][T.lang.code])}` : ""}</p>`).join("")}<p class="trust ${st}"><b>${esc(L.trust(it))}</b>${src ? ` · ${esc(T.ui.sourcesAt1)}${esc(src)}` : ""}${it.maxCalc ? ` · ${esc(T.ui.maxCalc)}` : ""}</p>
     <div class="equip"><a class="btn" href="${planner}#W-${it.id}">${esc(T.ui.openInPlanner)}</a>${SITE.reportUrl ? `<a class="btn ghost" href="${esc(reportHref(it.name, T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}</div>
   </div>
 </div></section>
@@ -348,7 +355,8 @@ for (const f of games) {
       const path = `${P}weapons/${it.id}/index.html`, base = depthBase(path);
       const s = it.stats.base;
       const wt = tierMap(g)[it.id], title = fill(T.meta.weaponTitle, { name: it.name, game: g.name, kind: T.kinds[it.kind].toLowerCase(), tier: wt ? ` (${fill(T.ui.tier, { t: wt })})` : "" });
-      const desc = fill(T.meta.weaponDesc, { how: obtainText(g, T, it), name: it.name, game: g.name, kind: T.kinds[it.kind].toLowerCase(), type: T.types[it.type].toLowerCase(), damage: s.damage != null && it.stats.max.damage != null ? `${L.fmt(s.damage)} → ${L.fmt(it.stats.max.damage)}` : FX30[it.id] && FX30[it.id].damage != null ? `${L.fmt(FX30[it.id].damage)} (Lv 30)` : s.damage != null ? L.fmt(s.damage) : "?" })
+      const bb = bestBuild(g, L, it), mates = bb && bb.picks.map(([o]) => o).filter((o) => o.id !== it.id).sort((a, b) => (b.kind === it.kind) - (a.kind === it.kind));
+      const desc = fill(bb && s.damage != null ? T.meta.weaponBuildDesc : T.meta.weaponDesc, { mate: mates?.[0].name, o1: mates?.[1].name, o2: mates?.[2].name, tier: wt ? ` (${fill(T.ui.tier, { t: wt })})` : "", how: obtainText(g, T, it), name: it.name, game: g.name, kind: T.kinds[it.kind].toLowerCase(), type: T.types[it.type].toLowerCase(), damage: s.damage != null && it.stats.max.damage != null ? `${L.fmt(s.damage)} → ${L.fmt(it.stats.max.damage)}` : FX30[it.id] && FX30[it.id].damage != null ? `${L.fmt(FX30[it.id].damage)} (Lv 30)` : s.damage != null ? L.fmt(s.damage) : "?" })
         .replace(/\s+/g, " ").replace(/([.。!] ?)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
       const hd = `<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n${headTags(`weapons/${it.id}/index.html`, lang)}\n` +
         ogTags(title, desc, `${it.id}.jpg`, `weapons/${it.id}/index.html`, lang) + "\n" + (weaponFaq(g, T, L, it) || { ld: "" }).ld + "\n" +
@@ -363,11 +371,11 @@ for (const f of games) {
     const stageName = (s) => (T.pg.lower === "1" ? T.stages[s].toLowerCase() : T.stages[s]);
     const buildH1 = (s) => fill(T.pg.buildH1, { stage: stageName(s) });
     const byId = Object.fromEntries(g.items.map((i) => [i.id, i]));
-    const guide = (rel, title, desc, crumb, body) => {
+    const guide = (rel, title, desc, crumb, body, { only, img = "planner.jpg" } = {}) => {
       const path = `${P}${rel}`, base = depthBase(path);
-      const hd = `<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n${headTags(rel, lang)}\n` + ogTags(title, desc, "planner.jpg", rel, lang) + "\n" +
+      const hd = `<title>${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">\n${headTags(rel, lang, only)}\n` + ogTags(title, desc, img, rel, lang) + "\n" +
         jsonLd({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [[T.ui.home, absUrl(lang, "index.html")], [crumb, absUrl(lang, rel)]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }) + "\n" + FONT_CSS(base);
-      put(path, page(T.lang.locale, hd, sub(header(T, base, rel, `${base}${P}index.html`, g)) +
+      put(path, page(T.lang.locale, hd, sub(header(T, base, only ? "index.html" : rel, `${base}${P}index.html`, g, rel)) +
         `<nav class="crumbs band"><div class="inner"><a href="${base}${P}index.html">${esc(T.ui.home)}</a> / ${esc(T.pg.guides)} / ${esc(crumb)}</div></nav>\n<main>${body(base)}</main>` + promo(T) + footer(T, base)));
     };
     const cardOf = (base) => (o) => `<a class="mini" href="${base}${P}weapons/${o.id}/index.html">${o.image ? `<img src="${base}assets/thumbs/${o.image}" alt="${esc(o.name)}" loading="lazy">` : ""}<span>${esc(o.name)}</span><small>${esc(T.types[o.type])}${o.zone ? ` · ${esc(o.zone)}` : ""}</small></a>`;
@@ -443,6 +451,12 @@ ${COMMUNITY.map((c) => `<section class="wsec band"><div class="inner"><h2>${esc(
 ${g.kinds.map(kindSec).join("\n")}
 <section class="wsec band"><div class="inner"><h2>${esc(T.pg.byType)}</h2>${typeLinks(base)}</div></section>`;
     });
+    // Duels « A vs B » les plus cherchés.
+    if (DUEL_LANGS.includes(lang)) for (const duel of DUELS) {
+      const mk = (base) => duelPage({ g, T, L, lang, duel, base, P, DETAILS, tiers: tierMap(g), obtain: (o) => obtainText(g, T, o), esc, fill, nb: lang === "fr" ? frNb : (x) => x });
+      const x = mk("");
+      guide(duelRel(duel), x.title, x.desc, x.crumb, (base) => mk(base).html, { only: DUEL_LANGS, img: `${duel[0]}.jpg` });
+    }
     // Une page par type d'arme : toutes les armes du type, triées par dégâts au niveau max.
     for (const [kind, type] of TYPES) {
       const name = typeName(kind, type), rel = `types/${type.toLowerCase()}/index.html`;
@@ -521,7 +535,14 @@ ${g.kinds.map(kindSec).join("\n")}
   if (existsSync(join(root, "static"))) cpSync(join(root, "static"), out, { recursive: true });
   if (SITE.siteUrl) {
     const u = SITE.siteUrl.replace(/\/$/, "");
-    writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(files).filter((p) => p !== "404.html" && !p.includes("legal/")).map((p) => `  <url><loc>${u}/${p.replace(/index\.html$/, "")}</loc><lastmod>${CHANGELOG[0][0]}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+    const LM = join(root, "data/lastmod.json"), seen = existsSync(LM) ? JSON.parse(readFileSync(LM, "utf8")) : {}, now = new Date().toISOString().slice(0, 10), mod = {};
+    for (const [p, h] of Object.entries(files)) {
+      const main = (h.match(/<main[\s\S]*<\/main>/) || [h])[0].replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const k = createHash("sha1").update((h.match(/<title>.*?<\/title>/) || [""])[0] + (h.match(/name="description" content="[^"]*"/) || [""])[0] + main).digest("hex").slice(0, 10);
+      mod[p] = seen[p] && seen[p][0] === k ? seen[p] : [k, now];
+    }
+    writeFileSync(LM, JSON.stringify(mod, null, 0).replace(/\],/g, "],\n") + "\n");
+    writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(files).filter((p) => p !== "404.html" && !p.includes("legal/")).map((p) => `  <url><loc>${u}/${p.replace(/index\.html$/, "")}</loc><lastmod>${mod[p][1]}</lastmod></url>`).join("\n")}\n</urlset>\n`);
     writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${u}/sitemap.xml\n`);
   }
   // Aperçu : même arborescence, mais la page d'accueil en fragment

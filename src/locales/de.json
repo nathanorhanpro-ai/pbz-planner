@@ -124,7 +124,9 @@
   "updH": "Updates der Seite",
   "shareText": "Mein Phantom Blade Zero Build: {list}",
   "patched": "Geändert in Patch {v}",
-  "patches": "Patchnotes"
+  "patches": "Patchnotes",
+  "aka": "Auch geschrieben: {n}",
+  "maxCalc": "Der Schaden auf Maximalstufe ist berechnet: Alle Klingen folgen derselben Kurve (×6,9)."
  },
  "pitch": {
   "summon": "Ruft Hilfe herbei oder unterstützt dich direkt. {extra}.",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} Build Planner: Waffen, Werte und Loadouts",
   "plannerDesc": "Vergleiche alle Waffen und Phantom Edges aus {game} auf Stufe 1 und Maximalstufe, stell dein Loadout zusammen und teile es.",
   "weaponTitle": "{name}: Build, Fundort und Werte{tier} | {game}",
-  "weaponDesc": "So bekommst du {name} in {game}: {how} {kind} ({type}), Schaden {damage}, Fähigkeiten und die besten Loadouts."
+  "weaponDesc": "So bekommst du {name} in {game}: {how} {kind} ({type}), Schaden {damage}, Fähigkeiten und die besten Loadouts.",
+  "weaponBuildDesc": "{name} Build: am besten mit {mate}, {o1} und {o2}. {how} Schaden {damage}{tier}."
  },
  "notFound": {
   "title": "Seite nicht gefunden",
@@ -304,6 +307,9 @@
   "q4": "Welche Werte hat {name} auf Maximalstufe?",
   "a2": "{name} liegt in unserer Tier-Liste der {kinds} im {tier}-Tier, sortiert nach Schaden auf Maximalstufe. {pitch}",
   "a3": "Kombiniere sie mit {mate} und nimm {o1} und {o2} als {other}. Alle sind bis zum Spielabschnitt „{stage}“ verfügbar.",
-  "a4": "Auf Maximalstufe: {max}. Auf Stufe 1: {base}."
+  "a4": "Auf Maximalstufe: {max}. Auf Stufe 1: {base}.",
+  "q5": "Wie führe ich das Soul Tempering von {from} durch?",
+  "a5": "Bring {from} zu {npc} in {area}{mats}, um {name} zu erhalten.",
+  "m5": " mit {mats}"
  }
 }

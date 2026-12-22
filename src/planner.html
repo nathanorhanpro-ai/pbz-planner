@@ -105,7 +105,7 @@
   let filter = { kind: "blade", type: "" };
   let current = loadout[0], showSrc = false;
   let cmp = [loadout[0], loadout[1]];
-  const vsQ = (new URLSearchParams(location.search).get("vs") || "").split(",").filter((id) => byId[id]);
+  const vsQ = (new URLSearchParams(location.search).get("vs") || (/^#vs=(.+)$/.exec(location.hash) || [])[1] || "").split(",").filter((id) => byId[id]);
   if (vsQ.length === 2) cmp = vsQ;
   const vsUrl = () => { try { const u = new URL(location.href); u.searchParams.set("vs", cmp.join(",")); history.replaceState(null, "", u); } catch (_) {} };
   const want = /^#W-([a-z0-9-]+)$/.exec(location.hash);

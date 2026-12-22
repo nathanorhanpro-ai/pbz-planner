@@ -151,3 +151,5 @@ dl dt { color: var(--text); } #faq dt { font-size: 21px; } #faq dd { color: #c2b
   .after { grid-template-columns: 1fr; margin: 72px 0 60px; } .wl-foot { padding-bottom: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+:lang(ja) h1, :lang(ko) h1, :lang(zh) h1 { word-break: keep-all; overflow-wrap: anywhere; }
+.wl-hero h1:lang(ja) { font-size: clamp(28px, 6.2vw, 82px); }

@@ -124,7 +124,9 @@
   "updH": "サイト更新履歴",
   "shareText": "Phantom Blade Zeroの私のビルド：{list}",
   "patched": "パッチ {v} で変更",
-  "patches": "パッチノート"
+  "patches": "パッチノート",
+  "aka": "別表記：{n}",
+  "maxCalc": "最大レベルのダメージは計算値です（全ブレード共通の成長率 ×6.9）。"
  },
  "pitch": {
   "summon": "援軍を呼ぶ、または直接あなたを支援する。{extra}。",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} ビルドプランナー：武器・ステータス・装備",
   "plannerDesc": "{game} の全武器とファントムエッジをレベル1と最大レベルで比較し、装備を組んで共有しよう。",
   "weaponTitle": "{game} {name}のおすすめビルド・入手場所・ステータス{tier}",
-  "weaponDesc": "{game} の{name}の入手方法：{how} {type}・{kind}、ダメージ {damage}、スキルとおすすめ装備。"
+  "weaponDesc": "{game} の{name}の入手方法：{how} {type}・{kind}、ダメージ {damage}、スキルとおすすめ装備。",
+  "weaponBuildDesc": "{name}のおすすめビルド：{mate}、{o1}、{o2}と組み合わせ。{how}ダメージ {damage}{tier}。"
  },
  "notFound": {
   "title": "ページが見つかりません",
@@ -304,6 +307,9 @@
   "q4": "{name}の最大レベルのステータスは？",
   "a2": "{name}は、最大レベルのダメージ順で並べた当サイトの{kinds}ティアリストで{tier}ティアです。{pitch}",
   "a3": "{mate}と組み合わせ、{other}には{o1}と{o2}を。どれもゲームの「{stage}」段階までに入手できます。",
-  "a4": "最大レベル：{max}。レベル1：{base}。"
+  "a4": "最大レベル：{max}。レベル1：{base}。",
+  "q5": "{from}の魂鍛え（Soul Temper）のやり方は？",
+  "a5": "{area}の{npc}に{from}を渡す{mats}と{name}になります。",
+  "m5": "（素材：{mats}）"
  }
 }

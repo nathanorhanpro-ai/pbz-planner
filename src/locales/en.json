@@ -124,7 +124,9 @@
   "updH": "Site updates",
   "shareText": "My Phantom Blade Zero build: {list}",
   "patched": "Changed in patch {v}",
-  "patches": "Patch notes"
+  "patches": "Patch notes",
+  "aka": "Also written: {n}",
+  "maxCalc": "Max-level damage is calculated: every blade follows the same growth curve (×6.9)."
  },
  "pitch": {
   "summon": "Summons help or supports you directly. {extra}.",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} Build Planner: weapons, stats and loadouts",
   "plannerDesc": "Compare every {game} weapon and Phantom Edge at level 1 and max level, build your loadout and share it.",
   "weaponTitle": "{name} Build, Location & Stats{tier} | {game}",
-  "weaponDesc": "How to get {name} in {game}: {how} {type} {kind}, damage {damage}, skills and the best loadouts."
+  "weaponDesc": "How to get {name} in {game}: {how} {type} {kind}, damage {damage}, skills and the best loadouts.",
+  "weaponBuildDesc": "{name} build: pair it with {mate}, {o1} and {o2}. {how} Damage {damage}{tier}."
  },
  "notFound": {
   "title": "Page not found",
@@ -300,10 +303,13 @@
  "wfaq": {
   "q1": "How do I get {name} in {game}?",
   "q2": "Is {name} good in {game}?",
-  "q3": "What is the best build for {name}?",
+  "q3": "What is the best build for {name}, and what pairs with it?",
   "q4": "What are {name}'s stats at max level?",
   "a2": "{name} is in the {tier} tier of our {kinds} tier list, ranked by max-level damage. {pitch}",
   "a3": "Pair it with {mate}, and use {o1} and {o2} as {other}. All of them are available by the {stage} stage of the game.",
-  "a4": "At max level: {max}. At level 1: {base}."
+  "a4": "At max level: {max}. At level 1: {base}.",
+  "q5": "How do I Soul Temper {from}?",
+  "a5": "Bring {from} to {npc} in {area}{mats} to turn it into {name}.",
+  "m5": " with {mats}"
  }
 }

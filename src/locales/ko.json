@@ -124,7 +124,9 @@
   "updH": "사이트 업데이트",
   "shareText": "내 Phantom Blade Zero 빌드: {list}",
   "patched": "패치 {v}에서 변경됨",
-  "patches": "패치 노트"
+  "patches": "패치 노트",
+  "aka": "다른 표기: {n}",
+  "maxCalc": "최대 레벨 피해는 계산값입니다. 모든 블레이드는 같은 성장 곡선(×6.9)을 따릅니다."
  },
  "pitch": {
   "summon": "지원군을 부르거나 직접 지원합니다. {extra}.",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} 빌드 플래너: 무기, 능력치, 장비",
   "plannerDesc": "{game}의 모든 무기와 팬텀 엣지를 레벨 1과 최대 레벨에서 비교하고 장비를 짜서 공유하세요.",
   "weaponTitle": "{game} {name} 빌드, 획득처, 능력치{tier}",
-  "weaponDesc": "{game} {name} 획득 방법: {how} {type} {kind}, 피해 {damage}, 스킬과 추천 장비."
+  "weaponDesc": "{game} {name} 획득 방법: {how} {type} {kind}, 피해 {damage}, 스킬과 추천 장비.",
+  "weaponBuildDesc": "{name} 빌드: {mate}, {o1}, {o2} 조합 추천. {how} 피해 {damage}{tier}."
  },
  "notFound": {
   "title": "페이지를 찾을 수 없습니다",
@@ -304,6 +307,9 @@
   "q4": "{name}의 최대 레벨 능력치는?",
   "a2": "{name}은(는) 최대 레벨 피해 기준으로 정렬한 {kinds} 티어 리스트에서 {tier} 티어입니다. {pitch}",
   "a3": "{mate}와(과) 함께 쓰고, {other}(으)로 {o1}, {o2}를 사용하세요. 모두 게임의 「{stage}」 단계까지 얻을 수 있습니다.",
-  "a4": "최대 레벨: {max}. 레벨 1: {base}."
+  "a4": "최대 레벨: {max}. 레벨 1: {base}.",
+  "q5": "{from} Soul Temper는 어떻게 하나요?",
+  "a5": "{area}의 {npc}에게 {from}을(를) 가져가면{mats} {name}이(가) 됩니다.",
+  "m5": " (재료: {mats})"
  }
 }

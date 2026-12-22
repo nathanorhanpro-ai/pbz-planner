@@ -365,3 +365,15 @@ footer a { color: var(--gold); }
 .wsec .patch-w li a { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; } .wsec .patch-w li a:hover { color: var(--gold); }
 .patch-w img { width: 52px; height: 52px; object-fit: contain; }
 @media (max-width: 600px) { .patch-w li { grid-template-columns: 1fr; } .brand { font-size: 14px; letter-spacing: .03em; white-space: nowrap; } }
+
+/* Duels « A vs B » et autres graphies */
+.aka { margin: -4px 0 10px; font-size: 14px; color: var(--muted); }
+.duel-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.duel-pick h2 { margin-top: 14px; }
+.duel-w { display: block; color: inherit; text-decoration: none; }
+.duel-w img { display: block; height: 220px; max-width: 100%; object-fit: contain; margin-bottom: 8px; }
+.duel-w b { font-size: 14px; color: var(--muted); font-weight: 400; }
+.duel-table thead th { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--fg, inherit); }
+.duel-table td.num { text-align: left; }
+.duel-table .win { color: var(--gold); font-weight: 700; }
+@media (max-width: 760px) { .duel-pick { grid-template-columns: 1fr; gap: 36px; } .duel-w img { height: 150px; } }

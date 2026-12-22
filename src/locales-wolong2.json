@@ -1,6 +1,6 @@
 {
  "en": {
-  "title": "Wo Long 2 Build Planner: Virtues, Weapons, Spells & Martial Arts",
+  "title": "Wo Long 2: Wings of Ember Build Planner, Weapons & Spells",
   "desc": "Plan your Wo Long 2: Wings of Ember build before launch (March 4, 2027): Virtue point planner, all 6 weapon types with their Martial Arts, 35 Wizardry spells by phase and Divine Beasts.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Before launch · Alpha Demo data",
@@ -121,7 +121,7 @@
   ]
  },
  "fr": {
-  "title": "Wo Long 2 Build Planner : vertus, armes, sorts et arts martiaux",
+  "title": "Wo Long 2: Wings of Ember : build planner, armes et sorts",
   "desc": "Prépare ton build Wo Long 2: Wings of Ember avant la sortie (4 mars 2027) : planner de vertus, les 6 types d'armes et leurs arts martiaux, 35 sorts de sorcellerie par phase et bêtes divines.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Avant la sortie · données de la démo Alpha",
@@ -242,7 +242,7 @@
   ]
  },
  "de": {
-  "title": "Wo Long 2 Build Planner: Tugenden, Waffen, Zauber und Kampfkünste",
+  "title": "Wo Long 2: Wings of Ember Build Planner, Waffen & Zauber",
   "desc": "Plane deinen Wo Long 2: Wings of Ember Build vor dem Start (4. März 2027): Tugend-Planner, alle 6 Waffentypen mit Kampfkünsten, 35 Zauber nach Phase und göttliche Bestien.",
   "h1": "Wo Long 2 Build Planner",
   "kicker": "Vor dem Start · Daten der Alpha-Demo",
@@ -363,7 +363,7 @@
   ]
  },
  "es": {
-  "title": "Wo Long 2 Build Planner: virtudes, armas, hechizos y artes marciales",
+  "title": "Wo Long 2: Wings of Ember: build planner, armas y hechizos",
   "desc": "Planifica tu build de Wo Long 2: Wings of Ember antes del lanzamiento (4 de marzo de 2027): planificador de virtudes, los 6 tipos de armas con sus artes marciales, 35 hechizos por fase y bestias divinas.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Antes del lanzamiento · datos de la demo Alpha",
@@ -484,7 +484,7 @@
   ]
  },
  "pt": {
-  "title": "Wo Long 2 Build Planner: virtudes, armas, magias e artes marciais",
+  "title": "Wo Long 2: Wings of Ember: build planner, armas e magias",
   "desc": "Planeje sua build de Wo Long 2: Wings of Ember antes do lançamento (4 de março de 2027): planejador de virtudes, os 6 tipos de armas com artes marciais, 35 magias por fase e bestas divinas.",
   "h1": "Wo Long 2 build planner",
   "kicker": "Antes do lançamento · dados da demo Alpha",
@@ -605,7 +605,7 @@
   ]
  },
  "ru": {
-  "title": "Планировщик билдов Wo Long 2: добродетели, оружие, заклинания и боевые искусства",
+  "title": "Wo Long 2: Wings of Ember: билды, оружие и заклинания",
   "desc": "Спланируй билд Wo Long 2: Wings of Ember до релиза (4 марта 2027): планировщик добродетелей, все 6 типов оружия с боевыми искусствами, 35 заклинаний по фазам и божественные звери.",
   "h1": "Планировщик билдов Wo Long 2",
   "kicker": "До релиза · данные альфа-демо",
@@ -726,9 +726,9 @@
   ]
  },
  "ja": {
-  "title": "ウォーロン2 ビルドプランナー：徳・武器・仙術・武技",
-  "desc": "Wo Long 2: Wings of Ember の発売（2027年3月4日）前にビルドを計画：徳の振り分けプランナー、6種の武器タイプと武技、フェーズ別の仙術35種、神獣。",
-  "h1": "Wo Long 2 ビルドプランナー",
+  "title": "ウォーロン2 武器種・武技・仙術一覧とビルドプランナー",
+  "desc": "ウォーロン2（Wo Long 2: Wings of Ember）の発売（2027年3月4日）前にビルドを計画：徳の振り分けプランナー、6種の武器タイプと武技、フェーズ別の仙術35種、神獣。",
+  "h1": "ウォーロン2 ビルドプランナー",
   "kicker": "発売前・アルファ体験版のデータ",
   "out": "発売中",
   "points": "徳ポイント",
@@ -776,15 +776,15 @@
   "faqH": "よくある質問",
   "faq": [
    [
-    "Wo Long 2 の発売日は？",
+    "ウォーロン2 の発売日は？",
     "Wo Long 2: Wings of Ember は{date}発売（{platforms}）。発売日から Xbox Game Pass にも対応します。"
    ],
    [
-    "武器タイプはいくつ？",
+    "ウォーロン2の武器種はいくつ？",
     "6種です：Straight Sabre、Spear、Glaive、Hammer、Staff、新登場の Jointed Flails。すべてアルファ体験版で使えました。"
    ],
    [
-    "Wo Long 2 のビルドプランナーはある？",
+    "ウォーロン2 のビルドプランナーはある？",
     "このページです。徳、武器タイプ、武技、仙術、神獣を組み合わせ、リンクか画像で共有できます。武器のステータスは発売時に追加します。"
    ],
    [
@@ -847,9 +847,9 @@
   ]
  },
  "ko": {
-  "title": "와룡 2 빌드 플래너: 덕, 무기, 주술, 무예",
-  "desc": "Wo Long 2: Wings of Ember 출시(2027년 3월 4일) 전에 빌드를 계획하세요: 덕 포인트 플래너, 6가지 무기 유형과 무예, 국면별 주술 35종, 신수.",
-  "h1": "Wo Long 2 빌드 플래너",
+  "title": "와룡 2 빌드 플래너: 무기 종류, 무예, 주술 (Wo Long 2)",
+  "desc": "와룡 2(Wo Long 2: Wings of Ember) 출시(2027년 3월 4일) 전에 빌드를 계획하세요: 덕 포인트 플래너, 6가지 무기 유형과 무예, 국면별 주술 35종, 신수.",
+  "h1": "와룡 2 빌드 플래너",
   "kicker": "출시 전 · 알파 데모 데이터",
   "out": "출시됨",
   "points": "덕 포인트",
@@ -968,9 +968,9 @@
   ]
  },
  "zh": {
-  "title": "卧龙2 配装模拟器：五德、武器、奇术与武技",
-  "desc": "在发售（2027年3月4日）前规划你的 Wo Long 2: Wings of Ember 配装：五德加点模拟器、6种武器类型及武技、按五行分类的35个奇术、神兽。",
-  "h1": "Wo Long 2 配装模拟器",
+  "title": "卧龙2 配装模拟器：全武器、武技与奇术（Wo Long 2）",
+  "desc": "在发售（2027年3月4日）前规划你的 卧龙2（Wo Long 2: Wings of Ember） 配装：五德加点模拟器、6种武器类型及武技、按五行分类的35个奇术、神兽。",
+  "h1": "卧龙2 配装模拟器",
   "kicker": "发售前 · Alpha 试玩版数据",
   "out": "已发售",
   "points": "五德点数",
@@ -1089,9 +1089,9 @@
   ]
  },
  "zh-tw": {
-  "title": "臥龍2 配裝模擬器：五德、武器、奇術與武技",
-  "desc": "在發售（2027年3月4日）前規劃你的 Wo Long 2: Wings of Ember 配裝：五德加點模擬器、6種武器型別及武技、按五行分類的35個奇術、神獸。",
-  "h1": "Wo Long 2 配裝模擬器",
+  "title": "臥龍2 配裝模擬器：全武器、武技與奇術（Wo Long 2）",
+  "desc": "在發售（2027年3月4日）前規劃你的 臥龍2（Wo Long 2: Wings of Ember） 配裝：五德加點模擬器、6種武器型別及武技、按五行分類的35個奇術、神獸。",
+  "h1": "臥龍2 配裝模擬器",
   "kicker": "發售前 · Alpha 試玩版資料",
   "out": "已發售",
   "points": "五德點數",

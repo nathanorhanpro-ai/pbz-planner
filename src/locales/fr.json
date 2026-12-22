@@ -124,7 +124,9 @@
   "updH": "Mises à jour du site",
   "shareText": "Mon build Phantom Blade Zero : {list}",
   "patched": "Modifiée par le patch {v}",
-  "patches": "Notes de patch"
+  "patches": "Notes de patch",
+  "aka": "Aussi écrit : {n}",
+  "maxCalc": "Les dégâts au niveau max sont calculés : toutes les lames suivent la même courbe (×6,9)."
  },
  "pitch": {
   "summon": "Invoque de l'aide ou te soutient directement. {extra}.",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} Build Planner : armes, stats et loadouts",
   "plannerDesc": "Compare toutes les armes et Phantom Edges de {game} au niveau 1 et au niveau max, compose ton loadout et partage-le.",
   "weaponTitle": "{name} : build, emplacement et stats{tier} | {game}",
-  "weaponDesc": "Comment obtenir {name} dans {game} : {how} {kind} ({type}), dégâts {damage}, compétences et meilleurs loadouts."
+  "weaponDesc": "Comment obtenir {name} dans {game} : {how} {kind} ({type}), dégâts {damage}, compétences et meilleurs loadouts.",
+  "weaponBuildDesc": "Build {name} : à jouer avec {mate}, {o1} et {o2}. {how} Dégâts {damage}{tier}."
  },
  "notFound": {
   "title": "Page introuvable",
@@ -300,10 +303,13 @@
  "wfaq": {
   "q1": "Comment obtenir {name} dans {game} ?",
   "q2": "{name} est-elle une bonne arme dans {game} ?",
-  "q3": "Quel est le meilleur build pour {name} ?",
+  "q3": "Quel est le meilleur build pour {name}, et avec quoi l'associer ?",
   "q4": "Quelles sont les stats de {name} au niveau max ?",
   "a2": "{name} est dans le tier {tier} de notre tier list des {kinds}, classée selon les dégâts au niveau max. {pitch}",
   "a3": "Associe-la à {mate}, et prends {o1} et {o2} comme {other}. Toutes sont disponibles dès le stade « {stage} » du jeu.",
-  "a4": "Au niveau max : {max}. Au niveau 1 : {base}."
+  "a4": "Au niveau max : {max}. Au niveau 1 : {base}.",
+  "q5": "Comment tremper (Soul Temper) {from} ?",
+  "a5": "Apporte {from} à {npc}, à {area}{mats}, pour obtenir {name}.",
+  "m5": ", avec {mats}"
  }
 }

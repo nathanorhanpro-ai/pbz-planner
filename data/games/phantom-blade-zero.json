@@ -2,7 +2,7 @@
  "id": "phantom-blade-zero",
  "name": "Phantom Blade Zero",
  "version": "1.0304629",
- "updated": "2026-12-04",
+ "updated": "2026-12-22",
  "kinds": [
   "blade",
   "edge"
@@ -353,25 +353,37 @@
    "image": "shadowless-edge.webp",
    "stats": {
     "base": {
-     "damage": null,
-     "guardBreak": null,
+     "damage": 324,
+     "guardBreak": 120,
      "status": null
     },
     "max": {
-     "damage": null,
-     "guardBreak": null,
+     "damage": 2236,
+     "guardBreak": 828,
      "status": null
     }
    },
    "check": {
-    "state": "missing",
+    "state": "agree",
     "verified": false,
-    "agreeing": 0,
-    "sources": {}
+    "agreeing": 2,
+    "sources": {
+     "wikily.gg": {
+      "damage": 324,
+      "guardBreak": 120,
+      "status": null
+     },
+     "raiderking": {
+      "damage": 324,
+      "guardBreak": 120,
+      "status": null
+     }
+    }
    },
    "zone": null,
    "stage": null,
-   "temperOf": "sanguine-twin"
+   "temperOf": "sanguine-twin",
+   "maxCalc": true
   },
   {
    "id": "sundering-dual-axes",
@@ -624,11 +636,16 @@
     }
    },
    "check": {
-    "state": "single",
+    "state": "agree",
     "verified": false,
-    "agreeing": 1,
+    "agreeing": 2,
     "sources": {
      "pbz.gg": {
+      "damage": 324,
+      "guardBreak": 120,
+      "status": null
+     },
+     "raiderking": {
       "damage": 324,
       "guardBreak": 120,
       "status": null
@@ -637,7 +654,8 @@
    },
    "zone": null,
    "stage": null,
-   "temperOf": null
+   "temperOf": null,
+   "aka": "Infernal Rogue"
   },
   {
    "id": "jagged-steel",
@@ -1010,7 +1028,8 @@
    },
    "zone": "Pangzhen",
    "stage": "mid",
-   "temperOf": null
+   "temperOf": null,
+   "aka": "Army Breaker"
   },
   {
    "id": "blazing-edge",
@@ -1022,25 +1041,32 @@
    "image": "blazing-edge.webp",
    "stats": {
     "base": {
-     "damage": null,
+     "damage": 312,
      "guardBreak": null,
      "status": null
     },
     "max": {
-     "damage": null,
+     "damage": 2153,
      "guardBreak": null,
      "status": null
     }
    },
    "check": {
-    "state": "missing",
+    "state": "single",
     "verified": false,
-    "agreeing": 0,
-    "sources": {}
+    "agreeing": 1,
+    "sources": {
+     "raiderking": {
+      "damage": 312,
+      "guardBreak": null,
+      "status": null
+     }
+    }
    },
    "zone": null,
    "stage": null,
-   "temperOf": "sanguine-reach"
+   "temperOf": "sanguine-reach",
+   "maxCalc": true
   },
   {
    "id": "bonesaw",
@@ -1367,7 +1393,8 @@
    },
    "zone": "Mountain of Imprisonment",
    "stage": "late",
-   "temperOf": null
+   "temperOf": null,
+   "aka": "White Shadow"
   },
   {
    "id": "bastion",
@@ -2165,7 +2192,8 @@
    },
    "zone": "Pangzhen",
    "stage": "mid",
-   "temperOf": null
+   "temperOf": null,
+   "aka": "Gold Blaze"
   },
   {
    "id": "loong-trident",

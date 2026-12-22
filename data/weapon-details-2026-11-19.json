@@ -299,12 +299,12 @@
    },
    "surge": "Chaos Erosion",
    "unblockable": true,
-   "status": null,
+   "status": "Frozen",
    "unique": null,
    "skills": [
     [
      5,
-     "10"
+     "Steel-Shattering Thrust"
     ],
     [
      10,
@@ -566,7 +566,7 @@
    },
    "surge": "Longblade Chain Slash",
    "unblockable": true,
-   "status": null,
+   "status": "Burn",
    "unique": null,
    "skills": [
     [

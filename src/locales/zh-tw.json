@@ -124,7 +124,9 @@
   "updH": "網站更新",
   "shareText": "我的 Phantom Blade Zero 配裝：{list}",
   "patched": "在更新 {v} 中改動",
-  "patches": "更新說明"
+  "patches": "更新說明",
+  "aka": "也寫作：{n}",
+  "maxCalc": "滿級傷害為計算值：所有刀劍的成長曲線相同（×6.9）。"
  },
  "pitch": {
   "summon": "可召喚援手或直接為你提供支援。{extra}。",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} 配裝器：武器、屬性與配裝",
   "plannerDesc": "對比 {game} 所有武器和魅影兵器在 1 級與滿級的屬性，搭配並分享你的配裝。",
   "weaponTitle": "{game} {name}配裝、獲取地點與屬性{tier}",
-  "weaponDesc": "{game} {name} 獲取方法：{how}{type}{kind}，傷害 {damage}，技能與推薦配裝。"
+  "weaponDesc": "{game} {name} 獲取方法：{how}{type}{kind}，傷害 {damage}，技能與推薦配裝。",
+  "weaponBuildDesc": "{name} 配裝：推薦搭配 {mate}、{o1} 和 {o2}。{how}傷害 {damage}{tier}。"
  },
  "notFound": {
   "title": "頁面未找到",
@@ -304,6 +307,9 @@
   "q4": "{name} 滿級屬性是多少？",
   "a2": "在按滿級傷害排序的{kinds}梯隊榜中，{name} 位於 {tier} 級。{pitch}",
   "a3": "搭配 {mate}，{other}選擇 {o1} 和 {o2}。它們在遊戲「{stage}」階段前都能拿到。",
-  "a4": "滿級：{max}。1 級：{base}。"
+  "a4": "滿級：{max}。1 級：{base}。",
+  "q5": "{from} 怎麼鑄魂（Soul Temper）？",
+  "a5": "把 {from} 帶給 {area} 的 {npc}{mats}，即可獲得 {name}。",
+  "m5": "（材料：{mats}）"
  }
 }

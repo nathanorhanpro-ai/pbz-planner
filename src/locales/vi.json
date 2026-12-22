@@ -124,7 +124,9 @@
   "updH": "Cập nhật của trang",
   "shareText": "Build Phantom Blade Zero của tôi: {list}",
   "patched": "Thay đổi trong bản vá {v}",
-  "patches": "Ghi chú bản vá"
+  "patches": "Ghi chú bản vá",
+  "aka": "Cách viết khác: {n}",
+  "maxCalc": "Sát thương cấp tối đa là số tính toán: mọi lưỡi kiếm đều theo cùng một đường tăng trưởng (×6,9)."
  },
  "pitch": {
   "summon": "Triệu hồi trợ thủ hoặc hỗ trợ bạn trực tiếp. {extra}.",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} Build Planner: vũ khí, chỉ số và loadout",
   "plannerDesc": "So sánh mọi vũ khí và Phantom Edge trong {game} ở cấp 1 và cấp tối đa, tạo loadout và chia sẻ.",
   "weaponTitle": "{name}: build, vị trí và chỉ số{tier} | {game}",
-  "weaponDesc": "Cách lấy {name} trong {game}: {how} {kind} {type}, sát thương {damage}, kỹ năng và loadout tốt nhất."
+  "weaponDesc": "Cách lấy {name} trong {game}: {how} {kind} {type}, sát thương {damage}, kỹ năng và loadout tốt nhất.",
+  "weaponBuildDesc": "Build {name}: kết hợp với {mate}, {o1} và {o2}. {how} Sát thương {damage}{tier}."
  },
  "notFound": {
   "title": "Không tìm thấy trang",
@@ -304,6 +307,9 @@
   "q4": "Chỉ số của {name} ở cấp tối đa là bao nhiêu?",
   "a2": "{name} thuộc hạng {tier} trong tier list {kinds} của chúng tôi, xếp theo sát thương ở cấp tối đa. {pitch}",
   "a3": "Kết hợp với {mate}, dùng {o1} và {o2} làm {other}. Tất cả đều có được trước giai đoạn {stage} của game.",
-  "a4": "Ở cấp tối đa: {max}. Ở cấp 1: {base}."
+  "a4": "Ở cấp tối đa: {max}. Ở cấp 1: {base}.",
+  "q5": "Làm sao để Soul Temper {from}?",
+  "a5": "Mang {from} đến {npc} ở {area}{mats} để nhận {name}.",
+  "m5": " cùng {mats}"
  }
 }

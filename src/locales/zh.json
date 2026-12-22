@@ -124,7 +124,9 @@
   "updH": "网站更新",
   "shareText": "我的 Phantom Blade Zero 配装：{list}",
   "patched": "在补丁 {v} 中改动",
-  "patches": "补丁说明"
+  "patches": "补丁说明",
+  "aka": "也写作：{n}",
+  "maxCalc": "满级伤害为计算值：所有刀剑的成长曲线相同（×6.9）。"
  },
  "pitch": {
   "summon": "可召唤援手或直接为你提供支援。{extra}。",
@@ -158,7 +160,8 @@
   "plannerTitle": "{game} 配装器：武器、属性与配装",
   "plannerDesc": "对比 {game} 所有武器和魅影兵器在 1 级与满级的属性，搭配并分享你的配装。",
   "weaponTitle": "{game} {name}配装、获取地点与属性{tier}",
-  "weaponDesc": "{game} {name} 获取方法：{how}{type}{kind}，伤害 {damage}，技能与推荐配装。"
+  "weaponDesc": "{game} {name} 获取方法：{how}{type}{kind}，伤害 {damage}，技能与推荐配装。",
+  "weaponBuildDesc": "{name} 配装：推荐搭配 {mate}、{o1} 和 {o2}。{how}伤害 {damage}{tier}。"
  },
  "notFound": {
   "title": "页面未找到",
@@ -304,6 +307,9 @@
   "q4": "{name} 满级属性是多少？",
   "a2": "在按满级伤害排序的{kinds}梯队榜中，{name} 位于 {tier} 级。{pitch}",
   "a3": "搭配 {mate}，{other}选择 {o1} 和 {o2}。它们在游戏「{stage}」阶段前都能拿到。",
-  "a4": "满级：{max}。1 级：{base}。"
+  "a4": "满级：{max}。1 级：{base}。",
+  "q5": "{from} 怎么铸魂（Soul Temper）？",
+  "a5": "把 {from} 带给 {area} 的 {npc}{mats}，即可获得 {name}。",
+  "m5": "（材料：{mats}）"
  }
 }

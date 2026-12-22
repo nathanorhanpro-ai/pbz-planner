@@ -124,7 +124,9 @@
   "updH": "Novidades do site",
   "shareText": "Minha build de Phantom Blade Zero: {list}",
   "patched": "Alterada no patch {v}",
-  "patches": "Notas de patch"
+  "patches": "Notas de patch",
+  "aka": "Também escrito: {n}",
+  "maxCalc": "O dano no nível máximo é calculado: todas as lâminas seguem a mesma curva (×6,9)."
  },
  "pitch": {
   "summon": "Invoca ajuda ou te apoia diretamente. {extra}.",
@@ -158,7 +160,8 @@
   "plannerTitle": "Build Planner de {game}: armas, atributos e loadouts",
   "plannerDesc": "Compare todas as armas e Phantom Edges de {game} no nível 1 e no máximo, monte seu loadout e compartilhe.",
   "weaponTitle": "{name}: build, localização e atributos{tier} | {game}",
-  "weaponDesc": "Como obter {name} em {game}: {how} {kind} ({type}), dano {damage}, habilidades e os melhores loadouts."
+  "weaponDesc": "Como obter {name} em {game}: {how} {kind} ({type}), dano {damage}, habilidades e os melhores loadouts.",
+  "weaponBuildDesc": "Build de {name}: combine com {mate}, {o1} e {o2}. {how} Dano {damage}{tier}."
  },
  "notFound": {
   "title": "Página não encontrada",
@@ -304,6 +307,9 @@
   "q4": "Quais são os atributos de {name} no nível máximo?",
   "a2": "{name} está no tier {tier} da nossa tier list de {kinds}, ordenada pelo dano no nível máximo. {pitch}",
   "a3": "Combine com {mate} e use {o1} e {o2} como {other}. Todas estão disponíveis na etapa «{stage}» do jogo.",
-  "a4": "No nível máximo: {max}. No nível 1: {base}."
+  "a4": "No nível máximo: {max}. No nível 1: {base}.",
+  "q5": "Como temperar (Soul Temper) {from}?",
+  "a5": "Leve {from} até {npc} em {area}{mats} para transformá-la em {name}.",
+  "m5": " com {mats}"
  }
 }
