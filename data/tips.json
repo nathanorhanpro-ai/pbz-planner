@@ -1,0 +1,219 @@
+{
+ "sources": {
+  "pbz": [
+   "pbz.gg",
+   "https://pbz.gg/weapons/"
+  ],
+  "g1": [
+   "GamerFuzion",
+   "https://www.gamerfuzion.com/phantom-blade-zero-whiteshadow-frost-build-how-to-get-every-move-accessories/"
+  ],
+  "g2": [
+   "GamerFuzion",
+   "https://www.gamerfuzion.com/phantom-blade-zero-6-best-builds-freeze-bleed-burn-summon/"
+  ],
+  "at": [
+   "AllThings.how",
+   "https://allthings.how/phantom-blade-zero-best-builds/"
+  ],
+  "kg": [
+   "KeenGamer",
+   "https://www.keengamer.com/articles/guides/phantom-blade-zero-best-weapons-tier-list/"
+  ],
+  "gg": [
+   "games.gg",
+   "https://games.gg/phantom-blade-0/guides/phantom-blade-zero-best-weapon-and-combinations/"
+  ]
+ },
+ "tips": {
+  "aureate": {
+   "src": [
+    "pbz",
+    "at"
+   ],
+   "en": [
+    "Keep landing combo hits: each one plants a Living Sword in the enemy. At five embedded swords they burst together, so staying on one target pays off more than switching.",
+    "From level 5, enter Grand Design just before an attack lands. You teleport back and four swords answer for you. The stance drains Sha-Chi, so don't hold it for nothing.",
+    "Swapping to Aureate, or parrying a blue flash, drops the big golden sword. Use it as your swap-in weapon, not only as your main one.",
+    "One guide runs it with Seamless Death and ranged Phantom Edges, another build with Parting Hooks and summons."
+   ],
+   "fr": [
+    "Enchaîne les coups : chacun plante une Living Sword dans l'ennemi. À cinq épées, elles explosent ensemble. Rester sur une cible rapporte donc plus que d'en changer.",
+    "Dès le niveau 5, entre en Grand Design juste avant de prendre un coup. Tu te téléportes en arrière et quatre épées répondent à ta place. La posture vide le Sha-Chi : ne la garde pas pour rien.",
+    "Passer sur Aureate, ou parer une attaque à éclat bleu, fait tomber la grande épée dorée. Sers-t'en aussi comme arme de relais.",
+    "Un guide la joue avec Seamless Death et des Phantom Edges à distance, un autre build avec Parting Hooks et des invocations."
+   ]
+  },
+  "shadowless-edge": {
+   "src": [
+    "pbz"
+   ],
+   "en": [
+    "It keeps the moves of Sanguine Twin, the blade it is tempered from. If you like that one, this is the same rhythm with much bigger numbers.",
+    "Open with Chi-Infused Blade: it raises your damage for a short time, so use it before a guard break rather than after.",
+    "Once your combo ends, chain Relentless Pursuit, then the leaping flurry unlocked at level 25.",
+    "The execution move needs more than 90% Sha-Chi, empties the bar and blocks weapon swaps for 15 seconds. Save it for a finish."
+   ],
+   "fr": [
+    "Elle garde les coups de Sanguine Twin, la lame dont elle est issue. Si tu aimes celle-ci, c'est le même rythme avec de bien plus gros chiffres.",
+    "Commence par Chi-Infused Blade : tes dégâts montent pendant un court moment. Lance-la avant de casser une garde, pas après.",
+    "À la fin du combo, enchaîne Relentless Pursuit, puis la rafale sautée débloquée au niveau 25.",
+    "L'exécution demande plus de 90 % de Sha-Chi, vide la jauge et bloque le changement d'arme pendant 15 secondes. Garde-la pour achever."
+   ]
+  },
+  "whiteshadow": {
+   "src": [
+    "pbz",
+    "g1",
+    "at"
+   ],
+   "en": [
+    "The loop: Frost Strike, a full combo, then your Sha-Chi combo. Once the enemy is Frozen, Frostspike Finisher (level 25) dashes in for the payoff.",
+    "Keep one Sha-Chi Essence for Frosthowl. Every enemy it hits is guaranteed to freeze, which makes it your best answer to a group.",
+    "After Soul Tempering, hits fill the Frozen gauge even when they are blocked.",
+    "Guides disagree on the partner: Parting Hooks for one, Freezing Chaos for the other. Thunder Spear comes up twice as the Phantom Edge for big hits.",
+    "To get it, collect the four Acolyte masks around Meigu Lake first. They open the hidden fight."
+   ],
+   "fr": [
+    "La boucle : Frost Strike, un combo complet, puis le combo Sha-Chi. Une fois l'ennemi gelé, Frostspike Finisher (niveau 25) fonce dessus pour conclure.",
+    "Garde une Sha-Chi Essence pour Frosthowl. Tous les ennemis touchés gèlent à coup sûr : c'est ta meilleure réponse face à un groupe.",
+    "Après la trempe (Soul Temper), tes coups remplissent la jauge de gel même quand ils sont bloqués.",
+    "Les guides ne sont pas d'accord sur la seconde lame : Parting Hooks pour l'un, Freezing Chaos pour l'autre. Thunder Spear revient deux fois comme Phantom Edge pour les gros coups.",
+    "Pour l'obtenir, réunis d'abord les quatre masques d'Acolyte autour de Meigu Lake. Ils ouvrent le combat caché."
+   ]
+  },
+  "armybreaker": {
+   "src": [
+    "pbz",
+    "at",
+    "kg"
+   ],
+   "en": [
+    "Its whole identity is the charge. Mighty Rush runs until your Sha-Chi is empty, so start it with a full bar.",
+    "From level 15 the rush reduces the damage you take, and being hit as it starts makes it unblockable. Charging into an attack is part of the plan.",
+    "Finish the rush with the wide sweep unlocked at level 25.",
+    "Formation Breaking Art drains a lot of enemy Sha-Chi. Use it to open a guard, then hit the opening. One guide starts the fight with Scarlet Wraithblade and swaps in for this."
+   ],
+   "fr": [
+    "Toute l'arme tourne autour de la charge. Mighty Rush dure jusqu'à ce que ton Sha-Chi soit vide : lance-la jauge pleine.",
+    "Dès le niveau 15, la charge réduit les dégâts subis, et prendre un coup au départ la rend imparable. Foncer dans une attaque fait partie du plan.",
+    "Termine la charge par le grand balayage débloqué au niveau 25.",
+    "Formation Breaking Art vide beaucoup de Sha-Chi ennemi. Sers-t'en pour ouvrir une garde, puis profite de l'ouverture. Un guide commence avec Scarlet Wraithblade et passe sur elle à ce moment-là."
+   ]
+  },
+  "infernal-rouge": {
+   "src": [
+    "pbz",
+    "at"
+   ],
+   "en": [
+    "It gives you a second life. A fatal hit restores your HP and raises your Attack, but your health then drains and you can't heal back until half is gone. Play aggressive during that window.",
+    "That revival only comes back at a Bell or after a respawn, so it counts once per attempt on a boss.",
+    "Bloodline Awakening costs one Essence: 10 seconds with more Attack and Defense and a blade wave on every hit. Spend a second Essence near the end for Phantom Blade, since it closes the transformation.",
+    "The one guide that covers it plays it with The Lady's Fan, Thunder Spear and Ink Cut."
+   ],
+   "fr": [
+    "Elle te donne une seconde vie. Un coup mortel te rend tes PV et augmente ton Attaque, mais ta vie baisse ensuite sans que tu puisses te soigner, jusqu'à en perdre la moitié. Joue agressif pendant ce temps.",
+    "Cette résurrection ne revient qu'à une cloche ou après une mort : compte dessus une seule fois par essai contre un boss.",
+    "Bloodline Awakening coûte une Essence : 10 secondes avec plus d'Attaque et de Défense, et une onde à chaque coup. Dépense une seconde Essence vers la fin pour Phantom Blade, car elle met fin à la transformation.",
+    "Le seul guide qui en parle la joue avec The Lady's Fan, Thunder Spear et Ink Cut."
+   ]
+  },
+  "freezing-chaos": {
+   "src": [
+    "pbz",
+    "kg",
+    "at"
+   ],
+   "en": [
+    "Three swords in one. Steel form hits hardest and breaks guards, Frost controls, Chaos burns HP and Sha-Chi over time. Switch according to what the enemy is doing.",
+    "A simple order: Steel to open the guard, Chaos to keep pressure, Frost when you need room.",
+    "In Chaos form every hit leaves a flame on the field. Gather at least 13, then charge Blackflame Whirlwind (level 25).",
+    "In Frost form, charge Iceberg on a frozen target: weaker enemies shatter outright.",
+    "It comes from a hidden fight in Crimson Forest that guides place late in the game, so don't look for it on your first pass."
+   ],
+   "fr": [
+    "Trois épées en une. La forme Steel tape le plus fort et casse les gardes, Frost contrôle, Chaos brûle les PV et le Sha-Chi avec le temps. Change selon ce que fait l'ennemi.",
+    "Un ordre simple : Steel pour ouvrir la garde, Chaos pour garder la pression, Frost quand tu as besoin d'air.",
+    "En forme Chaos, chaque coup laisse une flamme au sol. Réunis-en au moins 13, puis charge Blackflame Whirlwind (niveau 25).",
+    "En forme Frost, charge Iceberg sur une cible gelée : les ennemis faibles volent en éclats.",
+    "Elle vient d'un combat caché de Crimson Forest que les guides situent tard dans le jeu. Inutile de la chercher au premier passage."
+   ]
+  },
+  "outlaw-warblade": {
+   "src": [
+    "pbz",
+    "kg",
+    "gg"
+   ],
+   "en": [
+    "Normal combos heal you, Sha-Chi combos cost health. Alternate them: spend HP to hit hard, then take it back with the next combo.",
+    "The health you spend is only lost for good if you get hit or go 12 seconds without healing. Stay on the enemy.",
+    "After any attack, Reaping Retreat steps back and still heals. It is the safest way out of a combo.",
+    "It doesn't heal from Puppets, Golden Bodies or Phantom Bodies. Keep a second blade for them, or look at the Livingwood Talisman."
+   ],
+   "fr": [
+    "Les combos normaux te soignent, les combos Sha-Chi te coûtent de la vie. Alterne : dépense des PV pour taper fort, puis reprends-les au combo suivant.",
+    "La vie dépensée n'est vraiment perdue que si tu te fais toucher ou si tu passes 12 secondes sans te soigner. Reste au contact.",
+    "Après n'importe quelle attaque, Reaping Retreat recule tout en te soignant. C'est la sortie de combo la plus sûre.",
+    "Elle ne soigne pas contre les Puppets, Golden Bodies et Phantom Bodies. Garde une autre lame pour eux, ou regarde du côté du Livingwood Talisman."
+   ]
+  },
+  "wild-oriole-sword": {
+   "src": [
+    "pbz",
+    "kg",
+    "gg"
+   ],
+   "en": [
+    "Oriole Song is the reason to play it: for 10 seconds every attack sends out a blade wave, so a one-handed sword suddenly has range.",
+    "From level 5 those waves mark the enemy, who then takes more damage and loses more Sha-Chi. Turn the song on before you go for a guard break.",
+    "The mark lasts 5 seconds, 10 from level 25. Time your heavy hits inside that window.",
+    "To get it, interact with the five ribbons in Village of Lu before the Mu Xiaokui fight. They open the extra phase."
+   ],
+   "fr": [
+    "Oriole Song est la raison de la jouer : pendant 10 secondes, chaque attaque envoie une onde. Une épée à une main gagne soudain de la portée.",
+    "Dès le niveau 5, ces ondes marquent l'ennemi, qui prend plus de dégâts et perd plus de Sha-Chi. Lance le chant avant de chercher à casser la garde.",
+    "La marque dure 5 secondes, 10 à partir du niveau 25. Place tes gros coups dans cette fenêtre.",
+    "Pour l'obtenir, interagis avec les cinq rubans de Village of Lu avant le combat contre Mu Xiaokui. Ils ouvrent la phase supplémentaire."
+   ]
+  },
+  "jagged-steel": {
+   "src": [
+    "pbz",
+    "g2",
+    "kg",
+    "gg"
+   ],
+   "en": [
+    "Its raw damage is low because the real damage is the bleed. Fill the gauge and the enemy takes a big Blood Loss hit.",
+    "Break the guard first, then use Blood Blade: it fills a lot of the gauge and stacks up to three times.",
+    "From level 15 you can charge those three stacks yourself, without waiting for a guard break.",
+    "Puppets, Golden Bodies and Phantom Bodies don't bleed. Carry a second blade for them: Sanguine Twin or Wooden Sanguine early, depending on the guide, and Bonesaw later."
+   ],
+   "fr": [
+    "Ses dégâts bruts sont faibles parce que les vrais dégâts viennent du saignement. Remplis la jauge et l'ennemi prend un gros coup de Blood Loss.",
+    "Casse d'abord la garde, puis utilise Blood Blade : elle remplit une bonne part de la jauge et se cumule trois fois.",
+    "Dès le niveau 15, tu peux charger ces trois cumuls toi-même, sans attendre une garde brisée.",
+    "Les Puppets, Golden Bodies et Phantom Bodies ne saignent pas. Prends une seconde lame pour eux : Sanguine Twin ou Wooden Sanguine au début, selon les guides, puis Bonesaw."
+   ]
+  },
+  "blazing-edge": {
+   "src": [
+    "pbz"
+   ],
+   "en": [
+    "Every hit builds Burning Energy. When it's full, the blade burns for 15 seconds and all your attacks add fire damage, so keep hitting to stay lit.",
+    "Hold Sunderflame to charge it up to three times. It deals massive damage to Frozen enemies, so pair it with a freezing blade: Freezing Chaos is the natural partner.",
+    "From level 15, meet an enemy attack with Sweeping Slash. The clash fills Blade Force, and a full gauge raises your damage for 25 seconds.",
+    "Tempest Wheel (level 25) spends all of Blade Force. Use it at the end of the bonus, not at the start."
+   ],
+   "fr": [
+    "Chaque coup remplit la jauge Burning Energy. Pleine, la lame brûle pendant 15 secondes et toutes tes attaques ajoutent du feu. Continue de frapper pour rester enflammé.",
+    "Maintiens Sunderflame pour la charger jusqu'à trois fois. Elle fait d'énormes dégâts aux ennemis gelés : associe-la à une lame de gel, Freezing Chaos en tête.",
+    "Dès le niveau 15, réponds à une attaque ennemie avec Sweeping Slash. Le choc remplit Blade Force, et la jauge pleine augmente tes dégâts pendant 25 secondes.",
+    "Tempest Wheel (niveau 25) dépense tout Blade Force. Garde-la pour la fin du bonus, pas pour le début."
+   ]
+  }
+ }
+}

@@ -289,7 +289,8 @@
   "colLevel": "等级",
   "colSkill": "技能",
   "skillsNote": "技能名称为游戏英文版写法。",
-  "noSkills": "此武器暂无强化技能资料。"
+  "noSkills": "此武器暂无强化技能资料。",
+  "bell": "最近的钟：{name}。"
  },
  "bb": {
   "h": "{name} 最佳配装",
@@ -311,5 +312,13 @@
   "q5": "{from} 怎么铸魂（Soul Temper）？",
   "a5": "把 {from} 带给 {area} 的 {npc}{mats}，即可获得 {name}。",
   "m5": "（材料：{mats}）"
+ },
+ "hub": {
+  "title": "InkBuilds：动作 RPG 免费配装器",
+  "desc": "Phantom Blade Zero 与卧龙2的免费同人配装器。无需注册，配装可用链接分享。",
+  "intro": "免费的同人配装器。无需注册，每套配装都能用链接分享。",
+  "all": "全部配装器",
+  "pbz": "52 件武器的属性、获取地点与配装",
+  "wl2": "在 2027 年 3 月 4 日发售前规划配装"
  }
 }

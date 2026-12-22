@@ -32,7 +32,8 @@
      25,
      "Baishan's Divine Favor"
     ]
-   ]
+   ],
+   "bell": "Training Grounds"
   },
   "fiend-saws": {
    "obtain": {
@@ -63,7 +64,8 @@
      30,
      "Corrosion Burst Lv. 3"
     ]
-   ]
+   ],
+   "bell": "Black Serpent House"
   },
   "parting-hooks": {
    "obtain": {
@@ -93,7 +95,8 @@
      25,
      "Divine Beast Bind"
     ]
-   ]
+   ],
+   "bell": "Pangzhen Docks"
   },
   "sanguine-twin": {
    "obtain": {
@@ -122,7 +125,8 @@
      25,
      "Blades at Will"
     ]
-   ]
+   ],
+   "bell": "First Meeting with Yu'er"
   },
   "seamless-death": {
    "obtain": {
@@ -151,7 +155,8 @@
      25,
      "Afterimage Feint"
     ]
-   ]
+   ],
+   "bell": "Puppet Cell"
   },
   "shadowless-edge": {
    "obtain": {
@@ -218,7 +223,8 @@
      25,
      "Heart-Rending Strike"
     ]
-   ]
+   ],
+   "bell": "White Serpent House"
   },
   "the-ladys-fan": {
    "obtain": {
@@ -247,7 +253,8 @@
      25,
      "Master of the Arcane"
     ]
-   ]
+   ],
+   "bell": "The Fallen Dream"
   },
   "white-serpent-and-crimson-viper": {
    "obtain": {
@@ -295,7 +302,7 @@
    "obtain": {
     "t": "boss",
     "boss": "Yucong No. 34 Twisted Puppet",
-    "area": "Mirage Estate"
+    "area": "Crimson Forest"
    },
    "surge": "Chaos Erosion",
    "unblockable": true,
@@ -318,7 +325,8 @@
      25,
      "Blackflame Whirlwind"
     ]
-   ]
+   ],
+   "bell": "Threadbound Great Tree"
   },
   "infernal-rouge": {
    "obtain": {
@@ -366,7 +374,8 @@
      25,
      "Frenzied Blood Blade"
     ]
-   ]
+   ],
+   "bell": "Rustblade Pavilion"
   },
   "sanguine": {
    "obtain": {
@@ -422,7 +431,8 @@
      25,
      "Serpentine Precision"
     ]
-   ]
+   ],
+   "bell": "The Confinement"
   },
   "the-fanatics-broken-blade": {
    "obtain": {
@@ -452,7 +462,8 @@
      25,
      "A Strong Drink"
     ]
-   ]
+   ],
+   "bell": "Pangzhen Bridge Overlook"
   },
   "tianxuan-bronze-sword": {
    "obtain": {
@@ -482,7 +493,8 @@
      25,
      "All Things Converge"
     ]
-   ]
+   ],
+   "bell": "The Lady Grounds"
   },
   "wild-oriole-sword": {
    "obtain": {
@@ -511,7 +523,8 @@
      25,
      "Lingering Mark"
     ]
-   ]
+   ],
+   "bell": "Black Serpent House"
   },
   "wooden-sanguine": {
    "obtain": {
@@ -551,7 +564,8 @@
      25,
      "Conquering Slash"
     ]
-   ]
+   ],
+   "bell": "Marketplace"
   },
   "blazing-edge": {
    "obtain": {
@@ -618,7 +632,8 @@
      25,
      "Elimination"
     ]
-   ]
+   ],
+   "bell": "The Last Chance"
   },
   "crescent-blade": {
    "obtain": {
@@ -647,7 +662,8 @@
      25,
      "Unstoppable Force"
     ]
-   ]
+   ],
+   "bell": "Training Grounds"
   },
   "juggernaut": {
    "obtain": {
@@ -676,7 +692,8 @@
      25,
      "Annihilating Slash"
     ]
-   ]
+   ],
+   "bell": "Commander's Platform"
   },
   "outlaw-warblade": {
    "obtain": {
@@ -701,7 +718,8 @@
      25,
      "Blood Arrow"
     ]
-   ]
+   ],
+   "bell": "Outlaw Trap"
   },
   "sanguine-reach": {
    "obtain": {
@@ -730,7 +748,8 @@
      25,
      "Tempest Wheel"
     ]
-   ]
+   ],
+   "bell": "Outpost"
   },
   "scarlet-wraithblade": {
    "obtain": {
@@ -759,13 +778,14 @@
      30,
      "Hidden Thorns Lv. 3"
     ]
-   ]
+   ],
+   "bell": "Flesh Lily Fields"
   },
   "whiteshadow": {
    "obtain": {
     "t": "boss",
     "boss": "Blizzard Blademaster",
-    "area": "Mountain of Imprisonment"
+    "area": "Meigu Lake"
    },
    "surge": "White Shadow's Frosthowl",
    "unblockable": false,
@@ -788,7 +808,8 @@
      25,
      "Frostspike Finisher"
     ]
-   ]
+   ],
+   "bell": "Whiteshadow's Fall"
   },
   "bastion": {
    "obtain": {
@@ -818,7 +839,8 @@
      25,
      "Swift Deployment"
     ]
-   ]
+   ],
+   "bell": "Young Master Lan's Hideout"
   },
   "flaming-mane": {
    "obtain": {
@@ -849,7 +871,8 @@
      25,
      "Twin Fireballs"
     ]
-   ]
+   ],
+   "bell": "South Town Pond"
   },
   "flying-guillotine": {
    "obtain": {
@@ -878,17 +901,21 @@
      25,
      "Soul-Seizing Reaping"
     ]
-   ]
+   ],
+   "bell": "Puppet Cell"
   },
   "heartrend-pipa": {
    "obtain": {
-    "t": "unknown"
+    "t": "boss",
+    "boss": "Yuzan, No. 3 Musician Puppet",
+    "area": "Village of Lu"
    },
    "surge": null,
    "unblockable": false,
    "status": null,
    "unique": null,
-   "skills": []
+   "skills": [],
+   "bell": "Puppet Testing Grounds"
   },
   "you-loongs-deluge": {
    "obtain": {
@@ -917,7 +944,8 @@
      25,
      "Twin Water Cannons"
     ]
-   ]
+   ],
+   "bell": "Lion Dance Hall"
   },
   "bashpole": {
    "obtain": {
@@ -946,7 +974,8 @@
      25,
      "Follow-Through"
     ]
-   ]
+   ],
+   "bell": "Main Encampment Gate"
   },
   "dread-axe": {
    "obtain": {
@@ -976,7 +1005,8 @@
      25,
      "Crushing Force"
     ]
-   ]
+   ],
+   "bell": "The Axemaster's Fall"
   },
   "tiger-cannon": {
    "obtain": {
@@ -1005,7 +1035,8 @@
      25,
      "Tooth for Tooth"
     ]
-   ]
+   ],
+   "bell": "Perfect Vessel Pond"
   },
   "war-wagon": {
    "obtain": {
@@ -1036,7 +1067,8 @@
      25,
      "Earthshaking Slam"
     ]
-   ]
+   ],
+   "bell": "Frozen Lake Dock"
   },
   "wolfjaw": {
    "obtain": {
@@ -1065,7 +1097,8 @@
      25,
      "Heart-Piercing Wolf"
     ]
-   ]
+   ],
+   "bell": "Zhang's Hideout (Pangzhen)"
   },
   "fire-meteor": {
    "obtain": {
@@ -1094,7 +1127,8 @@
      25,
      "Phosphor Cyclone"
     ]
-   ]
+   ],
+   "bell": "Jingyang Hall"
   },
   "hunters-chain-sickle": {
    "obtain": {
@@ -1123,7 +1157,8 @@
      30,
      "Relentless Pursuit Lv. 3"
     ]
-   ]
+   ],
+   "bell": "Great Waterfall"
   },
   "ink-cut": {
    "obtain": {
@@ -1152,7 +1187,8 @@
      25,
      "Ink Piercer"
     ]
-   ]
+   ],
+   "bell": "Cavern Passage"
   },
   "iron-gauntlets": {
    "obtain": {
@@ -1181,7 +1217,8 @@
      30,
      "Fist Focus Unbound Lv. 3"
     ]
-   ]
+   ],
+   "bell": "Crimson Forest Sha-Chi Tower 6th Floor"
   },
   "thunder-spear": {
    "obtain": {
@@ -1210,7 +1247,8 @@
      25,
      "Thunder Descends"
     ]
-   ]
+   ],
+   "bell": "Ancestral Shrine Square"
   },
   "feather-bow": {
    "obtain": {
@@ -1240,7 +1278,8 @@
      30,
      "Hundred-Pace Pierce Lv. 3"
     ]
-   ]
+   ],
+   "bell": "Outpost"
   },
   "flying-dagger": {
    "obtain": {
@@ -1270,7 +1309,8 @@
      25,
      "Windborne Step"
     ]
-   ]
+   ],
+   "bell": "Thieves' Camp"
   },
   "goldblaze": {
    "obtain": {
@@ -1300,7 +1340,8 @@
      25,
      "Firelock Step - Back"
     ]
-   ]
+   ],
+   "bell": "Zhang's Hideout (Pangzhen)"
   },
   "loong-trident": {
    "obtain": {
@@ -1329,7 +1370,8 @@
      25,
      "Loong Step - Back"
     ]
-   ]
+   ],
+   "bell": "Blackwater Crew Dock"
   },
   "one-eyed-bow": {
    "obtain": {
@@ -1358,7 +1400,8 @@
      25,
      "Thousand-Eyed Gaze"
     ]
-   ]
+   ],
+   "bell": "One-Eyed Isle Dock"
   },
   "inanis-radiant-fan": {
    "obtain": {
@@ -1417,7 +1460,8 @@
      25,
      "Backlash"
     ]
-   ]
+   ],
+   "bell": "Smuggler's Tunnel Entrance"
   },
   "puppeteers-bell": {
    "obtain": {
@@ -1446,7 +1490,8 @@
      25,
      "Mindless Impact"
     ]
-   ]
+   ],
+   "bell": "Broken Puppet Pit Bottom"
   },
   "swordsmans-summon": {
    "obtain": {
@@ -1475,7 +1520,8 @@
      25,
      "Overwhelming Force"
     ]
-   ]
+   ],
+   "bell": "Tower Rear Exit"
   }
  }
 }

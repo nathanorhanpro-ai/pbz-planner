@@ -289,7 +289,8 @@
   "colLevel": "Stufe",
   "colSkill": "Fähigkeit",
   "skillsNote": "Fähigkeitsnamen wie in der englischen Spielversion.",
-  "noSkills": "Für diese Waffe sind keine Fähigkeiten verzeichnet."
+  "noSkills": "Für diese Waffe sind keine Fähigkeiten verzeichnet.",
+  "bell": "Nächste Glocke: {name}."
  },
  "bb": {
   "h": "Bester Build für {name}",
@@ -311,5 +312,13 @@
   "q5": "Wie führe ich das Soul Tempering von {from} durch?",
   "a5": "Bring {from} zu {npc} in {area}{mats}, um {name} zu erhalten.",
   "m5": " mit {mats}"
+ },
+ "hub": {
+  "title": "InkBuilds: kostenlose Build Planner für Action-RPGs",
+  "desc": "Kostenlose Build Planner von einem Fan für Phantom Blade Zero und Wo Long 2: Wings of Ember. Ohne Konto, jeder Build per Link teilbar.",
+  "intro": "Kostenlose Build Planner von einem Fan. Ohne Konto, jeder Build lässt sich per Link teilen.",
+  "all": "Alle Planner",
+  "pbz": "52 Waffen mit Werten, Fundorten und Builds",
+  "wl2": "Plane deinen Build vor dem Start am 4. März 2027"
  }
 }

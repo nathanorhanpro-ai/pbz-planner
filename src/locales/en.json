@@ -289,7 +289,8 @@
   "colLevel": "Level",
   "colSkill": "Skill",
   "skillsNote": "Skill names as shown in the English version of the game.",
-  "noSkills": "No upgrade skills listed for this weapon."
+  "noSkills": "No upgrade skills listed for this weapon.",
+  "bell": "Nearest bell: {name}."
  },
  "bb": {
   "h": "Best build for {name}",
@@ -311,5 +312,13 @@
   "q5": "How do I Soul Temper {from}?",
   "a5": "Bring {from} to {npc} in {area}{mats} to turn it into {name}.",
   "m5": " with {mats}"
+ },
+ "hub": {
+  "title": "InkBuilds: Free Build Planners for Action RPGs",
+  "desc": "Free fan-made build planners for Phantom Blade Zero and Wo Long 2: Wings of Ember. No account, every build shares with a link.",
+  "intro": "Free, fan-made build planners. No account needed, and every build shares with a link.",
+  "all": "All planners",
+  "pbz": "52 weapons with stats, locations and builds",
+  "wl2": "Plan your build before the March 4, 2027 launch"
  }
 }

@@ -289,7 +289,8 @@
   "colLevel": "Cấp",
   "colSkill": "Kỹ năng",
   "skillsNote": "Tên kỹ năng theo bản tiếng Anh của game.",
-  "noSkills": "Vũ khí này không có kỹ năng nâng cấp nào trong danh sách."
+  "noSkills": "Vũ khí này không có kỹ năng nâng cấp nào trong danh sách.",
+  "bell": "Chuông gần nhất: {name}."
  },
  "bb": {
   "h": "Build tốt nhất cho {name}",
@@ -311,5 +312,13 @@
   "q5": "Làm sao để Soul Temper {from}?",
   "a5": "Mang {from} đến {npc} ở {area}{mats} để nhận {name}.",
   "m5": " cùng {mats}"
+ },
+ "hub": {
+  "title": "InkBuilds: build planner miễn phí cho game RPG hành động",
+  "desc": "Build planner miễn phí do fan làm cho Phantom Blade Zero và Wo Long 2: Wings of Ember. Không cần tài khoản, chia sẻ build bằng liên kết.",
+  "intro": "Build planner miễn phí do fan làm. Không cần tài khoản, mọi build đều chia sẻ được bằng liên kết.",
+  "all": "Tất cả planner",
+  "pbz": "52 vũ khí kèm chỉ số, vị trí và build",
+  "wl2": "Lên build trước ngày phát hành 4/3/2027"
  }
 }

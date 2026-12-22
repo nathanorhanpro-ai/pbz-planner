@@ -289,7 +289,8 @@
   "colLevel": "Niveau",
   "colSkill": "Compétence",
   "skillsNote": "Noms des compétences tels qu'affichés dans la version anglaise du jeu.",
-  "noSkills": "Aucune compétence d'amélioration recensée pour cette arme."
+  "noSkills": "Aucune compétence d'amélioration recensée pour cette arme.",
+  "bell": "Cloche la plus proche : {name}."
  },
  "bb": {
   "h": "Meilleur build pour {name}",
@@ -311,5 +312,13 @@
   "q5": "Comment tremper (Soul Temper) {from} ?",
   "a5": "Apporte {from} à {npc}, à {area}{mats}, pour obtenir {name}.",
   "m5": ", avec {mats}"
+ },
+ "hub": {
+  "title": "InkBuilds : des build planners gratuits pour les action-RPG",
+  "desc": "Des build planners de fan gratuits pour Phantom Blade Zero et Wo Long 2: Wings of Ember. Sans compte, chaque build se partage avec un lien.",
+  "intro": "Des build planners gratuits, faits par un fan. Sans compte, et chaque build se partage avec un lien.",
+  "all": "Tous les planners",
+  "pbz": "52 armes avec stats, emplacements et builds",
+  "wl2": "Prépare ton build avant la sortie du 4 mars 2027"
  }
 }

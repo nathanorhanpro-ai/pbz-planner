@@ -14,6 +14,13 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const CHANGELOG = JSON.parse(read("data/changelog.json")), COMMUNITY = JSON.parse(read("data/community.json")), CSS = read("src/style.css"), PLANNER = read("src/planner.html"), LOGIC = read("src/logic.js");
 const SITE = JSON.parse(read("data/site.json"));
 const DETAILS = existsSync(join(root, "data/weapon-details-2026-11-19.json")) ? JSON.parse(read("data/weapon-details-2026-11-19.json")).weapons : {};
+const TIPS = JSON.parse(read("data/tips.json"));
+// Conseils de jeu (anglais et français) sur les armes les plus cherchées, avec les guides qui les ont inspirés.
+const tipsHtml = (T, it) => {
+  const t = TIPS.tips[it.id], fr = T.lang.code === "fr", xs = t && t[T.lang.code];
+  if (!xs) return "";
+  return `<section class="wsec band"><div class="inner"><h2>${fr ? "Comment utiliser" : "How to use"} ${esc(it.name)}</h2><ul class="advice tips">${xs.map((x) => `<li>${esc(fr ? frNb(x) : x)}</li>`).join("")}</ul><p class="trust">${fr ? "D'après" : "Based on"} ${t.src.map((k) => TIPS.sources[k]).map(([n, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a>`).join(", ")}.</p></div></section>\n`;
+};
 const FX30 = existsSync(join(root, "data/fextralife-2026-11-11.json")) ? JSON.parse(read("data/fextralife-2026-11-11.json")).weapons : {};
 // Sur Vercel, l'adresse de production est fournie au build : pas besoin de la coder en dur.
 if (!SITE.siteUrl && process.env.VERCEL_PROJECT_PRODUCTION_URL) SITE.siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
@@ -131,7 +138,7 @@ const igBanner = (T) => {
   const lang = IG_LANGS.includes(T.lang.code) ? T.lang.code : "en";
   return `<div class="ig-wrap"><small class="aff">${esc(T.ui.affiliate)}</small><div class="ig-banner"></div></div><script>window.igBannerConfig = { lang: ${JSON.stringify(lang)}, igr: ${JSON.stringify(igr)}, banners: ["ig-banner"] };</script><script>(() => { const w = document.currentScript.previousElementSibling.previousElementSibling, go = () => { const s = document.createElement("script"); s.src = "https://www.instant-gaming.com/api/banner/partner/loader.js"; document.body.appendChild(s); }; if (!("IntersectionObserver" in window)) return go(); const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: "300px" }); o.observe(w); })();</script>`;
 };
-const footer = (T, base = "") => `<footer class="band"><div class="inner"><p>${esc(T.footer.sources)}</p><p>${esc(T.footer.disclaimer)}</p><p>${patchLink(T, base)} · ${aboutLink(T, base)} · <a href="${base}${legalPath(T.lang.code)}">${esc(T.footer.legal)}</a>${SITE.reportUrl ? ` · <a href="${esc(reportHref("", T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}${SITE.support ? ` · <a href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : ""}${SITE.affiliate ? ` · <a href="${esc(SITE.affiliate)}" rel="sponsored noopener" target="_blank">${esc(T.ui.buyGame)}</a> <small>(${esc(T.ui.affiliate)})</small>` : ""}</p></div></footer>`;
+const footer = (T, base = "") => `<footer class="band"><div class="inner"><p>${esc(T.footer.sources)}</p><p>${esc(T.footer.disclaimer)}</p><p><a href="${base}${PREFIX[T.lang.code]}games/index.html">${esc(T.hub.all)}</a> · ${patchLink(T, base)} · ${aboutLink(T, base)} · <a href="${base}${legalPath(T.lang.code)}">${esc(T.footer.legal)}</a>${SITE.reportUrl ? ` · <a href="${esc(reportHref("", T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}${SITE.support ? ` · <a href="${esc(SITE.support)}" rel="noopener" target="_blank">${esc(T.ui.support)}</a>` : ""}${SITE.affiliate ? ` · <a href="${esc(SITE.affiliate)}" rel="sponsored noopener" target="_blank">${esc(T.ui.buyGame)}</a> <small>(${esc(T.ui.affiliate)})</small>` : ""}</p></div></footer>`;
 const legalBody = (lang, updated) => LEGAL[lang]
   .replaceAll("{{UPDATED}}", esc(updated)).replaceAll("{{HOST_NAME}}", esc(SITE.host.name))
   .replaceAll("{{HOST_ADDRESS}}", esc(SITE.host.address)).replaceAll("{{HOST_URL}}", esc(SITE.host.url))
@@ -190,6 +197,7 @@ function detailsHtml(g, T, L, it, base) {
   const v = { boss: `<b>${esc(ob.boss || "")}</b>`, npc: `<b>${esc(ob.npc || "")}</b>`, quest: `<b>${esc(ob.quest || "")}</b>`, spot: esc(ob.spot || ""), area, n: ob.treasures, from: ob.frm ? link(ob.frm) : "", mats: (ob.mats || []).map(esc).join(", ") };
   const E = (s) => esc(s).replace(/\{(\w+)\}/g, "{$1}");
   let how = F(E(ob.t === "npc" && ob.repair ? D.repair : ob.t === "start" && ob.prologue ? D.prologue : D[ob.t]), v);
+  if (d.bell && D.bell) how += " " + F(E(D.bell), { name: `<b>${esc(d.bell)}</b>` });
   if (ob.treasures) how += F(E(D.treasures), v);
   if (ob.spot && ob.t !== "rack") how += F(E(D.spot), v);
   if (ob.story) how += E(D.story);
@@ -295,7 +303,7 @@ function weaponPage(g, T, L, it, base) {
     <div class="equip"><a class="btn" href="${planner}#W-${it.id}">${esc(T.ui.openInPlanner)}</a>${SITE.reportUrl ? `<a class="btn ghost" href="${esc(reportHref(it.name, T.lang.code))}" rel="noopener" target="_blank">${esc(T.ui.report)}</a>` : ""}</div>
   </div>
 </div></section>
-${detailsHtml(g, T, L, it, base)}${(() => { const b = bestBuild(g, L, it); if (!b || !T.bb) return ""; return `<section class="wsec band"><div class="inner"><h2>${esc(fill(T.bb.h, { name: it.name }))}</h2><p>${esc(fill(T.bb.intro, { name: it.name, stage: T.stages[it.stage || "late"] }))}</p><div class="cards build-cards">${b.picks.map(([o, why]) => `<a class="mini${o.id === it.id ? " core" : ""}" href="${wHref(o)}">${img(o, "thumbs")}<span>${esc(o.name)}</span><small>${esc(T.kinds[o.kind])} · ${esc(T.types[o.type])}</small><small class="why">${esc(T.bb[why])}</small></a>`).join("")}</div><div class="equip"><a class="btn" href="${planner}${b.hash}">${esc(T.bb.open)}</a></div></div></section>`; })()}${ranks ? `<section class="wsec band"><div class="inner"><h2>${esc(T.ui.ranksTitle)}</h2><ul class="advice">${ranks}</ul></div></section>` : ""}
+${tipsHtml(T, it)}${detailsHtml(g, T, L, it, base)}${(() => { const b = bestBuild(g, L, it); if (!b || !T.bb) return ""; return `<section class="wsec band"><div class="inner"><h2>${esc(fill(T.bb.h, { name: it.name }))}</h2><p>${esc(fill(T.bb.intro, { name: it.name, stage: T.stages[it.stage || "late"] }))}</p><div class="cards build-cards">${b.picks.map(([o, why]) => `<a class="mini${o.id === it.id ? " core" : ""}" href="${wHref(o)}">${img(o, "thumbs")}<span>${esc(o.name)}</span><small>${esc(T.kinds[o.kind])} · ${esc(T.types[o.type])}</small><small class="why">${esc(T.bb[why])}</small></a>`).join("")}</div><div class="equip"><a class="btn" href="${planner}${b.hash}">${esc(T.bb.open)}</a></div></div></section>`; })()}${ranks ? `<section class="wsec band"><div class="inner"><h2>${esc(T.ui.ranksTitle)}</h2><ul class="advice">${ranks}</ul></div></section>` : ""}
 ${pairs.length ? `<section class="wsec band"><div class="inner"><h2>${esc(T.ui.pairs)}</h2><div class="cards">${pairs.map(card).join("")}</div></div></section>` : ""}
 ${same.length ? `<section class="wsec band"><div class="inner"><h2>${esc(fill(T.ui.sameType, { type: T.types[it.type].toLowerCase() }))}</h2><div class="cards">${same.map(dcard).join("")}</div></div></section>` : ""}
 ${(weaponFaq(g, T, L, it) || { html: "" }).html}
@@ -449,7 +457,7 @@ ${COMMUNITY.map((c) => `<section class="wsec band"><div class="inner"><h2>${esc(
       };
       return `<section class="band ghead"><div class="inner"><span class="kicker">${esc(T.pg.guides)}</span><h1>${esc(T.pg.tierH1)}</h1><p>${esc(T.pg.tierIntro)}</p></div></section>
 ${g.kinds.map(kindSec).join("\n")}
-<section class="wsec band"><div class="inner"><h2>${esc(T.pg.byType)}</h2>${typeLinks(base)}</div></section>`;
+${DUEL_LANGS.includes(lang) ? `<section class="wsec band"><div class="inner"><h2>${lang === "fr" ? "Tu hésites entre deux armes ?" : "Torn between two weapons?"}</h2><p class="guide-links">${DUELS.map((d) => `<a href="${base}${P}${duelRel(d)}">${esc(duelName(T, L, d))}</a>`).join(" · ")}</p></div></section>\n` : ""}<section class="wsec band"><div class="inner"><h2>${esc(T.pg.byType)}</h2>${typeLinks(base)}</div></section>`;
     });
     // Duels « A vs B » les plus cherchés.
     if (DUEL_LANGS.includes(lang)) for (const duel of DUELS) {
@@ -490,12 +498,28 @@ ${g.kinds.map(kindSec).join("\n")}
         jsonLd({ "@context": "https://schema.org", "@type": "WebApplication", name: "Wo Long 2 Build Planner", url: absUrl(lang, rel), applicationCategory: "GameApplication", operatingSystem: "Any", inLanguage: T.lang.locale, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description: W.desc }) + "\n" +
         `<style>\n${WLCSS.replaceAll("%BASE%", base)}</style>\n`;
       const langs = Object.values(LANGS).filter((L) => WT[L.lang.code]).map((L) => `<a href="${base}${PREFIX[L.lang.code]}${rel}" hreflang="${L.lang.code}"${L.lang.code === lang ? ' aria-current="true"' : ""}>${L.lang.name}</a>`).join("");
-      const foot = `${aboutLink(T, base)} · <a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a>`;
+      const foot = `<a href="${base}${P}games/index.html">${esc(T.hub.all)}</a> · ${aboutLink(T, base)} · <a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a>`;
       const body = wolongBody({ WL, W, T, lang, base, home: `${base}${P}${rel}`, langs, faq: { date, list: faq }, js: WLJS, foot, esc, fill, json });
       files[path] = page(T.lang.locale, hd, body);
     }
   }
   const FONTS = (base) => `${fontCss(base)}<style>\n${CSS}</style>\n`;
+  // Page InkBuilds : le seul endroit qui présente les deux jeux (les planners ne se citent pas entre eux).
+  {
+    const wlLangs = Object.keys(JSON.parse(read("src/locales-wolong2.json"))), rel = "games/index.html", hero = g.items.find((i) => i.id === "infernal-rouge");
+    for (const [lang, T] of Object.entries(LANGS)) {
+      const P = PREFIX[lang], path = `${P}${rel}`, base = depthBase(path), H = T.hub, wl = `${base}${wlLangs.includes(lang) ? P : ""}wo-long-2/index.html`;
+      const links = [["builds/index.html", T.nav.builds], ["tier-list/index.html", T.nav.tier], ["locations/index.html", T.nav.locations]].map(([h, t]) => `<a href="${base}${P}${h}">${esc(t)}</a>`).join("");
+      const hd = `<title>${esc(H.title)}</title>\n<meta name="description" content="${esc(H.desc)}">\n${headTags(rel, lang)}\n${ogTags(H.title, H.desc, "planner.jpg", rel, lang).replace("Phantom Blade Zero Build Planner", "InkBuilds")}\n` +
+        jsonLd({ "@context": "https://schema.org", "@type": "WebSite", name: "InkBuilds", url: absUrl("en", "index.html") }) + `\n${FONTS(base)}`;
+      const lg = Object.values(LANGS).map((L) => `<a href="${base}${PREFIX[L.lang.code]}${rel}" hreflang="${L.lang.code}"${L.lang.code === lang ? ' aria-current="true"' : ""}>${L.lang.name}</a>`).join("");
+      files[path] = page(T.lang.locale, hd, `<header class="top band"><div class="inner"><span class="brand"><a href="${base}${P}${rel}">InkBuilds</a></span><details class="langs"><summary>${lang.toUpperCase()}</summary><div class="langs-menu">${lg}</div></details></div></header>
+<main class="ink band"><div class="inner"><h1>InkBuilds</h1><p class="ink-i">${esc(H.intro)}</p>
+<div class="ink-g"><a class="ink-t" href="${base}${P}index.html"><span class="ink-v"><img src="${base}assets/weapons/${hero.image}" alt=""></span><b>Phantom Blade Zero</b><span>${esc(H.pbz)}</span></a><p class="ink-l">${links}</p></div>
+<div class="ink-g wl"><a class="ink-t" href="${wl}"><span class="ink-v" lang="zh" aria-hidden="true">臥龍</span><b>Wo Long 2: Wings of Ember</b><span>${esc(H.wl2)}</span></a></div>
+</div></main><footer class="band"><div class="inner"><p>${aboutLink(T, base)} · <a href="${base}${legalPath(lang)}">${esc(T.footer.legal)}</a></p></div></footer>`);
+    }
+  }
   for (const lang of Object.keys(LEGAL)) {
     const T = LANGS[lang], path = legalPath(lang), base = depthBase(path);
     const hd = `<title>${esc(T.footer.legal)} · Phantom Blade Zero Build Planner</title>\n<meta name="robots" content="noindex">\n${FONTS(base)}`;

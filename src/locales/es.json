@@ -289,7 +289,8 @@
   "colLevel": "Nivel",
   "colSkill": "Habilidad",
   "skillsNote": "Nombres de habilidades tal como aparecen en la versión inglesa del juego.",
-  "noSkills": "No hay habilidades de mejora registradas para esta arma."
+  "noSkills": "No hay habilidades de mejora registradas para esta arma.",
+  "bell": "Campana más cercana: {name}."
  },
  "bb": {
   "h": "Mejor build para {name}",
@@ -311,5 +312,13 @@
   "q5": "¿Cómo templar (Soul Temper) {from}?",
   "a5": "Lleva {from} a {npc} en {area}{mats} para convertirla en {name}.",
   "m5": " con {mats}"
+ },
+ "hub": {
+  "title": "InkBuilds: planificadores de builds gratis para RPG de acción",
+  "desc": "Planificadores de builds gratuitos hechos por un fan para Phantom Blade Zero y Wo Long 2: Wings of Ember. Sin cuenta, cada build se comparte con un enlace.",
+  "intro": "Planificadores de builds gratuitos, hechos por un fan. Sin cuenta, y cada build se comparte con un enlace.",
+  "all": "Todos los planificadores",
+  "pbz": "52 armas con estadísticas, ubicaciones y builds",
+  "wl2": "Prepara tu build antes del lanzamiento del 4 de marzo de 2027"
  }
 }
