@@ -62,6 +62,7 @@
   "missing": "データなし"
  },
  "ui": {
+  "epee": ["斬って入る", "スキップ"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "武器を選ぼう",
   "all": "すべて",

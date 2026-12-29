@@ -62,6 +62,7 @@
   "missing": "Chiffres inconnus"
  },
  "ui": {
+  "epee": ["Tranche pour entrer", "Passer"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "Choisis tes armes",
   "all": "Toutes",

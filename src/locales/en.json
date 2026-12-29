@@ -62,6 +62,7 @@
   "missing": "No numbers yet"
  },
  "ui": {
+  "epee": ["Slice to enter", "Skip"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "Pick your weapons",
   "all": "All",

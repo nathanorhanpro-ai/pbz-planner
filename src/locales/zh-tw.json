@@ -62,6 +62,7 @@
   "missing": "暫無資料"
  },
  "ui": {
+  "epee": ["揮劍入內", "跳過"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "挑選你的武器",
   "all": "全部",

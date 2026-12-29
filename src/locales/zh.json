@@ -62,6 +62,7 @@
   "missing": "暂无数据"
  },
  "ui": {
+  "epee": ["挥剑入内", "跳过"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "挑选你的武器",
   "all": "全部",

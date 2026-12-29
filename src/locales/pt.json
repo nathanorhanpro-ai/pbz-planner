@@ -62,6 +62,7 @@
   "missing": "Sem números ainda"
  },
  "ui": {
+  "epee": ["Corte para entrar", "Pular"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "Escolha suas armas",
   "all": "Todas",

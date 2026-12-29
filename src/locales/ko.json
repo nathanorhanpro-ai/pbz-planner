@@ -62,6 +62,7 @@
   "missing": "수치 없음"
  },
  "ui": {
+  "epee": ["베어서 입장", "건너뛰기"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "무기를 고르세요",
   "all": "전체",

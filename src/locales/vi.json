@@ -62,6 +62,7 @@
   "missing": "Chưa có số liệu"
  },
  "ui": {
+  "epee": ["Chém để vào", "Bỏ qua"],
   "arsenalKicker": "KHO VŨ KHÍ",
   "arsenalTitle": "Chọn vũ khí",
   "all": "Tất cả",

@@ -57,6 +57,33 @@ function validate(g) {
 }
 
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0d'/%3E%3Cpath d='M32 6 L40 32 L32 58 L24 32 Z' fill='%23c0313a'/%3E%3Cpath d='M32 6 L32 58' stroke='%23c9a45c' stroke-width='2'/%3E%3C/svg%3E";
+// Entrée à l'épée (accueil du planner) : une fois par jour et par visiteur, toujours depuis /games/. Jamais sur un lien de build partagé,
+// ni si le visiteur a demandé moins d'animations ou économise ses données. Pour la revoir : ajouter #sword à l'adresse.
+const EPEE = read("src/epee.js"), EPEE_FILE = `assets/epee.${createHash("sha1").update(EPEE).digest("hex").slice(0, 8)}.js`;
+const intro = (T, base) => `<style>
+html.epee { overflow: hidden; } html.epee-open { overflow: auto; }
+html.epee:not(.epee-open)::after { content: ""; position: fixed; inset: 0; z-index: 2147483647; background: #050506; }
+.epee-box { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; color: var(--ink); }
+.epee-box canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
+.epee-hint { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 14px; letter-spacing: .12em; color: #cfc8bb; pointer-events: none; opacity: 0; animation: epee-in .8s 1.5s forwards; }
+.epee-hint:lang(th) { letter-spacing: 0; }
+.epee-skip { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); min-height: 44px; padding: 0 16px; border: 0; background: none; color: #cfc8bb; font-size: 14px; cursor: pointer; }
+.epee-skip:hover { color: #fff; } .epee-box.go .epee-hint, .epee-box.go .epee-skip { visibility: hidden; }
+@keyframes epee-in { to { opacity: 1; } }
+</style>
+<script>(() => { try {
+  const force = location.hash === "#sword", ref = document.referrer.split(/[?#]/)[0], here = ref.startsWith(location.origin + "/"), hub = here && /\\/games\\/(index\\.html)?$/.test(ref), K = "pbz-epee";
+  const nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+  if (!force) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection || {}).saveData || location.hash || /[?&]vs=/.test(location.search) || nav === "back_forward" || (here && !hub)) return;
+    if (!(hub && nav === "navigate") && Date.now() - (+localStorage.getItem(K) || 0) < 864e5) return;
+  }
+  localStorage.setItem(K, Date.now());
+  const h = document.documentElement, s = document.createElement("script"), off = () => h.classList.remove("epee");
+  h.classList.add("epee"); window.EPEE = { hint: ${JSON.stringify(T.ui.epee[0])}, skip: ${JSON.stringify(T.ui.epee[1])} };
+  s.src = "${base}${EPEE_FILE}"; s.onerror = off; document.head.append(s); setTimeout(() => { if (!window.EPEE.on) { window.EPEE.late = true; off(); } }, 3000);
+} catch (_) { document.documentElement.classList.remove("epee"); } })();</script>
+`;
 // Polices hébergées sur le site (OFL) : pas d'appel à Google Fonts.
 const FONT_FACES = read("src/fonts.css");
 const fontCss = (base) => `<style>\n${FONT_FACES.replaceAll("%BASE%", base)}</style>\n`;
@@ -334,7 +361,7 @@ for (const f of games) {
     const plannerBody = PLANNER
       .replace(/\{\{t\.(\w+)\.(\w+)\}\}/g, (_, a, b) => esc(T[a][b]))
       .replace("{{TITLE}}", esc(meta(T.meta.plannerTitle))).replace("{{DESCRIPTION}}", esc(meta(T.meta.plannerDesc))).replace("{{LEDE}}", esc(meta(T.meta.plannerDesc)))
-      .replace("{{HEAD}}", () => headTags("index.html", lang) + "\n" + (L.byId[L.DEFAULT[0]].image ? `<link rel="preload" as="image" href="${pBase}assets/weapons/${L.byId[L.DEFAULT[0]].image}" fetchpriority="high">\n` : "") + faq.ld + "\n" + jsonLd({ "@context": "https://schema.org", "@type": "WebApplication", name: "Phantom Blade Zero Build Planner", url: absUrl(lang, "index.html"), applicationCategory: "GameApplication", operatingSystem: "Any", inLanguage: T.lang.locale, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description: meta(T.meta.plannerDesc) }) + "\n" + ogTags(meta(T.meta.plannerTitle), meta(T.meta.plannerDesc), "planner.jpg", "index.html", lang))
+      .replace("{{HEAD}}", () => intro(T, pBase) + headTags("index.html", lang) + "\n" + (L.byId[L.DEFAULT[0]].image ? `<link rel="preload" as="image" href="${pBase}assets/weapons/${L.byId[L.DEFAULT[0]].image}" fetchpriority="high">\n` : "") + faq.ld + "\n" + jsonLd({ "@context": "https://schema.org", "@type": "WebApplication", name: "Phantom Blade Zero Build Planner", url: absUrl(lang, "index.html"), applicationCategory: "GameApplication", operatingSystem: "Any", inLanguage: T.lang.locale, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description: meta(T.meta.plannerDesc) }) + "\n" + ogTags(meta(T.meta.plannerTitle), meta(T.meta.plannerDesc), "planner.jpg", "index.html", lang))
       .replace("{{CSS}}", () => CSS)
       .replace("{{FONTS}}", () => fontCss(pBase))
       .replace("{{HEADER}}", () => sub(header(T, pBase, "index.html", `${pBase}${P}index.html`, g)))
@@ -556,6 +583,7 @@ ${DUEL_LANGS.includes(lang) ? `<section class="wsec band"><div class="inner"><h2
   const clean = process.env.CF_PAGES && !process.env.KEEP_INDEX ? (h) => h.replace(/href="([^"#?:]*?)index\.html(#[^"]*)?"/g, (m, dir, hash) => (dir === "" || dir.endsWith("/") ? `href="${dir || "./"}${hash || ""}"` : m)) : (h) => h;
   for (const [p, html] of Object.entries(files)) { mkdirSync(dirname(join(out, p)), { recursive: true }); writeFileSync(join(out, p), clean(html)); }
   cpSync(join(root, "assets"), join(out, "assets"), { recursive: true });
+  writeFileSync(join(out, EPEE_FILE), EPEE);
   if (existsSync(join(root, "static"))) cpSync(join(root, "static"), out, { recursive: true });
   if (SITE.siteUrl) {
     const u = SITE.siteUrl.replace(/\/$/, "");

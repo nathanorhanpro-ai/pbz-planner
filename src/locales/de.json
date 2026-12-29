@@ -62,6 +62,7 @@
   "missing": "Noch keine Werte"
  },
  "ui": {
+  "epee": ["Zum Eintreten zuschlagen", "Überspringen"],
   "arsenalKicker": "ARSENAL",
   "arsenalTitle": "Wähle deine Waffen",
   "all": "Alle",
