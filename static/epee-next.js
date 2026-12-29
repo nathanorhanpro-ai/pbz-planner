@@ -23,9 +23,9 @@
   const norm = (a) => mul(a, 1 / (hypot(a[0], a[1], a[2]) || 1)), lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
   let seed = 11; const R = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (seed / 2147483647) * (a - b); }; // hasard reproductible pour les modèles
   const rnd = (a = 1, b = 0) => b + random() * (a - b);
-  const progs = [];
+  const progs = [], SAFE = "#version 300 es\nprecision highp float;\nfloat P(float a,float b){ return pow(max(a,0.),b); } vec3 P(vec3 a,vec3 b){ return pow(max(a,vec3(0.)),b); }\n"; // pow() d'un nombre négatif = pixels morts sur certaines cartes
   const prog = (vs, fs) => {
-    const p = gl.createProgram(), sh = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, "#version 300 es\nprecision highp float;\n" + s); gl.compileShader(h); gl.attachShader(p, h); return h; });
+    const p = gl.createProgram(), sh = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, SAFE + s.replace(/\bpow\(/g, "P(")); gl.compileShader(h); gl.attachShader(p, h); return h; });
     gl.linkProgram(p); const o = { p, u: {}, sh }; progs.push(o); return o;
   };
   const link = () => { for (const o of progs) { if (!gl.getProgramParameter(o.p, gl.LINK_STATUS)) throw new Error(o.sh.map((h) => gl.getShaderInfoLog(h)).join("\n") + gl.getProgramInfoLog(o.p));
@@ -295,7 +295,7 @@
       vec3 L=normalize(vec3(-.6,.45,.66)), H=normalize(L+v); float D=max(dot(N,L),0.), th=dot(T,H), an=pow(max(1.-th*th,0.),24.), wv=.88+.24*n1(vec2(q.x*160.,q.y*900.)), bd=smoothstep(.1,.07,min(q.x,1.-q.x))*smoothstep(.02,.04,min(q.x,1.-q.x)); vec3 al=mix(vec3(.5,.012,.022),vec3(.95,.6,.22),bd*.85);
       vec3 c=al*(D*1.5+.1)*wv+mix(vec3(1.,.16,.12),vec3(1.,.8,.5),bd)*an*D*.75+vec3(1.6,.14,.05)*pow(1.-max(dot(N,v),0.),3.)*.5*uK+al*max(-dot(N,L),0.)*.35; o=vec4(c*uLit,1.); }`);
   const trail = prog(`layout(location=0) in vec3 a; layout(location=1) in vec3 t; uniform mat4 uP; out vec3 q; void main(){ q=t; gl_Position=uP*vec4(a,1.); }`, `
-    in vec3 q; out vec4 o; uniform sampler2D uS; void main(){ float g=1.-q.y, r=q.x, st=.25+1.3*texture(uS,vec2(r*.9,q.y*.05+.3)).g*texture(uS,vec2(r*3.7,q.y*.09)).r*1.6; float e=pow(r,2.2)*g*g*st*q.z; vec3 c=mix(vec3(.55,.02,.015),vec3(2.1,1.5,1.3),smoothstep(.25,1.05,r*g))*e; c+=vec3(9.,7.,6.)*smoothstep(.972,.995,r)*pow(g,1.6)*q.z*q.z; o=vec4(c,min(e*.12,.4)); }`);
+    in vec3 q; out vec4 o; uniform sampler2D uS; void main(){ float g=1.-q.y, r=q.x, st=.25+1.3*texture(uS,vec2(r*.9,q.y*.05+.3)).g*texture(uS,vec2(r*3.7,q.y*.09)).r*1.6; float e=pow(r,2.2)*g*g*st*q.z; vec3 c=mix(vec3(.55,.02,.015),vec3(1.5,.95,.8),smoothstep(.25,1.05,r*g))*e; c+=vec3(9.,7.,6.)*smoothstep(.972,.995,r)*pow(g,1.6)*q.z*q.z; o=vec4(c,min(e*.12,.4)); }`);
   const dust = prog(`layout(location=0) in vec2 a; layout(location=1) in vec2 t; layout(location=2) in vec4 c; layout(location=3) in float s; out vec2 q; out vec4 k; out float h; void main(){ q=t; k=c; h=s; gl_Position=vec4(a,0.,1.); }`, `
     in vec2 q; in vec4 k; in float h; out vec4 o; void main(){ float r=length(q), d=1.-smoothstep(h,1.,r); if(k.a>.01){ vec2 e=q+vec2(.35,-.4); o=vec4(k.rgb*d+vec3(.5,.42,.4)*exp(-dot(e,e)*26.)*d*k.a,k.a*d); } else o=vec4(k.rgb*d*d,0.); }`);
   const grade = prog(FULL, `in vec2 v; out vec4 o; uniform sampler2D uI,uB,uN; uniform float uCA,uA,uTime,uFl,uV; vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
@@ -307,7 +307,7 @@
   const CAM = 9, FOV = Math.tan(.262), VH = CAM * FOV; let A = 1, scale = X.scale || 1, SC, MA, B = [], RQ, RR, smokeT, sunT, landT, PV = new Float32Array(16), eye = [0, 0, CAM];
   const samples = () => (scale > .7 ? 4 : 2);
   function size() {
-    const W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight; let d = min(devicePixelRatio || 1, 2); d *= min(1, sqrt(2.1e6 / (W * H * d * d))) * scale;
+    const W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight; let d = min(devicePixelRatio || 1, 2); d *= min(1, sqrt(2.8e6 / (W * H * d * d))) * scale;
     cv.width = max(2, round(W * d)); cv.height = max(2, round(H * d)); A = cv.width / cv.height;
     [SC, MA, RQ, RR, ...B].forEach(free); const w = cv.width, h = cv.height, q = (n) => [max(2, round(w / n)), max(2, round(h / n))];
     SC = target(...q(1.18), { ms: samples() }); MA = target(w, h, { ms: samples() }); RQ = target(...q(4)); RR = target(...q(4)); B = [2, 4, 8, 16, 32, 64].map((n) => target(...q(n))); title(w, h);
@@ -391,7 +391,7 @@
   function draw(dt) {
     const h = hit < 0 ? -1 : now - hit, open = clamp((h - T.hold) / (T.open - T.hold)), eo = open * open * (1.7 - .7 * open), p = pose(now), b = basis(p), u = h < 0 ? 0 : min(1, cutU(h));
     const still = h < 0 ? 1 : 1 - ss(0, T.wind * .8, h), dol = 1 + .16 * (1 - ss(0, 2.6, now)) ** 2; camera([soft[0] * .42 * still, soft[1] * .22 * still, CAM * (hit < 0 ? dol : mix(dol, 1, 1 - still))], [0, 0, 0]);
-    const calm = h < 0 ? now : hit + min(h, .4) * .55 + max(0, h - .4) * .1, sun = ss(.1, 1.6, now), tip = world(b, [0, LEN, 0]), tl = h < 0 ? .5 * ss(.8, 1.6, now) : mix(.5, 1.4, ss(0, T.wind, h)) + (h > T.wind ? 7.5 * exp(-max(0, h - T.cut) * 6) : 0);
+    const calm = h < 0 ? now : hit + min(h, .4) * .55 + max(0, h - .4) * .1, sun = ss(.1, 1.6, now), tip = world(b, [0, LEN, 0]), tl = h < 0 ? .5 * ss(.8, 1.6, now) : mix(.5, 1.4, ss(0, T.wind, h)) + (h > T.wind ? 4.2 * exp(-max(0, h - T.cut) * 6) : 0);
     // une fois l'écran ouvert, le décor est figé : on ne le redessine plus
     if (!froze) { scene(now, sun, h, h > T.wind ? [(C[0] + D[0] * mix(-S0, S1, u)) * VH * 1.12, (C[1] + D[1] * mix(-S0, S1, u)) * VH * 1.12, -1.15] : add(tip, [0, -.8, -.6]), tl, calm); froze = open > 0; }
     const sw = now < 2.5 ? mix(-1.5, 1.6, ss(.7, 2.3, now)) : h > 0 ? mix(1.4, -1.4, ss(0, T.wind, h)) : 1.6 - ((now * .5) % 3.2), hold = h > T.wind ? ss(T.wind + .05, T.cut, h) : 0, sh = h > T.wind ? exp(-max(0, h - T.cut) * 9) * hold * .012 : 0;
