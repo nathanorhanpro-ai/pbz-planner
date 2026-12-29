@@ -109,27 +109,29 @@
 
   /* ---------- shaders ---------- */
   const NOISE = `uniform sampler2D uN; float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return textureLod(uN,(i+f+.5)/256.,0.).r; }
-    float fbm(vec2 p){ float a=0.,w=.5; for(int i=0;i<5;i++){ a+=w*n1(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.3; w*=.5; } return a; }`;
+    float fbN(vec2 p,int n){ float a=0.,w=.5; for(int i=0;i<n;i++){ a+=w*n1(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.3; w*=.5; } return a; } float fbm(vec2 p){ return fbN(p,4); }`;
   const back = prog(`layout(location=0) in vec2 a; out vec2 p; uniform float uA; void main(){ p=a*vec2(uA,1.); gl_Position=vec4(a,0.,1.); }`, `
     in vec2 p; out vec4 o; ${NOISE}
     uniform sampler2D uG,uT; uniform float uA,uTime,uSun,uTitle,uEyes,uCold,uTip,uLine,uOpen,uHeat,uZoom; uniform vec2 uC,uD,uM;
     vec3 scene(vec2 q){
       vec2 s=q/uZoom, par=uM*.03;
-      vec2 w=vec2(fbm(s*2.2+uTime*.05),fbm(s*2.2+9.-uTime*.04))-.5;
+      vec2 w=vec2(fbN(s*2.2+uTime*.05,3),fbN(s*2.2+9.-uTime*.04,3))-.5;
       float fog=fbm(s*1.3+w*1.6+vec2(uTime*.06,0.));
       vec3 c=mix(vec3(.02,.02,.024),vec3(.098,.088,.092),smoothstep(.3,.85,fog)*smoothstep(1.5,.1,length(s-vec2(0.,.1))*.8));
       // le soleil d'encre
       float R=min(.66,uA*.86); vec2 sc=s-vec2(0.,.2)-par*.4; float r=length(sc);
+      c+=vec3(.5,.07,.07)*exp(-max(r-R,0.)*3.6)*.36*uSun*(1.-smoothstep(.03,-.03,r-R));
+      if(r<R*1.12){
       float rough=(fbm(sc*7.+3.)-.5)*.1+(fbm(sc*22.)-.5)*.035;
       float burn=uSun*1.35-(r/R)*.85-(fbm(sc*5.+20.)-.5)*.7;
       float disc=smoothstep(.012,-.012,r-R+rough)*smoothstep(0.,.03,burn);
       float brush=fbm(vec2(r*30.,0.)+sc/max(r,.02)*1.7)*.55+fbm(sc*mat2(.8,.6,-.6,.8)*vec2(5.,22.))*.45;
       vec3 sun=mix(vec3(.42,.055,.07),vec3(.93,.17,.13),smoothstep(.25,.72,brush))*(1.12-.45*r/R);
-      c+=vec3(.5,.07,.07)*exp(-max(r-R,0.)*3.6)*.36*uSun*(1.-disc);
       c=mix(c,sun,disc*.96);
-      c+=vec3(1.,.5,.22)*smoothstep(.09,0.,abs(burn-.03))*step(r,R*1.02)*(1.-smoothstep(.8,1.,uSun))*1.3;
+      c+=vec3(1.,.5,.22)*smoothstep(.09,0.,abs(burn-.03))*step(r,R*1.02)*(1.-smoothstep(.8,1.,uSun))*1.3; }
       // le colosse, à contre-jour
       float gs=min(1.72,uA*2.3); vec2 gq=(s-par-vec2(0.,-.1))/gs; gq.y*=1.-.008*sin(uTime*1.3);
+      if(max(abs(gq.x),abs(gq.y))<.53&&uSun>.3){
       vec2 gu=gq+.5+(w*.012+(vec2(fbm(s*14.),fbm(s*14.+4.))-.5)*.011);
       float in01=step(0.,gu.x)*step(gu.x,1.)*step(gu.y,1.)*step(0.,gu.y);
       float a=texture(uG,gu).a*in01; float a2=texture(uG,gu+normalize(vec2(-gq.x,.18-gq.y)+1e-4)*.012).a*in01;
@@ -139,13 +141,13 @@
       c+=vec3(1.,.26,.16)*a*(1.-a2)*show*low*.75;
       vec2 e=vec2(abs(gq.x)-.029,gq.y-.196-abs(gq.x)*.28);
       float eye=exp(-dot(e*vec2(70.,190.),e*vec2(70.,190.))), halo=exp(-length(e)*26.);
-      c+=(vec3(1.,.78,.5)*eye*2.2+vec3(1.,.13,.06)*halo*.5)*uEyes;
+      c+=(vec3(1.,.78,.5)*eye*2.2+vec3(1.,.13,.06)*halo*.5)*uEyes; }
       // brume au premier plan, titre, grain
-      float mist=smoothstep(.35,-1.,s.y)*smoothstep(.25,.75,fbm(s*vec2(1.6,2.6)+w*2.+vec2(-uTime*.09,3.)));
-      c=mix(c,vec3(.06,.055,.06),mist*.72);
+      if(s.y<.35){ float mist=smoothstep(.35,-1.,s.y)*smoothstep(.25,.75,fbm(s*vec2(1.6,2.6)+w*2.+vec2(-uTime*.09,3.)));
+      c=mix(c,vec3(.06,.055,.06),mist*.72); }
       float t=texture(uT,vec2(q.x/uA,q.y)*.5+.5).a;
-      float ink=smoothstep(0.,.22,uTitle*1.25-fbm(q*5.+40.));
-      c=mix(c,vec3(.925,.9,.855)*(.84+.22*fbm(q*vec2(9.,14.))),t*ink*.97);
+      if(t>.002){ float ink=smoothstep(0.,.22,uTitle*1.25-fbm(q*5.+40.));
+      c=mix(c,vec3(.925,.9,.855)*(.84+.22*fbm(q*vec2(9.,14.))),t*ink*.97); }
       float v=1.-.42*dot(q/vec2(uA,1.),q/vec2(uA,1.))*.6; c*=v;
       float l=dot(c,vec3(.3,.59,.11)); c=mix(c,vec3(l)*vec3(.95,.98,1.06),uCold);
       return c+(textureLod(uN,gl_FragCoord.xy/256.+fract(uTime*7.31),0.).r-.5)*.035;
@@ -213,6 +215,7 @@
   let scale = 1, dpr = 1;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 2 : 1.75) * scale;
+    dpr *= Math.min(1, Math.sqrt(2.3e6 / (innerWidth * innerHeight * dpr * dpr))); // jamais plus de 2,3 millions de pixels à peindre
     cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); A = cv.width / cv.height;
     const n = .5, f = 40, s = 1 / FOV; P = new Float32Array([s / A, 0, 0, 0, 0, s, 0, 0, 0, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n) + CAM * (f + n) / (f - n), CAM]);
     gl.viewport(0, 0, cv.width, cv.height); title();
@@ -296,7 +299,7 @@
     if (over) return;
     if (!last) { t0 = ms; last = ms; } const raw = (ms - last) / 1000, dt = Math.min(raw, .05); if (raw > .05) t0 += (raw - .05) * 1000; last = ms; now = (ms - t0) / 1000;
     // appareil lent : on baisse la définition, jamais la fluidité
-    if (!X.test && hit < 0 && ++seen > 8) { slow = mix(slow, raw, .15); if (slow > .024 && scale > .5 && seen > 22) { scale = Math.max(.5, scale * .75); seen = 0; slow = 0; size(); } }
+    if (!X.test && hit < 0 && ++seen > 8) { slow = mix(slow, raw, .15); if (slow > .0205 && scale > .6 && seen > 22) { scale = Math.max(.5, scale * .75); seen = 0; slow = 0; size(); } }
     // appareil vraiment trop faible, ou onglet resté bloqué : on ouvre la page sans insister
     if (!X.test) { late = raw > .11 && raw < 4 ? late + 1 : 0; if (late > 7) return quit(); }
     if (hit < 0 && now > (X.auto || 4.6)) strike();
